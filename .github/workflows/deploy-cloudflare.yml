@@ -89,15 +89,20 @@ jobs:
           fi
           rclone version | head -1
           # Upload budget: count exactly which files would be uploaded (a dry run only lists the bucket, about one
-          # call per 1,000 files) and upload nothing if this billing period's uploads would then pass 75% of the free allowance
+          # call per 1,000 files) and upload nothing if this billing period's uploads would then pass 60% of the free allowance
           # (scripts/usage-guard.ts --budget). A text change in the page layout touches every page (~94,000 files).
           rclone sync dist r2:fjalorishqip --checksum --no-unicode-normalization --fast-list --checkers 64 --dry-run \
             --log-level NOTICE --log-file dryrun.log || { echo "::error::Could not compare with the bucket."; exit 1; }
           planned=$(grep -c "Skipped copy as --dry-run is set" dryrun.log || true)
           echo "Files to upload: $planned"
+          # an unattended Monday refresh uploads only small changes; a big one waits for a deploy that someone approves
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$planned" -gt 30000 ]; then
+            echo "::error::The Monday refresh would upload $planned files (more than 30,000, scripts/usage-guard.ts SCHEDULED_MAX): nothing was uploaded. Deploy by hand when it is approved."
+            exit 1
+          fi
           code=0
           npx tsx scripts/usage-guard.ts --budget "$planned" || code=$?
-          if [ "$code" = 5 ]; then echo "::error::This deploy would upload $planned files and pass 75% of this billing period's free uploads: nothing was uploaded. Deploy again in the next billing period (from the 10th), or make the change smaller."; exit 1; fi
+          if [ "$code" = 5 ]; then echo "::error::This deploy would upload $planned files and pass 60% of this billing period's free uploads: nothing was uploaded. Deploy again in the next billing period (from the 10th), or make the change smaller."; exit 1; fi
           if [ "$code" != 0 ]; then echo "::error::Could not check this billing period's uploads: nothing was uploaded."; exit 1; fi
           # --checksum: only files whose content changed are uploaded; files no longer built are removed afterwards
           # --no-unicode-normalization: names are compared exactly, so a page stored with decomposed letters (e + ̈) is replaced by the composed one (ë) that browsers ask for
