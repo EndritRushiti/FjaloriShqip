@@ -1,1 +1,205 @@
-[]
+[
+ {
+  "url": "https://github.com/keidi1995/fjaloriShqip",
+  "title": "keidi1995/fjaloriShqip: fjalori i gjuhes shqipe",
+  "kind": "github",
+  "where": "github: projekt",
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts",
+  "title": "sokolgora-sketch/linguistic-decoder: scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/src/ui/instrument/sections/currentWordSourceFunctionalSuggestionAdapter.v0_1.ts",
+  "title": "sokolgora-sketch/linguistic-decoder: src/ui/instrument/sections/currentWordSourceFunctionalSuggestionAdapter.v0_1.ts",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/src/ui/instrument/sections/FjaloriCrossSourceEvidence.v0_1.tsx",
+  "title": "sokolgora-sketch/linguistic-decoder: src/ui/instrument/sections/FjaloriCrossSourceEvidence.v0_1.tsx",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/tests/jest.setup.ts",
+  "title": "sokolgora-sketch/linguistic-decoder: tests/jest.setup.ts",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/tests/openInstrument.albanianKaikkiExactLexicalSource.v0_1.spec.ts",
+  "title": "sokolgora-sketch/linguistic-decoder: tests/openInstrument.albanianKaikkiExactLexicalSource.v0_1.spec.ts",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/tests/ui.instrument.currentWordSourceFunctionalSuggestion.v0_1.spec.tsx",
+  "title": "sokolgora-sketch/linguistic-decoder: tests/ui.instrument.currentWordSourceFunctionalSuggestion.v0_1.spec.tsx",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/tests/ui.instrument.currentWordSymbolicDraft.v0_1.spec.tsx",
+  "title": "sokolgora-sketch/linguistic-decoder: tests/ui.instrument.currentWordSymbolicDraft.v0_1.spec.tsx",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/tests/ui.instrument.fjaloriCrossSourceEvidence.v0_1.spec.tsx",
+  "title": "sokolgora-sketch/linguistic-decoder: tests/ui.instrument.fjaloriCrossSourceEvidence.v0_1.spec.tsx",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/tests/ui.instrument.instrumentPanel.fjaloriSourceResponse.spec.tsx",
+  "title": "sokolgora-sketch/linguistic-decoder: tests/ui.instrument.instrumentPanel.fjaloriSourceResponse.spec.tsx",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/tests/ui.instrument.motivationDiscoveryCard.v0_1.spec.tsx",
+  "title": "sokolgora-sketch/linguistic-decoder: tests/ui.instrument.motivationDiscoveryCard.v0_1.spec.tsx",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/tests/ui.instrument.singleWordMotivationWorkbench.v0_1.spec.tsx",
+  "title": "sokolgora-sketch/linguistic-decoder: tests/ui.instrument.singleWordMotivationWorkbench.v0_1.spec.tsx",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/pull/2268",
+  "title": "test: isolate synthetic Fjalori lookup from network access",
+  "kind": "github",
+  "where": "github: diskutim",
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://com.linkedin.android/",
+  "title": "com.linkedin.android",
+  "kind": "vizita",
+  "where": "com.linkedin.android",
+  "count": 4,
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://en.wiktionary.org/",
+  "title": "en.wiktionary.org",
+  "kind": "vizita",
+  "where": "en.wiktionary.org",
+  "count": 3,
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://facebook.com/",
+  "title": "facebook.com",
+  "kind": "vizita",
+  "where": "facebook.com",
+  "count": 17,
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://github.com/",
+  "title": "github.com",
+  "kind": "vizita",
+  "where": "github.com",
+  "count": 1,
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://l.instagram.com/",
+  "title": "l.instagram.com",
+  "kind": "vizita",
+  "where": "l.instagram.com",
+  "count": 4,
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://lm.facebook.com/",
+  "title": "lm.facebook.com",
+  "kind": "vizita",
+  "where": "lm.facebook.com",
+  "count": 14,
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://lnkd.in/",
+  "title": "lnkd.in",
+  "kind": "vizita",
+  "where": "lnkd.in",
+  "count": 1,
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://m.facebook.com/",
+  "title": "m.facebook.com",
+  "kind": "vizita",
+  "where": "m.facebook.com",
+  "count": 4,
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://www.facebook.com/",
+  "title": "www.facebook.com",
+  "kind": "vizita",
+  "where": "www.facebook.com",
+  "count": 2,
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://www.linkedin.com/",
+  "title": "www.linkedin.com",
+  "kind": "vizita",
+  "where": "www.linkedin.com",
+  "count": 2,
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ },
+ {
+  "url": "https://yep.com/",
+  "title": "yep.com",
+  "kind": "vizita",
+  "where": "yep.com",
+  "count": 2,
+  "firstSeen": "2026-11-29",
+  "lastSeen": "2026-11-29"
+ }
+]
