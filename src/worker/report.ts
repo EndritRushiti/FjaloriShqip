@@ -18,7 +18,7 @@ export interface ReportBucket {
   list(options: { prefix: string; cursor?: string; limit?: number }): Promise<{ objects: { key: string }[]; truncated: boolean; cursor?: string }>;
 }
 
-export type ReportKind = "kuptimi" | "pershkrimi" | "lloji" | "fyese" | "sugjerim" | "fjale-e-re";
+export type ReportKind = "kuptimi" | "pershkrimi" | "lloji" | "lidhje" | "fyese" | "sugjerim" | "fjale-e-re";
 export interface Report {
   kind: ReportKind;
   word: string;
@@ -33,6 +33,7 @@ export const KINDS: Record<ReportKind, string> = {
   kuptimi: "Kuptimi anglisht është i gabuar",
   pershkrimi: "Përshkrimi shqip është i gabuar",
   lloji: "Lloji i fjalës është i gabuar",
+  lidhje: "Fjalët e lidhura (me të njëjtin kuptim) janë gabim",
   fyese: "Fjalë fyese a e papërshtatshme",
   sugjerim: "Sugjerim për përshkrimin a kuptimin",
   "fjale-e-re": "Fjalë që mungon në fjalor",

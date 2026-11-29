@@ -1,0 +1,7 @@
+# Fjalë që nuk duhen lidhur si të njëjtin kuptim, edhe pse anglishtja përputhet. Një çift për rresht: fjala | fjala
+# Words that must not be linked as the same meaning although their English matches. One pair per line: word | word
+
+kompeticion | konkurs       # konkurs = garë për një vend pune a çmim, jo garë sportive
+kompeticion | konkurrencë   # konkurrencë = rivalitet, p.sh. në treg
+garë | konkurs              # konkurs = garë e veçantë për një vend pune a çmim, jo çdo garë
+konkurrencë | konkurs       # konkurrencë = rivalitet, konkurs = garë për një vend pune a çmim

@@ -74,6 +74,21 @@ const link2 = (a: string, b: string) => (listedSynonyms.get(a) ?? listedSynonyms
 // "b lists a as a synonym": used for a only when they also share an English meaning
 const reverseSynonyms = new Map<string, Set<string>>();
 const reverse = (a: string, b: string) => (reverseSynonyms.get(a) ?? reverseSynonyms.set(a, new Set()).get(a)!).add(b);
+/** For each word, each English meaning and the words Wiktionary adds in brackets ("*" when one use has none). */
+const qualifiers = new Map<string, Map<string, Set<string>>>();
+const QUAL_STOP = new Set(["the", "and", "for", "with", "that", "from", "into", "something", "someone", "being", "used", "other", "also", "kind", "type", "especially", "usually"]);
+function englishQualifiers(glosses: string[]): Map<string, Set<string>> {
+  const out = new Map<string, Set<string>>();
+  for (const g of glosses) {
+    const words = [...g.matchAll(/\(([^)]*)\)/g)].flatMap((m) => m[1].toLowerCase().split(/[^a-z]+/)).filter((x) => x.length >= 4 && !QUAL_STOP.has(x));
+    for (const key of englishKeys([g])) {
+      const set = out.get(key) ?? out.set(key, new Set()).get(key)!;
+      if (!words.length) set.add("*");
+      for (const x of words) set.add(x);
+    }
+  }
+  return out;
+}
 for (const w of words) {
   if (w.unverified) continue;
   // Albanet's "meaning" is a list of English words for a whole concept (theater, theatre, house):
@@ -87,6 +102,40 @@ for (const w of words) {
   for (const k of first) push(byPrimary, k, w.word);
   for (const k of other) push(bySecondary, k, w.word);
   for (const e of w.entries) for (const s of e.synonyms ?? []) if (byWord.has(s)) (link2(w.word, s), reverse(s, w.word));
+  qualifiers.set(w.word, englishQualifiers(glosses));
+}
+/**
+ * Corrections by an editor (korrigjime/sinonime.txt and jo-sinonime.txt, "fjala | fjala"): words that share a
+ * meaning although the English does not show it (kompeticion | garë), and words that must never be linked although
+ * their English matches (kompeticion | konkurrencë: "competition" is both a sports contest and market rivalry).
+ */
+const notSame = new Set<string>();
+for (const [file, apply] of [
+  ["sinonime.txt", (a: string, b: string) => (link2(a, b), link2(b, a))],
+  ["jo-sinonime.txt", (a: string, b: string) => (notSame.add(`${a}|${b}`), notSame.add(`${b}|${a}`))],
+] as const) {
+  const f = path.join(ROOT, "korrigjime", file);
+  if (!fs.existsSync(f)) continue;
+  for (const line of fs.readFileSync(f, "utf8").split(/\r?\n/)) {
+    const [a, b] = line.split("#")[0].split("|").map((x) => x?.trim());
+    if (a && b && byWord.has(a) && byWord.has(b)) apply(a, b);
+  }
+}
+for (const key of notSame) {
+  const [a, b] = key.split("|");
+  listedSynonyms.get(a)?.delete(b);
+  reverseSynonyms.get(a)?.delete(b);
+}
+/**
+ * Two words share an English meaning only when what Wiktionary adds in brackets agrees: "competition (sports)"
+ * (kompeticion) is not "competition (contest for a prize or award)" (konkurs). A meaning without brackets fits any.
+ */
+function sameSense(a: string, b: string, key: string): boolean {
+  const qa = qualifiers.get(a)?.get(key), qb = qualifiers.get(b)?.get(key);
+  if (!qa || !qb || qa.has("*") || qb.has("*")) return true;
+  const stem = (x: string) => x.slice(0, 5);
+  const sb = new Set([...qb].map(stem));
+  return [...qa].some((x) => sb.has(stem(x)));
 }
 const TOO_GENERAL = 25;
 
@@ -99,13 +148,13 @@ function sameMeaning(w: Word): SameMeaning[] {
   const samePos = (x: Word) => !pos.size || x.entries.some((e) => pos.has(e.pos)); // unknown word class never matches
   const add = (x: string, how: SameMeaning["how"]) => {
     const other = byWord.get(x);
-    if (other && !skip.has(x) && !out.has(x) && samePos(other)) out.set(x, how);
+    if (other && !skip.has(x) && !out.has(x) && samePos(other) && !notSame.has(`${w.word}|${x}`)) out.set(x, how);
   };
   const common = (a: string, b: string) => (byWord.get(b)?.frequency ?? 0) - (byWord.get(a)?.frequency ?? 0);
   const from = (keys: string[] | undefined, index: Map<string, string[]>, how: SameMeaning["how"], limit = TOO_GENERAL, take = 99) => {
     for (const k of keys ?? []) {
       const list = index.get(k) ?? [];
-      if (list.length <= limit) [...list].sort(common).slice(0, take).forEach((x) => add(x, how));
+      if (list.length <= limit) [...list].sort(common).filter((x) => sameSense(w.word, x, k)).slice(0, take).forEach((x) => add(x, how));
     }
   };
   // a listed synonym that shares no English meaning with the word holds for one minor sense only
@@ -649,6 +698,7 @@ function reportBox(w: Word): string {
       ${option("kuptimi", "Kuptimi anglisht është i gabuar", "The English meaning is wrong")}
       ${option("pershkrimi", "Përshkrimi shqip është i gabuar", "The Albanian description is wrong")}
       ${option("lloji", "Lloji i fjalës është i gabuar", "The word class is wrong")}
+      ${option("lidhje", "Fjalët e lidhura me të njëjtin kuptim janë gabim", "The linked words with the same meaning are wrong")}
       ${option("fyese", "Fjalë fyese a e papërshtatshme", "Offensive or inappropriate")}
     </div>
     <label class="report-suggest">${bi("Ose sugjeroni një përshkrim a kuptim më të mirë:", "Or suggest a better description or meaning:")}
@@ -726,8 +776,14 @@ function family(w: Word): Family | null {
   const senseCount = (x: Word) => Math.max(1, x.entries.flatMap((e) => e.senses).filter((s) => s.lang === "en" && s.source !== "auto").length);
   const score = (x: Word) => (x.frequency ?? 0) / senseCount(x);
   const standard = near.filter(isStandard).sort((a, b) => Number(MAIN_WORDS.has(b.word)) - Number(MAIN_WORDS.has(a.word)) || score(b) - score(a) || Number(!!a.loan) - Number(!!b.loan));
-  const main = standard.find((x) => !x.loan) ?? standard[0] ?? base;
-  const members = new Set<string>([main.word, ...closeWords(main), ...near.map((x) => x.word)]);
+  // a native word is preferred to a loan only when it is at least a third as common: people say garë (10,379 uses),
+  // and the less used konkurs (955) is no main word for it, even though garë came from Italian
+  const top = standard[0];
+  const native = standard.find((x) => !x.loan);
+  const main = (top && MAIN_WORDS.has(top.word) ? top : native && (!top || score(native) * 3 >= score(top)) ? native : top) ?? base;
+  // a word the editor says does not share this page's meaning stays out, even when the main word lists it
+  // (on kompeticion, garë's konkurs and konkurrencë: korrigjime/jo-sinonime.txt)
+  const members = new Set<string>([main.word, ...closeWords(main), ...near.map((x) => x.word)].filter((x) => x === w.word || !notSame.has(`${w.word}|${x}`)));
   const others: string[] = [];
   const dialects = new Map<string, Dialect[]>();
   const addDialect = (form: string, ds: Dialect[]) => dialects.set(form, [...new Set([...(dialects.get(form) ?? []), ...ds])]);

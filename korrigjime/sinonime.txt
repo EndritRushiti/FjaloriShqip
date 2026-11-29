@@ -1,0 +1,4 @@
+# Fjalë me të njëjtin kuptim që anglishtja nuk i lidh. Një çift për rresht: fjala | fjala   (pas # arsyeja)
+# Words with the same meaning that the English does not link. One pair per line: word | word   (the reason after #)
+
+kompeticion | garë   # gara sportive (raportuar nga përdoruesi, 30 nëntor 2026)
