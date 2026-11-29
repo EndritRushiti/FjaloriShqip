@@ -1957,13 +1957,17 @@ ${items}
  */
 function movedPages(): void {
   let n = 0;
-  for (const line of fs.readFileSync(path.join(ROOT, "korrigjime", "forma.txt"), "utf8").split(/\r?\n/)) {
+  // korrigjime/ridrejto.txt: old addresses of mistaken words (Leake's "khap" for hap), redirected only
+  const lists = ["forma.txt", "ridrejto.txt"].map((f) => path.join(ROOT, "korrigjime", f)).filter((f) => fs.existsSync(f));
+  for (const [file, line] of lists.flatMap((f) => fs.readFileSync(f, "utf8").split(/\r?\n/).map((l) => [f, l] as const))) {
     const [form, main] = line.split("#")[0].split("|").map((x) => x?.trim());
     if (!form || !main || form === main || byWord.has(form) || !byWord.has(main) || /[/\\:*?"<>|]/.test(form)) continue;
     const target = wordUrl(main);
+    // a mistaken word is not a form of the word it now leads to
+    const text = file.endsWith("ridrejto.txt") ? `Kjo faqe u zhvendos te fjala «${h(main)}».` : `«${h(form)}» është një formë e fjalës «${h(main)}».`;
     write(
       `fjala/${slug(form)}/index.html`,
-      `<!doctype html><html lang="sq"><head><meta charset="utf-8"><title>${h(form)}: ${h(main)}</title><meta name="description" content="«${h(form)}» është një formë e fjalës «${h(main)}»."><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="${SITE_URL}${target}"><meta http-equiv="refresh" content="0;url=${target}"></head><body><p><a href="${target}">${h(main)}</a></p></body></html>`,
+      `<!doctype html><html lang="sq"><head><meta charset="utf-8"><title>${h(form)}: ${h(main)}</title><meta name="description" content="${text}"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="${SITE_URL}${target}"><meta http-equiv="refresh" content="0;url=${target}"></head><body><p><a href="${target}">${h(main)}</a></p></body></html>`,
     );
     n++;
   }
