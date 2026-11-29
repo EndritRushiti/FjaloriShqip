@@ -28,6 +28,10 @@ const HOST = "fjalorishqip.org";
 const UA = "FjaloriShqipResearch/1.0 (https://fjalorishqip.org)";
 const DIR = "permendje";
 const DATA = `${DIR}/permendje.json`;
+/** The site went public in October 2026: a project created before that cannot be using it. */
+const SITE_SINCE = "2026-10-01";
+/** Places checked by hand and found unrelated, one address per line (a name that only looks like ours). */
+const IGNORE = `${DIR}/injoro.txt`;
 const WIKIS = ["sq", "en", "it", "el", "de", "fr", "mk", "sr", "tr", "simple"];
 
 export type Kind = "social" | "web" | "wikipedia" | "github" | "hackernews" | "vizita" | "api";
@@ -87,10 +91,12 @@ async function github(): Promise<Omit<Mention, "firstSeen" | "lastSeen">[]> {
     out.push({ url: i.html_url, title: `${i.repository.full_name}: ${i.path}`, kind: "github", where: "github: kod" });
   }
   const repos = (await getJson(`https://api.github.com/search/repositories?q=${encodeURIComponent("fjalorishqip")}&per_page=100`, h)) as {
-    items?: { html_url: string; full_name: string; description: string | null }[];
+    items?: { html_url: string; full_name: string; description: string | null; created_at: string }[];
   };
   for (const i of repos.items ?? []) {
     if (i.full_name.toLowerCase() === own) continue;
+    // a project made before the site existed only shares the name (keidi1995/fjaloriShqip, 2024)
+    if (i.created_at < SITE_SINCE) continue;
     out.push({ url: i.html_url, title: `${i.full_name}${i.description ? `: ${i.description}` : ""}`, kind: "github", where: "github: projekt" });
   }
   const issues = (await getJson(`https://api.github.com/search/issues?q=${encodeURIComponent(`"${HOST}"`)}&per_page=100`, h)) as {
@@ -298,7 +304,8 @@ async function main() {
       console.log(`${name}: could not read (${e instanceof Error ? e.message : e})`);
     }
   }
-  const { all, fresh } = merge(old, found, today);
+  const ignored = new Set(fs.existsSync(IGNORE) ? fs.readFileSync(IGNORE, "utf8").split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#")) : []);
+  const { all, fresh } = merge(old.filter((m) => !ignored.has(m.url)), found.filter((m) => !ignored.has(m.url)), today);
   fs.mkdirSync(DIR, { recursive: true });
   fs.writeFileSync(DATA, JSON.stringify(all, null, 1) + "\n");
   fs.writeFileSync(`${DIR}/README.md`, readme(all, failed, today));

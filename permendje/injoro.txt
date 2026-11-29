@@ -1,0 +1,5 @@
+# Vende të kontrolluara me dorë që nuk kanë lidhje me FjaloriShqip (vetëm emri ngjan). Një adresë për rresht.
+# Places checked by hand that have nothing to do with FjaloriShqip (only the name looks alike). One address per line.
+
+# projekt HTML i vitit 2024, vetëm emri ngjan / a 2024 HTML project, only the name is alike
+https://github.com/keidi1995/fjaloriShqip
