@@ -45,6 +45,8 @@ export interface Mention {
   lastSeen: string;
   /** visits or API calls in the last week it was seen (visits and API only) */
   count?: number;
+  /** it names "fjalorishqip" but not the address fjalorishqip.org (a hashtag, a look-alike name): not in the email */
+  nameOnly?: boolean;
 }
 export const KIND_SQ: Record<Kind, string> = {
   social: "Rrjete sociale",
@@ -91,12 +93,17 @@ async function github(): Promise<Omit<Mention, "firstSeen" | "lastSeen">[]> {
     out.push({ url: i.html_url, title: `${i.repository.full_name}: ${i.path}`, kind: "github", where: "github: kod" });
   }
   const repos = (await getJson(`https://api.github.com/search/repositories?q=${encodeURIComponent("fjalorishqip")}&per_page=100`, h)) as {
-    items?: { html_url: string; full_name: string; description: string | null; created_at: string }[];
+    items?: { html_url: string; full_name: string; description: string | null; homepage: string | null; created_at: string }[];
   };
   for (const i of repos.items ?? []) {
     if (i.full_name.toLowerCase() === own) continue;
     // a project made before the site existed only shares the name (keidi1995/fjaloriShqip, 2024)
     if (i.created_at < SITE_SINCE) continue;
+    // a project counts only when it names the address, in its description, website or README, not just the name
+    if (!`${i.description ?? ""} ${i.homepage ?? ""}`.toLowerCase().includes(HOST)) {
+      const readme = await fetch(`https://api.github.com/repos/${i.full_name}/readme`, { headers: { "User-Agent": UA, Accept: "application/vnd.github.raw", ...h } });
+      if (!readme.ok || !(await readme.text()).toLowerCase().includes(HOST)) continue;
+    }
     out.push({ url: i.html_url, title: `${i.full_name}${i.description ? `: ${i.description}` : ""}`, kind: "github", where: "github: projekt" });
   }
   const issues = (await getJson(`https://api.github.com/search/issues?q=${encodeURIComponent(`"${HOST}"`)}&per_page=100`, h)) as {
@@ -129,7 +136,7 @@ async function social(): Promise<Omit<Mention, "firstSeen" | "lastSeen">[]> {
     posts?: { post: { ap_id: string; name: string } }[];
     comments?: { comment: { ap_id: string; content: string } }[];
   };
-  for (const p of lemmy.posts ?? []) out.push({ url: p.post.ap_id, title: p.post.name, kind: "social", where: "Lemmy" });
+  for (const p of lemmy.posts ?? []) if (JSON.stringify(p.post).toLowerCase().includes(HOST)) out.push({ url: p.post.ap_id, title: p.post.name, kind: "social", where: "Lemmy" });
   for (const c of lemmy.comments ?? []) if (c.comment.content.includes(HOST)) out.push({ url: c.comment.ap_id, title: c.comment.content.replace(/\s+/g, " ").slice(0, 100), kind: "social", where: "Lemmy" });
   return out;
 }
@@ -138,8 +145,9 @@ async function social(): Promise<Omit<Mention, "firstSeen" | "lastSeen">[]> {
 const SOCIAL = /(^|\.)(facebook|fb|instagram|x|twitter|tiktok|linkedin|youtube|reddit|threads|pinterest|bsky|mastodon\.[a-z]+|t)\.(com|net|app|me|social)$/;
 
 /** Google Alerts' RSS feed: each entry links through google.com/url?url=…, the real address is taken out. */
-export function alertEntries(xml: string): { url: string; title: string }[] {
-  const out: { url: string; title: string }[] = [];
+export function alertEntries(xml: string): { url: string; title: string; text: string }[] {
+  const out: { url: string; title: string; text: string }[] = [];
+  const plain = (x: string) => x.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
   for (const e of xml.match(/<entry>[\s\S]*?<\/entry>/g) ?? []) {
     const href = (e.match(/<link[^>]*href="([^"]+)"/) || [])[1]?.replace(/&amp;/g, "&");
     if (!href) continue;
@@ -148,7 +156,8 @@ export function alertEntries(xml: string): { url: string; title: string }[] {
     const title = ((e.match(/<title[^>]*>([\s\S]*?)<\/title>/) || [])[1] ?? url)
       .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
       .replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-    out.push({ url, title });
+    const content = plain((e.match(/<content[^>]*>([\s\S]*?)<\/content>/) || [])[1] ?? "");
+    out.push({ url, title, text: `${title} ${content}` });
   }
   return out;
 }
@@ -161,11 +170,11 @@ async function googleAlerts(): Promise<Omit<Mention, "firstSeen" | "lastSeen">[]
   for (const feed of feeds) {
     const r = await fetch(feed, { headers: { "User-Agent": UA } });
     if (!r.ok) throw new Error(`${r.status} Google Alerts`);
-    for (const { url, title } of alertEntries(await r.text())) {
+    for (const { url, title, text } of alertEntries(await r.text())) {
       let host = "";
       try { host = new URL(url).hostname.replace(/^www\.|^m\./, ""); } catch { continue; }
       if (host.endsWith(HOST)) continue;
-      out.push({ url, title, kind: SOCIAL.test(host) ? "social" : "web", where: `Google: ${host}` });
+      out.push({ url, title, kind: SOCIAL.test(host) ? "social" : "web", where: `Google: ${host}`, ...(text.toLowerCase().includes(HOST) ? {} : { nameOnly: true }) });
     }
   }
   return out;
@@ -258,9 +267,11 @@ export function readme(all: Mention[], failed: string[], today: string): string 
   ];
   if (failed.length) parts.push("", `Këtë javë nuk u arrit: ${failed.join(", ")}.`);
   for (const k of Object.keys(KIND_SQ) as Kind[]) {
-    const list = all.filter((m) => m.kind === k);
+    const list = all.filter((m) => m.kind === k && !m.nameOnly);
     if (list.length) parts.push("", `## ${KIND_SQ[k]} (${list.length})`, "", ...list.map(line));
   }
+  const unsure = all.filter((m) => m.nameOnly);
+  if (unsure.length) parts.push("", `## Për t'u kontrolluar (${unsure.length})`, "", "Përmendin emrin «fjalorishqip» (p.sh. si hashtag), por jo adresën fjalorishqip.org. Nuk dërgohen me email. Ato që s'kanë lidhje shtohen te permendje/injoro.txt.", "", ...unsure.map(line));
   return parts.join("\n") + "\n";
 }
 
@@ -268,7 +279,8 @@ export function readme(all: Mention[], failed: string[], today: string): string 
 export function weekText(all: Mention[], failed: string[], today: string): string {
   // the job runs every day: the email shows what was found in the last 7 days
   const weekAgo = new Date(new Date(`${today}T00:00:00Z`).getTime() - 6 * 86400000).toISOString().slice(0, 10);
-  const fresh = all.filter((m) => m.firstSeen >= weekAgo && m.kind !== "vizita" && m.kind !== "api");
+  // only places that name the address fjalorishqip.org: a look-alike name or a hashtag stays in the list, not the email
+  const fresh = all.filter((m) => m.firstSeen >= weekAgo && m.kind !== "vizita" && m.kind !== "api" && !m.nameOnly);
   const seenNow = all.filter((m) => m.lastSeen >= weekAgo && (m.kind === "vizita" || m.kind === "api"));
   const lines = [`== Përmendjet e javës (${fresh.length} vende të reja) ==`, ""];
   if (fresh.length) lines.push(...fresh.map((m) => `• [${KIND_SQ[m.kind]}] ${m.title} — ${m.url.startsWith("api:") ? m.where : m.url}`));

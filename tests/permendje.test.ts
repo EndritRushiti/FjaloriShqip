@@ -19,7 +19,15 @@ describe("permendje", () => {
   });
   it("takes the real address out of a Google Alerts entry", () => {
     const xml = `<feed><entry><title type="html">Nj&#39;fjalor i ri: &lt;b&gt;fjalorishqip.org&lt;/b&gt;</title><link href="https://www.google.com/url?rct=j&amp;sa=t&amp;url=https://www.facebook.com/abc/posts/1&amp;ct=ga"/></entry></feed>`;
-    expect(alertEntries(xml)).toEqual([{ url: "https://www.facebook.com/abc/posts/1", title: "Nj'fjalor i ri: fjalorishqip.org" }]);
+    expect(alertEntries(xml)).toEqual([{ url: "https://www.facebook.com/abc/posts/1", title: "Nj'fjalor i ri: fjalorishqip.org", text: "Nj'fjalor i ri: fjalorishqip.org " }]);
+  });
+  it("keeps a place that only names fjalorishqip (no address) out of the email, but in the list", () => {
+    const sure: Mention = { url: "https://a.al/", title: "fjalorishqip.org", kind: "web", where: "x", firstSeen: "2026-11-29", lastSeen: "2026-11-29" };
+    const unsure: Mention = { url: "https://www.instagram.com/p/1", title: "#fjalorishqip", kind: "social", where: "x", firstSeen: "2026-11-29", lastSeen: "2026-11-29", nameOnly: true };
+    const text = weekText([sure, unsure], [], "2026-11-29");
+    expect(text).toContain("https://a.al/");
+    expect(text).not.toContain("instagram");
+    expect(readme([sure, unsure], [], "2026-11-29")).toContain("Për t'u kontrolluar (1)");
   });
   it("puts in the email only what was found in the last 7 days", () => {
     const m = (url: string, firstSeen: string): Mention => ({ url, title: url, kind: "web", where: "x", firstSeen, lastSeen: firstSeen });
