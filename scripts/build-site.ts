@@ -783,7 +783,9 @@ function family(w: Word): Family | null {
   const main = (top && MAIN_WORDS.has(top.word) ? top : native && (!top || score(native) * 3 >= score(top)) ? native : top) ?? base;
   // a word the editor says does not share this page's meaning stays out, even when the main word lists it
   // (on kompeticion, garë's konkurs and konkurrencë: korrigjime/jo-sinonime.txt)
-  const members = new Set<string>([main.word, ...closeWords(main), ...near.map((x) => x.word)].filter((x) => x === w.word || !notSame.has(`${w.word}|${x}`)));
+  // (also its dialect forms: konkurenc, the Gheg konkurrencë, stays off the page of kompeticion)
+  const stdOf = (x: string) => byWord.get(x)?.variantOf?.[0]?.word ?? x;
+  const members = new Set<string>([main.word, ...closeWords(main), ...near.map((x) => x.word)].filter((x) => x === w.word || (!notSame.has(`${w.word}|${x}`) && !notSame.has(`${w.word}|${stdOf(x)}`))));
   const others: string[] = [];
   const dialects = new Map<string, Dialect[]>();
   const addDialect = (form: string, ds: Dialect[]) => dialects.set(form, [...new Set([...(dialects.get(form) ?? []), ...ds])]);
