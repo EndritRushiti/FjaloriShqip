@@ -64,7 +64,24 @@ jobs:
           if [ "$code" = 3 ]; then echo "::error::Could not read the usage from Cloudflare (check the API token permissions)."; exit 1; fi
           if [ "$code" = 1 ]; then echo "::warning::Over 80% of a free R2 allowance this billing period."; fi
       - run: npm test
+      # the last good copy of the downloaded sources (GitHub Actions cache, free): used only when a source server
+      # refuses this run (scripts/fetch-sources.ts), so a busy Wikimedia server does not stop the deploy
+      - name: Restore the last good copy of the sources
+        uses: actions/cache/restore@v4
+        with:
+          path: sources-previous
+          key: sources-${{ github.run_id }}
+          restore-keys: sources-
       - run: npm run sources
+      - name: Keep this copy of the sources for the next run
+        run: |
+          rm -rf sources-previous && mkdir -p sources-previous/wordnet-en
+          cp sources/kaikki-albanian.jsonl sources/wikidata-lexemes.json sources/sq-wiktionary.jsonl sources/hunspell-sq_AL.dic sources/hunspell-sq_AL-README.txt sources-previous/
+          cp sources/wordnet-en/wn-data-eng.tab sources-previous/wordnet-en/
+      - uses: actions/cache/save@v4
+        with:
+          path: sources-previous
+          key: sources-${{ github.run_id }}
       - run: npm run data
       - name: Data quality report (warnings only, see scripts/quality-check.ts)
         run: npx tsx scripts/quality-check.ts

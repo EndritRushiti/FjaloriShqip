@@ -28,17 +28,29 @@ function writeManifest(m: Manifest): void {
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const today = () => new Date().toISOString().slice(0, 10);
 
-async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
-  for (let attempt = 1; attempt <= 4; attempt++) {
-    const res = await fetch(url, { ...init, headers: { "User-Agent": UA, Accept: "application/json", ...(init?.headers ?? {}) } });
-    if (res.ok) return (await res.json()) as T;
-    if (res.status === 429 || res.status >= 500) {
-      await sleep(2000 * attempt);
-      continue;
+/**
+ * A download that waits and tries again when a server is busy or refuses for a while (429, 403, 5xx, a dropped
+ * connection): Wikimedia throttles shared machines such as GitHub's. Six tries over about four minutes.
+ */
+async function download(url: string, init?: RequestInit): Promise<Response> {
+  let last = "";
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    try {
+      const res = await fetch(url, { ...init, headers: { "User-Agent": UA, ...(init?.headers ?? {}) } });
+      if (res.ok) return res;
+      last = `HTTP ${res.status}`;
+      if (!(res.status === 403 || res.status === 408 || res.status === 429 || res.status >= 500)) break;
+    } catch (e) {
+      last = String((e as Error)?.cause ?? e);
     }
-    throw new Error(`${url} → HTTP ${res.status}`);
+    console.log(`  ${url.slice(0, 80)}: ${last}, trying again (${attempt}/6)`);
+    await sleep(5000 * attempt * attempt);
   }
-  throw new Error(`${url} → gave up after retries`);
+  throw new Error(`${url.slice(0, 120)} → ${last}`);
+}
+async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
+  const res = await download(url, { ...init, headers: { Accept: "application/json", ...(init?.headers ?? {}) } });
+  return (await res.json()) as T;
 }
 
 /** English Wiktionary, Albanian section, as extracted by kaikki.org (wiktextract). */
@@ -50,8 +62,7 @@ async function kaikki(m: Manifest): Promise<void> {
     return;
   }
   console.log("kaikki: downloading (~70 MB)…");
-  const res = await fetch(SOURCES["en-wiktionary"].downloadUrl!, { headers: { "User-Agent": UA } });
-  if (!res.ok) throw new Error(`kaikki HTTP ${res.status}`);
+  const res = await download(SOURCES["en-wiktionary"].downloadUrl!);
   fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
   m["en-wiktionary"] = { retrieved: today(), url: SOURCES["en-wiktionary"].downloadUrl!, items: countLines(file) };
 }
@@ -101,8 +112,7 @@ async function sqWiktionary(m: Manifest): Promise<void> {
   }
   const url = "https://dumps.wikimedia.org/sqwiktionary/latest/sqwiktionary-latest-pages-articles.xml.bz2";
   console.log("sq.wiktionary: downloading the dump (~8 MB)…");
-  const res = await fetch(url, { headers: { "User-Agent": UA } });
-  if (!res.ok || !res.body) throw new Error(`dump HTTP ${res.status}`);
+  const res = await download(url);
   const bz2 = path.join(DIR, "sqwiktionary.xml.bz2");
   fs.writeFileSync(bz2, Buffer.from(await res.arrayBuffer()));
   const xml = await new Promise<string>((resolve, reject) => {
@@ -133,8 +143,7 @@ async function hunspell(m: Manifest): Promise<void> {
   const base = "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/sq_AL/";
   console.log("hunspell: downloading (~3 MB)…");
   for (const name of ["sq_AL.dic", "README.txt"]) {
-    const res = await fetch(base + name, { headers: { "User-Agent": UA } });
-    if (!res.ok) throw new Error(`hunspell ${name} → HTTP ${res.status}`);
+    const res = await download(base + name);
     fs.writeFileSync(path.join(DIR, name === "README.txt" ? "hunspell-sq_AL-README.txt" : "hunspell-sq_AL.dic"), Buffer.from(await res.arrayBuffer()));
   }
   const items = Number(fs.readFileSync(file, "utf8").split(/\r?\n/, 1)[0]) || 0;
@@ -151,8 +160,7 @@ async function wordnetEnglish(): Promise<void> {
     return;
   }
   console.log("wordnet: downloading the English word list (~6 MB)…");
-  const res = await fetch("https://raw.githubusercontent.com/omwn/omw-data/main/wns/eng/wn-data-eng.tab", { headers: { "User-Agent": UA } });
-  if (!res.ok) throw new Error(`wordnet → HTTP ${res.status}`);
+  const res = await download("https://raw.githubusercontent.com/omwn/omw-data/main/wns/eng/wn-data-eng.tab");
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
 }
@@ -161,20 +169,60 @@ function decodeXml(s: string): string {
   return s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/&amp;/g, "&");
 }
 
+/**
+ * The last good copy of each source (sources-previous/, restored from the GitHub Actions cache by the deploy). When a
+ * server still refuses after all tries, that copy is used and the run page says so. A source is never left out,
+ * since that would quietly drop its words from the dictionary.
+ */
+const PREVIOUS = path.join(process.cwd(), "sources-previous");
+const FILES: Record<string, string[]> = {
+  kaikki: ["kaikki-albanian.jsonl"],
+  wikidata: ["wikidata-lexemes.json"],
+  "sq.wiktionary": ["sq-wiktionary.jsonl"],
+  hunspell: ["hunspell-sq_AL.dic", "hunspell-sq_AL-README.txt"],
+  wordnet: ["wordnet-en/wn-data-eng.tab"],
+};
+/** A note on the run page, readable without signing in (check-run annotations). */
+const annotate = (level: "error" | "warning", msg: string) => {
+  if (process.env.GITHUB_ACTIONS) console.log(`::${level} title=Sources::${msg.replace(/\s+/g, " ")}`);
+};
+function usePrevious(name: string): boolean {
+  const files = FILES[name] ?? [];
+  if (!files.length || !files.every((f) => fs.existsSync(path.join(PREVIOUS, f)))) return false;
+  for (const f of files) {
+    fs.mkdirSync(path.dirname(path.join(DIR, f)), { recursive: true });
+    fs.copyFileSync(path.join(PREVIOUS, f), path.join(DIR, f));
+  }
+  return true;
+}
+
 (async () => {
   fs.mkdirSync(DIR, { recursive: true });
   const m = readManifest();
-  await kaikki(m);
-  writeManifest(m);
-  await wikidata(m);
-  writeManifest(m);
-  await sqWiktionary(m);
-  writeManifest(m);
-  await hunspell(m);
-  writeManifest(m);
-  await wordnetEnglish();
+  const steps: [string, () => Promise<void>][] = [
+    ["kaikki", () => kaikki(m)],
+    ["wikidata", () => wikidata(m)],
+    ["sq.wiktionary", () => sqWiktionary(m)],
+    ["hunspell", () => hunspell(m)],
+    ["wordnet", () => wordnetEnglish()],
+  ];
+  let failed = false;
+  for (const [name, run] of steps) {
+    try {
+      await run();
+    } catch (e) {
+      const why = String((e as Error)?.message ?? e);
+      if (usePrevious(name)) {
+        console.log(`${name}: ${why}. Using the last good copy.`);
+        annotate("warning", `${name} could not be downloaded (${why}), the last good copy was used`);
+      } else {
+        console.error(`${name}: ${why}`);
+        annotate("error", `${name} could not be downloaded: ${why}`);
+        failed = true;
+      }
+    }
+    writeManifest(m);
+  }
+  if (failed) process.exit(1);
   console.log("done:", JSON.stringify(m, null, 2));
-})().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+})();
