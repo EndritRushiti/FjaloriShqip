@@ -558,7 +558,16 @@ function wordPage(w: Word): string {
         alternative: bi("Formë tjetër", "Alternative form"),
       }[v.kind];
       const target = byWord.has(v.word) ? `<a href="${wordUrl(v.word)}">${h(v.word)}</a>` : `<b>${h(v.word)}</b>`;
-      return `<p class="variant-note"><span class="dialect-dot ${v.kind}"></span>${kind} ${bi("e fjalës", "of")} ${target}</p>`;
+      // what it is in the standard language when that is a form of the word (biret: humbet, of humb),
+      // where it is said, and which source gives it
+      const std = v.kind !== "alternative" ? stdFormOf.get(`${w.word}|${v.kind}`) : undefined;
+      const place = placeOf.get(w.word);
+      const extra = [
+        std ? `${bi("në standard", "standard")} <b lang="sq">${h(std)}</b>` : "",
+        place ? h(place) : "",
+        `${bi("burimi", "source")} ${h(sourceShort(v.source))}`,
+      ].filter(Boolean).join(" · ");
+      return `<p class="variant-note"><span class="dialect-dot ${v.kind}"></span>${kind} ${bi("e fjalës", "of")} ${target} <span class="muted">· ${extra}</span></p>`;
     })
     .join("");
   // "also the definite form of art": most uses of this spelling are that word, not this one
@@ -872,20 +881,31 @@ function sameRoot(w: Word, skip: Set<string>): string[] {
   return (byRoot.get(rootWord(w.word)) ?? []).filter((x) => x !== w.word && !skip.has(x)).sort((a, b) => (byWord.get(b)?.frequency ?? 0) - (byWord.get(a)?.frequency ?? 0)).slice(0, 12);
 }
 
+/**
+ * Meyer (1891) notes where an Arbëresh form is said: "(cal. Rada)", "(sic. Piana)". Calabria, Sicily and Piana
+ * (Hora e Arbëreshëvet) are read from the note, so the form shows its place and goes on the map.
+ */
+function meyerPlaces(note: string): string[] {
+  const out: string[] = [];
+  if (/\bPiana\b/.test(note)) out.push("Hora e Arbëreshëvet");
+  else if (/\bsic\./.test(note)) out.push("Sicili");
+  if (/\bcal\./.test(note)) out.push("Kalabri");
+  return out;
+}
 /** Where the dialect books say a form is used: Kristoforidhi's region column, Jungg's Shkodër. */
 const placeOf = new Map<string, string>();
 {
   const PLACE: Record<string, string> = { Σ: "Shkodër", bogdan: "Bogdani", Budi: "Budi", Jakovë: "Gjakovë", Jakova: "Gjakovë" };
   const dir = path.join(process.cwd(), "dialekte");
-  for (const [file, fixed] of [["bardhi-1635.tsv", ""], ["kristoforidhi-1904.tsv", ""], ["gazulli-1942.tsv", ""], ["dozon-1879.tsv", ""], ["jungg-1895.tsv", "Shkodër"], ["folesit.tsv", ""], ["si-e-thua.tsv", ""], ["xylander-1835.tsv", ""], ["voskopojari-1802.tsv", ""], ["bashkimi-1908.tsv", "Shkodër"], ["reinhold-1855.tsv", ""], ["busetti-1911.tsv", "Shkodër"], ["weigand-1914.tsv", ""], ["meyer-1896.tsv", ""], ["leake-1814.tsv", ""], ["fiorilli-2002.tsv", ""], ["gallo-sanmarzano.tsv", ""], ["molise-arberesh.tsv", ""], ["studime-arberesh.tsv", ""], ["studime-dialektore.tsv", ""], ["korpus-dialektor.tsv", ""], ["fjalor-arberesh.tsv", ""], ["libra-te-vjeter.tsv", ""], ["ndreca-1972.tsv", ""], ["korpus-i-folur.tsv", "Kosovë"], ["arvanitika-living.tsv", ""], ["hplt.tsv", ""], ["letersia-gege.tsv", ""], ["mitko-1878.tsv", ""]] as const) {
+  for (const [file, fixed] of [["bardhi-1635.tsv", ""], ["meyer-1891.tsv", ""], ["kristoforidhi-1904.tsv", ""], ["gazulli-1942.tsv", ""], ["dozon-1879.tsv", ""], ["jungg-1895.tsv", "Shkodër"], ["folesit.tsv", ""], ["si-e-thua.tsv", ""], ["xylander-1835.tsv", ""], ["voskopojari-1802.tsv", ""], ["bashkimi-1908.tsv", "Shkodër"], ["reinhold-1855.tsv", ""], ["busetti-1911.tsv", "Shkodër"], ["weigand-1914.tsv", ""], ["meyer-1896.tsv", ""], ["leake-1814.tsv", ""], ["fiorilli-2002.tsv", ""], ["gallo-sanmarzano.tsv", ""], ["molise-arberesh.tsv", ""], ["studime-arberesh.tsv", ""], ["studime-dialektore.tsv", ""], ["korpus-dialektor.tsv", ""], ["fjalor-arberesh.tsv", ""], ["libra-te-vjeter.tsv", ""], ["ndreca-1972.tsv", ""], ["korpus-i-folur.tsv", "Kosovë"], ["arvanitika-living.tsv", ""], ["hplt.tsv", ""], ["letersia-gege.tsv", ""], ["mitko-1878.tsv", ""]] as const) {
     const f = path.join(dir, file);
     if (!fs.existsSync(f)) continue;
     for (const line of fs.readFileSync(f, "utf8").split(/\r?\n/)) {
       if (!line || line.startsWith("#")) continue;
       const cols = line.split("\t");
-      const region = fixed || cols[7] || "";
+      const region = fixed || (file === "meyer-1891.tsv" ? meyerPlaces(cols[7] ?? "").join(", ") : cols[7]) || "";
       // speakers' words name their towns as written (Tetovë, Gostivar, Kërçovë)
-      const place = file === "folesit.tsv" || file === "si-e-thua.tsv" ? region : PLACE[region] ?? (/^[A-ZÇË][a-zçë]+$/.test(region) && region !== "Arbëresh" ? region : "");
+      const place = file === "folesit.tsv" || file === "si-e-thua.tsv" || file === "meyer-1891.tsv" ? region : PLACE[region] ?? (/^[A-ZÇË][a-zçë]+$/.test(region) && region !== "Arbëresh" ? region : "");
       if (place && !placeOf.has(cols[0])) placeOf.set(cols[0], place);
     }
   }
@@ -903,6 +923,39 @@ function bookName(st: SourceStory): string {
     return `${short[st.slug] ?? st.title} ${year}`;
   }
   return `${st.author.split(" ").pop()} ${year}`;
+}
+/** A short name of any source for a line on a word page: a dated book as above (Meyer 1891), else a plain name. */
+const SOURCE_SHORT: Partial<Record<SourceId, string>> = {
+  "en-wiktionary": "Wiktionary", "sq-wiktionary": "Wikifjalori", "wiktionary-other": "Wiktionary", wikidata: "Wikidata",
+  folesit: "folës vendas", "si-e-thua": "Si e thua ti?", hplt: "korpusi HPLT", macocu: "korpusi MaCoCu",
+  "wikipedia-sq": "Wikipedia", "korpus-gege": "korpus i gegërishtes", "rregull-gege": "rregull i gegërishtes",
+  "korpus-dialektor": "korpus dialektor", "korpus-i-folur": "korpus i së folurës", "fjalor-arberesh": "fjalor arbëresh",
+  "studime-arberesh": "studime arbëreshe", "studime-dialektore": "studime dialektore", "arvanitika-living": "Arvanitika Living",
+  albanet: "Albanet", tatoeba: "Tatoeba", editor: "redaktori", "hunspell-sq": "Hunspell",
+};
+function sourceShort(id: SourceId): string {
+  const st = BOOK_OF.get(id);
+  return st ? bookName(st) : SOURCE_SHORT[id] ?? SOURCES[id]?.name ?? id;
+}
+/**
+ * The standard form a dialect row stands for, when it is a form of its word and not the word itself (9th column of
+ * dialekte/*.tsv): biret (Arbëresh) is humbet, the verb is humb.
+ */
+const stdFormOf = new Map<string, string>();
+/** The sources of each dialect form: "zbier|arberesh" → fjalor-arberesh. */
+const formSources = new Map<string, Set<SourceId>>();
+{
+  const dir = path.join(ROOT, "dialekte");
+  for (const file of fs.readdirSync(dir).filter((x) => x.endsWith(".tsv")))
+    for (const line of fs.readFileSync(path.join(dir, file), "utf8").split(/\r?\n/)) {
+      if (!line || line.startsWith("#")) continue;
+      const c = line.split("\t");
+      if (c[8]?.trim()) stdFormOf.set(`${c[0]}|${c[1]}`, c[8].trim());
+    }
+  for (const w of words) {
+    for (const d of w.dialects ?? []) if (d.source) (formSources.get(`${d.form}|${d.dialect}`) ?? formSources.set(`${d.form}|${d.dialect}`, new Set()).get(`${d.form}|${d.dialect}`)!).add(d.source);
+    for (const v of w.variantOf ?? []) if (v.kind !== "alternative") (formSources.get(`${w.word}|${v.kind}`) ?? formSources.set(`${w.word}|${v.kind}`, new Set()).get(`${w.word}|${v.kind}`)!).add(v.source);
+  }
 }
 /** Under the description: the books, with their year, that the word or one of its forms was taken from. Never a "year of the word". */
 function bookLine(w: Word): string {
@@ -935,7 +988,7 @@ const mapFormsOf = new Map<string, MapForm[]>();
       const c = line.split("\t");
       const [form, dialect, , , std] = c;
       if (!form || !std || !byWord.has(std) || !(DIALECTS as string[]).includes(dialect)) continue;
-      const raw = FIXED[file] ?? (c[7] ?? "").trim();
+      const raw = FIXED[file] ?? (file === "meyer-1891.tsv" ? meyerPlaces(c[7] ?? "").join(", ") : (c[7] ?? "").trim());
       // a cell may name several places: "Tetovë, Gostivar, Kërçovë" is one entry, "Pukë; Mirditë" two
       const places = PLACES[raw] ? [raw] : raw.split(/[;,]\s*/).filter((p) => PLACES[p]);
       const list = mapFormsOf.get(std) ?? mapFormsOf.set(std, []).get(std)!;
@@ -1051,8 +1104,11 @@ function sameMeaningCard(w: Word): string {
     rows.push(row(bi("Fjala kryesore", "Main word"), chip(fam.main.word, " main"), " main-row"));
     if (fam.others.length) rows.push(row(bi("Fjalë të tjera me të njëjtin kuptim", "Other words with the same meaning"), fam.others.map((x) => chip(x)).join("")));
     // the place (or old writer) a dialect book gives for the form: dinok (Krujë), agjnoj (Budi)
-    const place = (x: string) => (placeOf.has(x) ? `<small>${h(placeOf.get(x)!)}</small>` : "");
-    const placed = (x: string) => chip(x, "", false).replace(/<\/(a|span)>$/, `${place(x)}</$1>`);
+    // and the sources that give it, so it is clear what comes from where (bjer: Kalabri, Sicili · Meyer 1891)
+    const srcs = (x: string, d: Dialect) => [...(formSources.get(`${x}|${d}`) ?? [])].filter((s) => s !== "ai").map(sourceShort);
+    const where = (x: string, d: Dialect) => [placeOf.get(x), ...new Set(srcs(x, d))].filter(Boolean).slice(0, 3).join(" · ");
+    const place = (x: string, d: Dialect) => (where(x, d) ? `<small>${h(where(x, d))}</small>` : "");
+    const placed = (d: Dialect) => (x: string) => chip(x, "", false).replace(/<\/(a|span)>$/, `${place(x, d)}</$1>`);
     // each dialect's row holds the ways it says the word (des for vdes); its inflected forms (vdekuna, vdig) come after
     const inflected: [string, Dialect][] = [];
     for (const d of DIALECT_ORDER) {
@@ -1061,10 +1117,15 @@ function sameMeaningCard(w: Word): string {
       const kin = [fam.main, ...fam.others.map((o) => byWord.get(o)).filter((o): o is Word => !!o)];
       const forms = all.filter((x) => !kin.some((k) => inflectedForm(x, k)));
       for (const x of all) if (!forms.includes(x)) inflected.push([x, d]);
-      if (forms.length) rows.push(row(`<span class="dialect-dot ${d}"></span>${t(d)}`, forms.slice(0, 12).map(placed).join("")));
+      if (forms.length) rows.push(row(`<span class="dialect-dot ${d}"></span>${t(d)}`, forms.slice(0, 12).map(placed(d)).join("")));
     }
+    // an inflected form says which standard form it is (biret: humbet), its dialect, place and source
     if (inflected.length)
-      rows.push(row(bi("Forma të fjalës në dialekte", "Forms of the word in the dialects"), inflected.slice(0, 12).map(([x, d]) => chip(x, "", false).replace(/<\/(a|span)>$/, `<small><span class="dialect-dot ${d}" aria-hidden="true"></span> ${t(d)}${placeOf.has(x) ? ` · ${h(placeOf.get(x)!)}` : ""}</small></$1>`)).join("")));
+      rows.push(row(bi("Forma të fjalës në dialekte", "Forms of the word in the dialects"), inflected.slice(0, 12).map(([x, d]) => {
+        const std = stdFormOf.get(`${x}|${d}`);
+        const tail = [std ? `= ${h(std)}` : "", where(x, d) ? h(where(x, d)) : ""].filter(Boolean).join(" · ");
+        return chip(x, "", false).replace(/<\/(a|span)>$/, `<small><span class="dialect-dot ${d}" aria-hidden="true"></span> ${t(d)}${tail ? ` · ${tail}` : ""}</small></$1>`);
+      }).join("")));
     if (fam.other.length) rows.push(row(bi("Për kuptimet e tjera", "For its other meanings"), fam.other.slice(0, 4).map((x) => chip(x, " also")).join("")));
   }
   if (root.length) rows.push(row(bi("Fjalë nga e njëjta rrënjë", "Words from the same root"), root.map((x) => chip(x, " also")).join("")));
