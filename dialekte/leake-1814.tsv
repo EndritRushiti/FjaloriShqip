@@ -41,7 +41,7 @@ dihmë	tosk	noun		ndihmë	assistance
 dihmës	tosk	noun		ndihmës	assistant		
 herë	tosk	noun		herë	time, turn		
 gëmim	tosk	noun		gjëmim	thunder		
-gëmon	tosk	verb		gjëmon	I thunder		
+gëmon	tosk	verb		gjëmoj	I thunder		
 bumbbelim	tosk	noun		bubullimë	thunder		
 krohitë	tosk	noun		krua	source of		
 pulist	tosk	noun		pulisht	young ass		
@@ -68,8 +68,8 @@ dzgeth	tosk	verb		zgjedh	I choose, select
 hehibe	tosk	noun		heqibe	pair of bags		
 hark	tosk	noun		hark	bow		
 husmekjar	tosk	noun		hyzmeqar	servant		
-ghjave	tosk	noun		javë	week		
-ghjetë	tosk	noun		jetë	age		
+jave	tosk	noun		javë	week		
+jetë	tosk	noun		jetë	age		
 fildisi	tosk	noun		fildish	ivory		
 spërësë	tosk	noun		shpresë			
 hunj	tosk	verb		hyj	I enter		
@@ -99,7 +99,7 @@ kaljorës	tosk	noun		kalorës	horseman
 keronj	tosk	verb		qëroj	I cleanse		
 kohë	tosk	noun		kohë	time, weather, season		
 mishërë	tosk	noun		misër	maize		
-kaloghier	tosk	noun		kallogjer	monk		
+kalogjer	tosk	noun		kallogjer	monk		
 koljube	tosk	noun		kolibe	hut, shed		
 hic	tosk	adv		hiç	no one		
 kanishtrë	tosk	noun		kanistër	basket		
@@ -111,7 +111,7 @@ këros	tosk	noun		qeros	scald-headed
 kalja	tosk	noun		kala	castle		
 pastahi	tosk	adv		pastaj	afterwards, behind		
 madhështohem	tosk	verb		madhështohem	I boast		
-dërngem	tosk	verb		dergjem	I lie down		
+dërngem	tosk	verb		dirgjem	I lie down		
 kili	tosk	noun		qeli	cell		
 keramidhë	tosk	noun		qeramidhe	tile		
 heth	tosk	verb		hedh	I pour out, (liquors to drin		
@@ -123,7 +123,7 @@ vieth	tosk	verb		vjedh	I steal
 harami	tosk	noun		harami	robber		
 klocit	tosk	verb		kllocit	I brood, hatch		
 barkmath	tosk	adj		barkmadh	great-bellied		
-ljahika	tosk	noun		lajka	flattery		
+ljahika	tosk	noun		lajkë	flattery		
 shkutonj	tosk	verb		shkurtoj	I shorten		
 rreh	tosk	verb		rrah	I pound, bruise		
 zahmet	tosk	noun		zahmet	labor, fatigue		
@@ -156,7 +156,7 @@ ljampadhe	tosk	noun		llambadhë	torch
 gint	tosk	noun		gjind	people		
 dodhem	tosk	verb		ndodhem	attain accidentally		
 dodhet	tosk	verb		ndodhet	it happens		
-virghir	tosk	noun		virgjër	virgin		
+virgjir	tosk	noun		virgjër	virgin		
 giush	tosk	noun		gjysh	grandfather		
 penkonj	tosk	verb		pengoj	I trip, (neuter)		
 vjehër	tosk	noun		vjehërr	father-in-law		
@@ -180,7 +180,7 @@ fikir	tosk	noun		mendim	thought
 pelhurë	tosk	noun		pëlhurë	cloth		
 peshkadzi	tosk	noun		peshkatar	fisherman		
 ljuanj	tosk	verb		luaj	I play		
-ghesilë	tosk	noun		gjesdisje	green		
+jesilë	tosk	adj		gjelbër	green		
 sahanë	tosk	noun		sahan	kettle		
 sahat	tosk	noun		sahat	hour		
 nisan	tosk	noun		nishan	mark, note		
@@ -197,10 +197,9 @@ getëk	tosk	adv		gjetkë	elsewhere
 meaft	tosk	adv		mjaft	sufficiently		
 spehiton	tosk	verb		shpejtoj	to hurry		
 zaranonj	tosk	verb		dëmtoj	to harm		
-foundos	tosk	verb		fundos	to sink		
 girem	tosk	verb		ngjirem	to be hoarse		
 skëb	tosk	noun		shkëmb	rock		
-fkinjeronj	tosk	verb		fqinjësoj	to be a neighbour		
+fkinjeronj	tosk	verb		fqinjëroj	to be a neighbour		
 vgit	tosk	noun		jevg	gypsy		
 diathtë	tosk	adj		djathtë	right		
 drehtë	tosk	adj		drejtë	just		
@@ -210,26 +209,26 @@ simvjenmë	tosk	adj		sivjetshëm	of this year
 dienmë	tosk	adj		djeshëm	of yesterday		
 ushkjuerë	tosk	adj		ushqyes	nutritive		
 tushkjuer	tosk	noun		ushqim	food		
-liadz	tosk	noun		ilaç	medicine		
+liaç	tosk	noun		ilaç	medicine		
 paskurë	tosk	noun		pasqyrë	mirror		
 kjara	tosk	noun		qarë	tears		
 kimendërudhur	tosk	adj		leshdredhur	curly-haired		
 sëmbashkim	tosk	adj		përbashkët	common		
 blehë	tosk	noun		pleh	manure		
-kuljadz	tosk	noun		kulaç	roll of bread		
-jakmalandis	tosk	verb		plaçkis	to pillage		
+kuljaç	tosk	noun		kulaç	roll of bread		
+jakmalandis	tosk	verb		plaçkit	to pillage		
 shurdërë	tosk	adj		shurdhër	deaf		
 derton	tosk	verb		ndërtoj	to build		
-ina	tosk	noun		ije	flank		
+ina	tosk	noun		ijë	flank		
 lenken	tosk	noun		legen	basin		
-ahdzi	tosk	noun		gjellëbërës	cook		
+ahçi	tosk	noun		gjellëbërës	cook		
 pënkënj	tosk	verb		pëgërej	to soil		
 fakje	tosk	noun		faqe	cheek		
-bgheth	tosk	verb		mbledh	to collect		
+bjeth	tosk	verb		mbledh	to collect		
 maimunj	tosk	noun		majmun	ape		
 kërtonj	tosk	verb		qortoj	to reprimand		
-falëdzi	tosk	noun		fallxhi	fortune-teller		
-ghjastek	tosk	noun		jastëk	pillow		
+falëxhi	tosk	noun		fallxhi	fortune-teller		
+jastek	tosk	noun		jastëk	pillow		
 maraith	tosk	noun		maraj	fennel		
 sait	tosk	noun		shahit	witness		
 pertup	tosk	verb		përtyp	to chew		
@@ -260,6 +259,6 @@ paxonj	tosk	verb		pakësoj	to diminish
 githë	tosk	adj		gjithë	all		
 hicfarë	tosk	adv		hiçfarë	not at all		
 urhëronj	tosk	verb		urdhëroj	to command		
-ghetim	tosk	noun		jetim	orphan		
+jetim	tosk	noun		jetim	orphan		
 vatulë	tosk	noun		vetull	eyebrow		
 pësk	tosk	noun		peshk	fish		

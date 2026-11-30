@@ -1,0 +1,110 @@
+# Forma dialektore që tregojnë një fjalë standarde që nuk është në fjalor (për t'u kontrolluar me dorë). Nuk lexohet nga ndërtimi.
+# Dialect forms pointing to a standard word that is not in the dictionary (to check by hand). Not read by the build.
+# skedari: forma → fjala standarde e shënuar   (fjalë të ngjashme që ekzistojnë)
+
+dozon-1879.tsv: ergjencerë → argjenteri
+dozon-1879.tsv: gjumesh → përgjumur
+dozon-1879.tsv: mungris → pëllet
+dozon-1879.tsv: ndruaj → trembem
+fiorilli-2002.tsv: arrësiret → errësohet
+fiorilli-2002.tsv: natnet → natën
+fiorilli-2002.tsv: përgjugjem → gjunjëzohem
+gallo-sanmarzano.tsv: gjëmsëmotër → gjysmëmotër
+gallo-sanmarzano.tsv: nagasem → ngutem   (nguqem / ngurem)
+gallo-sanmarzano.tsv: sinxitër → synxirë
+gazulli-1942.tsv: blojë → bluajtje
+gazulli-1942.tsv: cijtë → ciks
+gazulli-1942.tsv: fik-hindi → fiqdeti
+gazulli-1942.tsv: grreban → kërrusur
+gazulli-1942.tsv: irë → nxihem   (ndihem / nxehem / njihem)
+gazulli-1942.tsv: kacu → kon
+gazulli-1942.tsv: karrapuc → kërrusur
+gazulli-1942.tsv: kashtull → kashta e kumbarës
+gazulli-1942.tsv: kokërrduçe → gogëzhinë
+gazulli-1942.tsv: krape → vezore   (verore / vezor / vizore)
+gazulli-1942.tsv: mbërdhezë → skuqem   (skeqem / skluqem / skutem)
+gazulli-1942.tsv: mges → mrizë   (mizë / mriz)
+gazulli-1942.tsv: meshnue → matufosem
+gazulli-1942.tsv: mukue → pëllet
+gazulli-1942.tsv: ndiçë → bajatet
+gazulli-1942.tsv: pishkullue → pëshpëris   (përshpëris / pëshpërit)
+gazulli-1942.tsv: prrëz → mrizë   (mizë / mriz)
+gazulli-1942.tsv: pulveshe → shytë   (shotë / shyta / shytëz)
+gazulli-1942.tsv: ryzue → vjetërohet
+gazulli-1942.tsv: rrezigall → jeshile bakri
+gazulli-1942.tsv: rrogteshë → rrogëtare   (rrogëtar / rrogtare)
+gazulli-1942.tsv: rrokaz → fyt për fyt
+gazulli-1942.tsv: samtim → amshti   (amështi / amshi)
+gazulli-1942.tsv: somin → sumënë
+gazulli-1942.tsv: shatuer → shatues   (shartues / shtues)
+gazulli-1942.tsv: shgorëç → zgavruar
+gazulli-1942.tsv: shkalë → shembet
+gazulli-1942.tsv: shkjepuq → shkjepët
+gazulli-1942.tsv: shkjukë → shkloçkoj
+gazulli-1942.tsv: shkurue → shkrumbohet
+gazulli-1942.tsv: shkurrue → shkurros
+gazulli-1942.tsv: shplakan → shkurtuar
+gazulli-1942.tsv: shtonë → minë
+gazulli-1942.tsv: shvalë → shembet
+gazulli-1942.tsv: tirë → shkulë   (shkul / shkulës / shkulkë)
+gazulli-1942.tsv: trevestar → bashkëngrënës
+gazulli-1942.tsv: vejan → burrë i ve
+gazulli-1942.tsv: veldrue → lecketohet
+gazulli-1942.tsv: vitëm → vizuar   (vizar / vizual)
+gazulli-1942.tsv: vorbëtinë → gropë karstike
+gazulli-1942.tsv: zdranglue → lecketoj
+gazulli-1942.tsv: zhgorrç → zgavruar
+gazulli-1942.tsv: xanas → fyt për fyt
+gazulli-1942.tsv: canglill → çantë dore
+gazulli-1942.tsv: dredhtë → shtrënguar
+gazulli-1942.tsv: hana zjarm → hënë e re
+gazulli-1942.tsv: jermsinë → sumënë
+gazulli-1942.tsv: kaçël → shkjepët
+gazulli-1942.tsv: karbaleshë → kataleshem
+gazulli-1942.tsv: piculi → stoli   (stali / stol)
+gazulli-1942.tsv: pujkue → dobësohem
+kristoforidhi-1904.tsv: venëqitës → verëhedhës
+kristoforidhi-1904.tsv: fikçe → benk
+kristoforidhi-1904.tsv: verdhele → benk
+kristoforidhi-1904.tsv: gëlqeretar → gëlqerexhi
+kristoforidhi-1904.tsv: gjashtëmëfishtë → gjashtëfishtë
+kristoforidhi-1904.tsv: jakni → ejani
+kristoforidhi-1904.tsv: jevgjitkë → jevgë   (jevg / jevkë)
+kristoforidhi-1904.tsv: kalaisem → kallajisem
+kristoforidhi-1904.tsv: kolitem → kollitem
+kristoforidhi-1904.tsv: kollem → kollitem
+kristoforidhi-1904.tsv: ngethem → rrëqethem
+kristoforidhi-1904.tsv: mungonj → mëngoj   (mënoj / mërgoj / mungoj)
+kristoforidhi-1904.tsv: mifem → mihem   (mahem / mehem)
+kristoforidhi-1904.tsv: neserët → nesërmet
+kristoforidhi-1904.tsv: padanë → padhënë   (pahënë / pathënë)
+kristoforidhi-1904.tsv: parathanëse → parathënëse
+kristoforidhi-1904.tsv: burbulehem → përmëlehem
+kristoforidhi-1904.tsv: përshëndosem → përshëndetem
+kristoforidhi-1904.tsv: pipëlij → pëshpëris   (përshpëris / pëshpërit)
+kristoforidhi-1904.tsv: pipëllonj → pëshpëris   (përshpëris / pëshpërit)
+kristoforidhi-1904.tsv: pipëlloj → pëshpëris   (përshpëris / pëshpërit)
+kristoforidhi-1904.tsv: pishoj → pëshpëris   (përshpëris / pëshpërit)
+kristoforidhi-1904.tsv: puthisem → puthitem
+kristoforidhi-1904.tsv: puthtohem → puthitem
+kristoforidhi-1904.tsv: rrëkethem → rrëqethem
+kristoforidhi-1904.tsv: shelqem → kripem   (krifem / krihem)
+kristoforidhi-1904.tsv: shkerdhyhem → shpërbëhem
+kristoforidhi-1904.tsv: shtërpat → dhi shterpë
+kristoforidhi-1904.tsv: tërqethem → rrëqethem
+leake-1814.tsv: shuristë → rërishtë
+leake-1814.tsv: pljakth → plakth
+leake-1814.tsv: hehibe → heqibe
+leake-1814.tsv: belkim → belki
+leake-1814.tsv: klocit → kllocit
+leake-1814.tsv: tahtabitë → tahtabiti
+leake-1814.tsv: liahithi → lathos
+leake-1814.tsv: ljazëm → lazem
+leake-1814.tsv: fljokë → flokë   (flakë / floçkë / flok)
+leake-1814.tsv: kjara → qarë
+leake-1814.tsv: pënkënj → pëgërej
+leake-1814.tsv: betem → mbetem   (mbretem / mbytem / mletem)
+leake-1814.tsv: hicfarë → hiçfarë
+mann-1948.tsv: dënesme → dënesë   (dëlesë / dnesë)
+mann-1948.tsv: uruer → uruar
+molise-arberesh.tsv: koqarele → binjake   (binjak / bonjake)

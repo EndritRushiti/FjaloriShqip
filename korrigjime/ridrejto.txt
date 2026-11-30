@@ -70,3 +70,18 @@ muakhi|muaj
 khest|hesht
 spekht|shpejt
 khicfarë|hiçfarë
+
+# Leake 1814: shkronja greke të kthyera gabim (γ = j/gj, ου = u, τζ = ç/xh), 30 nëntor 2026
+ghjave|javë
+ghjetë|jetë
+ghjastek|jastëk
+ghetim|jetim
+ghesilë|gjelbër
+kaloghier|kallogjer
+virghir|virgjër
+bgheth|mbledh
+foundos|fundos
+liadz|ilaç
+kuljadz|kulaç
+ahdzi|gjellëbërës
+falëdzi|fallxhi

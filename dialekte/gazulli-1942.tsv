@@ -260,7 +260,7 @@ drëth	gheg	noun	m	dredhëz	wild strawberry		Malësi e Madhe
 drobull	gheg	noun	m		gannet; clumsy person		Malësi e Madhe
 drujç	gheg	adj		drunjtë	wooden		Malësi e Madhe
 druejshëm	gheg	adj		tmerrshëm	terrible, fearsome		Pukë
-drunue	gheg	verb		drunjëzohem	to harden like wood		Malësi e Madhe
+drunue	gheg	verb		drunjëzohet	to harden like wood		Malësi e Madhe
 dufi	gheg	noun	m	aromë	fragrance		Zadrimë
 duhaç	gheg	noun	m	shakullinë	whirlwind; big gust		Malësi e Madhe
 duhak	gheg	adj		fuqishëm	very strong, powerful		Malësi e Madhe
@@ -566,7 +566,7 @@ hermue	gheg	verb		gërmoj	to dig		Pukë
 heshëm	gheg	noun	m		great hardship		Zadrimë
 hjekakeq	gheg	adj		përvuajtur	long-suffering		Zadrimë
 hjekë	gheg	noun	f	agoni	agony; attempt (on someone's life)		Malësi e Madhe
-hjeksë	gheg	noun	f	bishtkalë	field horsetail		Kelmend
+hjeksë	gheg	noun	f	bishtkali	field horsetail		Kelmend
 hijeçe	gheg	adj		hijedashës	shade-loving		Malësi e Madhe
 hijelehtë	gheg	adj			pleasant, likeable		Pukë
 hijenue	gheg	verb			to rest in the shade at noon		Pukë
@@ -718,7 +718,7 @@ kërcingël	gheg	adj		thatanik	skinny		Pult
 kërkëth	gheg	adj		vogël	tiny (child)		Malësi e Madhe
 kërsiçël	gheg	noun	f		crackling seeds		Malësi e Madhe
 kërthëndezë	gheg	verb			to take heart; to blush		Malësi e Madhe
-kërthiçë	gheg	verb		qaravitem	to whimper, to blubber		Malësi e Madhe
+kërthiçë	gheg	verb		qarravitem	to whimper, to blubber		Malësi e Madhe
 kërthiçël	gheg	noun	f		sickly whining woman		Shkodër
 kërthigël	gheg	noun	f		forked pole (for hanging leaves)		Malësi e Madhe
 kërrajlë	gheg	noun	f	skelet	skeleton		Malësi e Madhe
@@ -1120,7 +1120,7 @@ mrrodel	gheg	adj		pagdhendur	uncouth		Malësi e Madhe
 mrrodh	gheg	adj		vrenjt	sullen		Kelmend
 mrrole	gheg	adj		vrenjt	sullen		Pukë
 mrrolë	gheg	verb		vrenjt	to sulk		Pukë
-mrrutë	gheg	verb		thahet	to shrivel from drought		Malësi e Madhe
+mrrutë	gheg	verb		thahem	to shrivel from drought		Malësi e Madhe
 msukadël	gheg	adj			thick-set, thick-lipped		Zadrimë
 mtue	gheg	verb		pretendoj	to claim		Dukagjin
 muque	gheg	verb		grumbulloj	to heap up		Malësi e Madhe
@@ -1344,7 +1344,7 @@ pështjellcë	gheg	noun	f	morënzë	bindweed		Malësi e Madhe
 pët pët	gheg	adv		ngadalë	softly		Dukagjin
 petanuer	gheg	adj			terraced		Malësi e Madhe
 pëshqitë	gheg	verb		rrëshqas	to slip		Malësi e Madhe
-pështjerrë	gheg	noun	f	mushqerrë	yearling heifer		Zadrimë
+pështjerrë	gheg	noun	f	mëshqerrë	yearling heifer		Zadrimë
 pështueshëm	gheg	adj		shëndoshë	spared, unharmed		Pult
 pështjerzë	gheg	noun	f		place with pits		Malësi e Madhe
 petullue	gheg	verb		spitullohem	to show off, to act affectedly		Malësi e Madhe
@@ -1979,9 +1979,9 @@ tumbullac	gheg	noun	m		swim bladder		Zadrimë
 tumirë	gheg	verb		miratoj	to approve		Malësi e Madhe
 turrahitë	gheg	verb			to digress		Malësi e Madhe
 tutukue	gheg	verb		ngacmoj	to needle (with words)		Malësi e Madhe
-tyfë	gheg	verb		kundërmon	to exhale (a smell)		Zadrimë
+tyfë	gheg	verb		kundërmoj	to exhale (a smell)		Zadrimë
 tyftajë	gheg	noun	f	kundërmim	strong smell		Zadrimë
-tyftajue	gheg	verb		kundërmon	to give off a smell		Shkodër
+tyftajue	gheg	verb		kundërmoj	to give off a smell		Shkodër
 tykë	gheg	noun	f	shpinë	blunt edge (of a razor)		Malësi e Madhe
 tymën	gheg	noun	m	tezgjah	warp		Zadrimë
 thaqkë	gheg	noun	f		crab apple		Lezhë
@@ -2129,7 +2129,7 @@ zërhallë	gheg	verb		argëtohem	to revel		Malësi e Madhe
 zdranglue	gheg	verb		lecketoj	to tear to rags		Malësi e Madhe
 zdritë	gheg	verb		tejdukem	to show through		Malësi e Madhe
 zdritshëm	gheg	adj		tejdukshëm	translucent		Malësi e Madhe
-zduhue	gheg	verb		shpërthen	to burst into leaf		Pukë
+zduhue	gheg	verb		shpërthej	to burst into leaf		Pukë
 zë	gheg	noun	f		black cow		Zadrimë
 zgrypëtas	gheg	adv		kursim	sparingly		Mirditë
 zgrrojç	gheg	adj		poroz	porous		Malësi e Madhe
@@ -2140,7 +2140,7 @@ zgurth	gheg	adj			decrepit		Malësi e Madhe
 zgjymët	gheg	adj		konkav	concave		Malësi e Madhe
 ziu	gheg	noun	m		hard times		Malësi e Madhe
 ziç	gheg	noun	m	mundim	hardship		Malësi e Madhe
-zie	gheg	verb		ngjitet	to fuse, to knit		Malësi e Madhe
+zie	gheg	verb		ngjitem	to fuse, to knit		Malësi e Madhe
 zit	gheg	noun	m	merak	eagerness		Zadrimë
 zitue	gheg	verb		nxit	to incite		Malësi e Madhe
 zjarth	gheg	noun	m		thrush (in infants)		Shkodër
@@ -2221,7 +2221,7 @@ fino	gheg	adv		krejt	completely		Zadrimë
 finojë	gheg	noun	f	hollësi	delicacy, refinement		Malësi e Madhe
 fit fit	gheg	adv		barabar	evenly		Shkodër
 fishkët	gheg	adj			empty (of a nut)		Malësi e Madhe
-fjafue	gheg	verb		fërshëllen	to hiss (of a snake)		Mirditë
+fjafue	gheg	verb		fërshëllej	to hiss (of a snake)		Mirditë
 frigakëq	gheg	adj		frikacak	timid		Zadrimë
 frujletë	gheg	noun	f		bird rattle		Mirditë
 galabër	gheg	adj			big and loose-limbed		Malësi e Madhe
@@ -2327,7 +2327,7 @@ rrukajë	gheg	noun	f	rrëkajë	rivulet		Malësi e Madhe
 rrumçakue	gheg	verb		këput	to lop off		Malësi e Madhe
 rrymuer	gheg	adj		pjerrët	sloping (of land)		Malësi e Madhe
 rrypue	gheg	verb			to cut into strips		Malësi e Madhe
-sendth	gheg	noun	m	sendi	thingummy		Pukë
+sendth	gheg	noun	m	send	thingummy		Pukë
 skapërdhinë	gheg	noun	f		throwing stone		Malësi e Madhe
 urzelik	gheg	noun	m		biting stonecrop		Malësi e Madhe
 ushël	gheg	noun	f	flluskë	blister		Pukë
