@@ -22,6 +22,8 @@ const checks: [string, (w: Word) => boolean][] = [
   ["description has a colon or semicolon inside a sentence", (w) => !!w.description && /[;:](\s|$)/.test(w.description.text)],
   // "luftim: Luftimi", "fisnikëri: Fisnikëria": the word itself with the definite article
   ["description is only the definite form of the word", (w) => !!w.description && /^\S+$/.test(norm(w.description.text)) && [w.word + "i", w.word + "a", w.word + "ja", w.word + "u", w.word.replace(/ë$/, "") + "a", w.word.replace(/e$/, "") + "a"].includes(norm(w.description.text))],
+  // "Trajtë tjetër e fjalës «duroj», Përballoj…": a new sentence after the head word, joined by a comma
+  ["description joins two sentences with a comma after «word»", (w) => !!w.description && /(?:Trajtë|Formë)[^«.]{0,40} e fjalës «[^»]+», \p{Lu}/u.test(w.description.text)],
   ["headword is a misspelling", (w) => glosses(w).some((s) => /misspelling of|nonstandard spelling/i.test(s.gloss))],
 ];
 
