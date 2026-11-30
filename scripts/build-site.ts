@@ -881,6 +881,28 @@ function sameRoot(w: Word, skip: Set<string>): string[] {
   return (byRoot.get(rootWord(w.word)) ?? []).filter((x) => x !== w.word && !skip.has(x)).sort((a, b) => (byWord.get(b)?.frequency ?? 0) - (byWord.get(a)?.frequency ?? 0)).slice(0, 12);
 }
 
+/** A word written plainly for root matching: no accents, rr = r, ll = l (bjerr, bjer, bier). */
+const rootNorm = (x: string) => x.toLowerCase().normalize("NFC").replace(/[âáà]/g, "a").replace(/[êéè]/g, "e").replace(/[îí]/g, "i").replace(/[ôó]/g, "o").replace(/[ûú]/g, "u").replace(/ŷ/g, "y");
+/** The prefix z-/zh-/s-/sh- before a consonant: zbier = z- + bier, shkul = sh- + kul. */
+const ROOT_PREFIX = /^(zh|sh|z|s)(?=(?:gj|nj|xh|th|dh|ll|rr|[bcçdfghklmnpqrtvx]))(?=.{3})/;
+/** The consonants of a word in order, the prefix left out: bjerr, bier → br; biret → brt; zbirem → brm. */
+function rootSkeleton(x: string): string {
+  return rootNorm(x).replace(ROOT_PREFIX, "").replace(/gj/g, "G").replace(/nj/g, "N").replace(/xh/g, "X").replace(/zh/g, "Z").replace(/sh/g, "S").replace(/th/g, "T").replace(/dh/g, "D")
+    .replace(/[aeëiouyj]/g, "").replace(/(.)\1+/g, "$1");
+}
+/**
+ * The words of one family that share a root with this word: the shortest consonant frame they have in common
+ * (br for bjerr, never more than two consonants shorter than its own), and every word built on it with at most
+ * two more consonants (biret, zbirem, bjerrun).
+ * Only words already linked by meaning are compared, so a short frame cannot pull in a stranger.
+ */
+function rootGroup(word: string, members: string[]): string[] {
+  const me = rootSkeleton(word);
+  if (me.length < 2) return [];
+  const anchor = [...members, word].map(rootSkeleton).filter((s) => s.length >= Math.max(2, me.length - 2) && me.startsWith(s)).sort((a, b) => a.length - b.length)[0] ?? me;
+  return [word, ...members.filter((x) => x !== word && rootSkeleton(x).startsWith(anchor) && rootSkeleton(x).length <= anchor.length + 2)];
+}
+
 /**
  * Meyer (1891) notes where an Arbëresh form is said: "(cal. Rada)", "(sic. Piana)". Calabria, Sicily and Piana
  * (Hora e Arbëreshëvet) are read from the note, so the form shows its place and goes on the map.
@@ -1126,6 +1148,23 @@ function sameMeaningCard(w: Word): string {
         const tail = [std ? `= ${h(std)}` : "", where(x, d) ? h(where(x, d)) : ""].filter(Boolean).join(" · ");
         return chip(x, "", false).replace(/<\/(a|span)>$/, `<small><span class="dialect-dot ${d}" aria-hidden="true"></span> ${t(d)}${tail ? ` · ${tail}` : ""}</small></$1>`);
       }).join("")));
+    // forms of one root across the standard and the dialects: bjerr, bierr, bjer, biret, zbier (z- + bier)
+    if (w.word !== fam.main.word) {
+      const dialectsOf = (x: string) => fam.dialects.get(x) ?? [];
+      const members = [...new Set([fam.main.word, ...fam.others, ...fam.dialects.keys()])];
+      const group = rootGroup(w.word, members);
+      if (group.length >= 3)
+        rows.push(row(bi("Nga e njëjta rrënjë", "From the same root"), group.slice(0, 12).map((x) => {
+          const ds = dialectsOf(x);
+          const bw = byWord.get(x);
+          const what = ds.length ? ds.map((d) => t(d)).join(", ") : bw?.dialectOnly?.length ? bw.dialectOnly.map((d) => t(d)).join(", ") : bw ? bi("standard", "standard") : "";
+          // the prefix is named only when the family also has the form without it (zbier beside bier, not shtrembëroj)
+          const pre0 = ROOT_PREFIX.exec(rootNorm(x))?.[1];
+          const pre = pre0 && group.some((y) => !rootNorm(y).startsWith(pre0)) ? pre0 : undefined;
+          const note = [what, pre ? bi(`me parashtesën ${pre}-`, `with the prefix ${pre}-`) : ""].filter(Boolean).join(" · ");
+          return chip(x, "", false).replace(/<\/(a|span)>$/, `${x === w.word ? "" : `<small>${note}</small>`}</$1>`);
+        }).join("")));
+    }
     if (fam.other.length) rows.push(row(bi("Për kuptimet e tjera", "For its other meanings"), fam.other.slice(0, 4).map((x) => chip(x, " also")).join("")));
   }
   if (root.length) rows.push(row(bi("Fjalë nga e njëjta rrënjë", "Words from the same root"), root.map((x) => chip(x, " also")).join("")));
