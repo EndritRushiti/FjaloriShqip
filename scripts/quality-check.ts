@@ -35,4 +35,13 @@ for (const [name, test] of checks) {
   if (list && hits.length) console.log(hits.join("\n"));
   if (hits.length && process.env.GITHUB_ACTIONS) console.log(`::warning title=Data quality::${hits.length} words: ${name} (e.g. ${hits.slice(0, 5).join(", ")})`);
 }
+// Words added by hand that no outside source gives (proverbs aside): the word page says "Shtuar nga redaktori".
+// The ones there were on 2026-11-30 are known; a new hand-added word should name its source in korrigjime/burime.tsv.
+const KNOWN_SOURCELESS = 2934;
+const sourceless = words.filter((w) => !w.unverified && w.sources.every((s) => s === "editor" || s === "ai") && !(w.labels ?? []).includes("proverb")).map((w) => w.word);
+console.log(`  ${String(sourceless.length).padStart(6)}  hand-added words without an outside source (known: ${KNOWN_SOURCELESS})`);
+if (sourceless.length > KNOWN_SOURCELESS) {
+  console.log(`  hand-added words without a source went up by ${sourceless.length - KNOWN_SOURCELESS}: add their source to korrigjime/burime.tsv`);
+  if (process.env.GITHUB_ACTIONS) console.log(`::warning title=Data quality::${sourceless.length - KNOWN_SOURCELESS} new hand-added words have no source (korrigjime/burime.tsv)`);
+}
 console.log(problems ? `quality: ${problems} words need work` : "quality: no problems found");
