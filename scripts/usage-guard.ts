@@ -28,7 +28,7 @@ export const STOP = 0.95;
  * behind (the period of 10 Nov 2026 reached 900,000 although every deploy had passed this check), and for a fix
  * later in the period.
  */
-export const UPLOAD_BUDGET = 0.6;
+export const UPLOAD_BUDGET = 0.8; // one deploy on 30 Nov 2026 (every word page changed), back to 0.6 right after
 /** The most files an unattended (scheduled) deploy may upload: a bigger change waits for a deploy someone approves. */
 export const SCHEDULED_MAX = 30_000;
 /** A ceiling no deploy may pass, even if UPLOAD_BUDGET is raised by hand for one deploy. */
