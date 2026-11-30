@@ -74,6 +74,21 @@ const link2 = (a: string, b: string) => (listedSynonyms.get(a) ?? listedSynonyms
 // "b lists a as a synonym": used for a only when they also share an English meaning
 const reverseSynonyms = new Map<string, Set<string>>();
 const reverse = (a: string, b: string) => (reverseSynonyms.get(a) ?? reverseSynonyms.set(a, new Set()).get(a)!).add(b);
+/**
+ * English words with several unrelated meanings (trial: a court case or a test; table: furniture or a list;
+ * goal: in football or in life). Two Albanian words that share only such a word are not the same meaning.
+ */
+const AMBIGUOUS = new Set([
+  "trial", "seize", "draw", "party", "scale", "board", "floor", "plate", "shot", "bond", "pole", "appearance",
+  "qualify", "transfer", "submit", "break", "drop", "table", "goal", "rest", "face", "case", "present", "fair",
+  "light", "right", "fine", "bark", "bat", "spring", "watch", "letter", "ring", "club", "mine", "pitch", "train",
+  "interest", "order", "note", "sentence", "charge", "cell", "file", "key", "mark", "park", "race", "sound",
+  "state", "suit", "tie", "wave", "well", "deal", "express", "match", "bank", "lead", "post", "stock", "bill",
+  "plant", "date", "fit", "figure", "form", "issue", "line", "point", "power", "court", "count", "cross",
+  "degree", "field", "glass", "ground", "head", "lap", "lie", "list", "nail", "pound", "pupil",
+  "range", "record", "rock", "row", "ruler", "seal", "second", "sign", "space", "staff", "stamp", "stand",
+  "step", "stick", "story", "strike", "tip", "track", "trunk", "volume", "will", "yard", "include",
+  "imply", ]);
 /** For each word, each English meaning and the words Wiktionary adds in brackets ("*" when one use has none). */
 const qualifiers = new Map<string, Map<string, Set<string>>>();
 const QUAL_STOP = new Set(["the", "and", "for", "with", "that", "from", "into", "something", "someone", "being", "used", "other", "also", "kind", "type", "especially", "usually"]);
@@ -132,6 +147,10 @@ for (const key of notSame) {
  */
 function sameSense(a: string, b: string, key: string): boolean {
   const qa = qualifiers.get(a)?.get(key), qb = qualifiers.get(b)?.get(key);
+  // an English word with several unrelated meanings links two words only when both brackets say which one
+  // (trial: gjyq or provë); another shared meaning, or a listed synonym, still links them
+  // two spellings of one word (drandofillë, drantofillë) always share their meaning
+  if (AMBIGUOUS.has(key) && (!qa || !qb || qa.has("*") || qb.has("*"))) return lev(a, b) <= Math.floor(Math.max(a.length, b.length) * 0.4);
   if (!qa || !qb || qa.has("*") || qb.has("*")) return true;
   const stem = (x: string) => x.slice(0, 5);
   const sb = new Set([...qb].map(stem));
