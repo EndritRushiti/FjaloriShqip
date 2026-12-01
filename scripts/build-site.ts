@@ -22,6 +22,8 @@ import { HIDDEN_TAGS, LANGUAGE_SQ, TAG_SQ } from "./lib/labels.js";
 
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, "dist");
+/** Like bi(), for text that already holds HTML (links, italics). */
+const biHtml = (sq: string, en: string) => `<span data-ui="sq">${sq}</span><span data-ui="en">${en}</span>`;
 const BASE = (process.env.BASE_PATH ?? "").replace(/\/$/, ""); // e.g. "/fjalorishqip" on GitHub Pages project sites
 const SITE_URL = process.env.SITE_URL ?? "";
 const PAGE_SIZE = 400;
@@ -640,7 +642,7 @@ ${breadcrumbs([[t("home"), url("/")], [`${t("letter")} ${h(letter.toUpperCase())
       <p class="word-sub">${pos.map((p) => `<span class="pos-pill">${bi(POS_SQ[p], POS_EN[p])}</span>`).join("")}${loanLabel(w)}${(w.dialectOnly ?? []).map((d) => `<span class="word-label dialect-label"><span class="dialect-dot ${d}"></span>${bi(`Fjalë ${({ arberesh: "arbëreshe", arvanitika: "arvanitase", gheg: "gege", tosk: "toske" } as Record<string, string>)[d]}`, `${({ arberesh: "Arbëresh", arvanitika: "Arvanitika", gheg: "Gheg", tosk: "Tosk" } as Record<string, string>)[d]} word`)}</span>`).join("")}${(w.labels ?? []).filter((l) => !(w.dialectOnly && /^(Arbëresh|Arvanitika)$/.test(l))).map((l) => `<span class="word-label">${bi(TAG_SQ[l] ?? l, l)}</span>`).join("")}${ipa.length ? `<span class="ipa">${h(ipa[0])}</span>` : ""}</p>
       ${albanianInstead(w)}
       <div class="word-meanings">
-      ${w.description ? `<p class="word-desc" lang="sq"><span class="lang-badge sq">SQ</span> ${h(w.description.text)}</p>` : ""}${bookLine(w)}${sourceLine(w)}
+      ${w.description ? `<p class="word-desc" lang="sq"><span class="lang-badge sq">SQ</span> ${h(w.description.text)}</p>` : ""}${sourcesLine(w)}${oldFormsLine(w)}
       ${firstGloss ? `<p class="word-summary" lang="en"><span class="lang-badge">EN</span>${approx ? `<span class="approx">≈ ${bi("i përafërt", "approximate")}</span>` : ""} ${enSummary(w, firstGloss)}</p>` : mainWord ? `<p class="word-summary" lang="en"><span class="lang-badge">EN</span> ${h(mainGloss.replace(/[“”]/g, ""))} <span class="muted small">(${bi("si", "as")} <a href="${wordUrl(mainWord.word)}" lang="sq">${h(mainWord.word)}</a>)</span></p>` : `<p class="word-summary no-english" data-ui="en" lang="en"><span class="lang-badge">EN</span> <i>No English meaning yet — the Albanian description is below.</i></p>`}
       </div>
       ${variant}${alsoNote}${partsNote(w)}
@@ -980,60 +982,92 @@ const formSources = new Map<string, Set<SourceId>>();
   }
 }
 /** Under the description: the books, with their year, that the word or one of its forms was taken from. Never a "year of the word". */
-function bookLine(w: Word): string {
-  const found = new Map<string, { st: SourceStory; forms: Set<string> }>();
-  const add = (id: string, form?: string) => {
-    const st = BOOK_OF.get(id);
-    if (!st) return;
-    const e = found.get(st.slug) ?? found.set(st.slug, { st, forms: new Set() }).get(st.slug)!;
-    if (form && form !== w.word) e.forms.add(form);
-  };
-  for (const id of w.sources ?? []) add(id);
-  for (const d of w.dialects ?? []) if (d.source) add(d.source, d.form);
-  if (!found.size) return "";
-  const list = [...found.values()].sort((a, b) => (a.st.year ?? 0) - (b.st.year ?? 0)).slice(0, 6);
-  const items = list.map(({ st, forms }) => `<a href="${url(`/burimet/${st.slug}/`)}">${h(bookName(st))}</a>${forms.size ? ` (<i lang="sq">${h([...forms].slice(0, 2).join(", "))}</i>)` : ""}`);
-  return `<p class="book-line">${icon.book(14)} <b>${bi("Në librat e vjetër", "In old books")}:</b> ${items.join(" · ")}${found.size > 6 ? ` · ${bi(`e ${found.size - 6} të tjerë`, `and ${found.size - 6} more`)}` : ""}</p>`;
-}
-
 /** Each source's page on /burimet/ (a book, a study, a digital source), by its id. */
 const STORY_OF = new Map<string, SourceStory>();
 for (const st of SOURCE_STORIES) for (const id of st.ids) if (!STORY_OF.has(id)) STORY_OF.set(id, st);
 /** Sources that are never named in the line: the descriptions (named on their own) and machine guesses. */
 const NOT_A_SOURCE = new Set<string>(["ai", "auto", "editor"]);
+/** What a dialect book says a form means (English, 6th column of dialekte/*.tsv): "hundurne|arvanitika" → "bran bread". */
+const formGloss = new Map<string, string>();
+{
+  const dir = path.join(ROOT, "dialekte");
+  for (const file of fs.readdirSync(dir).filter((x) => x.endsWith(".tsv")))
+    for (const line of fs.readFileSync(path.join(dir, file), "utf8").split(/\r?\n/)) {
+      if (!line || line.startsWith("#")) continue;
+      const c = line.split("\t");
+      const k = `${c[0]}|${c[1]}`;
+      if (c[5]?.trim() && !formGloss.has(k) && !/participle|form of|infinitive/i.test(c[5])) formGloss.set(k, c[5].trim());
+    }
+}
+const DIALECT_ADV: Record<string, [string, string]> = {
+  gheg: ["gegërisht", "Gheg"], tosk: ["toskërisht", "Tosk"], arberesh: ["arbërisht", "Arbëresh"], arvanitika: ["arvanitisht", "Arvanitika"],
+};
+/** Where each source's link goes: Wiktionary and Wikifjalori to the word's own entry, the others to /burimet/. */
+function sourceLink(id: string, w: Word): string {
+  const href =
+    id === "en-wiktionary" || id === "wiktionary-other" ? `https://en.wiktionary.org/wiki/${encodeURIComponent(w.word)}#Albanian`
+    : id === "sq-wiktionary" ? `https://sq.wiktionary.org/wiki/${encodeURIComponent(w.word)}`
+    : STORY_OF.has(id) ? url(`/burimet/${STORY_OF.get(id)!.slug}/`)
+    : url("/burimet/");
+  const ext = href.startsWith("http") ? ` rel="noopener"` : "";
+  return `<a href="${h(href)}"${ext}>${h(sourceShort(id as SourceId))}</a>`;
+}
 /**
- * "Burimet", under the description: every source the word comes from, each linked (Wiktionary and Wikifjalori to the
- * word's own entry, the others to their page on /burimet/), and who wrote the description. The dated books are
- * already named in "Në librat e vjetër" just above, so they are left out here. A word no outside source gives says
- * so plainly: a proverb is a folk proverb, any other word was added by the editor.
+ * "Burimi" or "Burimet", one line under the description: the sources the word itself was taken from, each once, the
+ * dated books first, then studies and digital sources. A word no outside source gives says so plainly: a proverb is a
+ * folk proverb, any other word was added by the editor. Last, who wrote the description.
  */
-function sourceLine(w: Word): string {
-  const ids = new Set<string>();
-  for (const id of w.sources ?? []) ids.add(id);
-  for (const e of w.entries) for (const id of e.sources ?? []) ids.add(id);
-  const own = [...ids].filter((id) => !NOT_A_SOURCE.has(id));
-  const shown = own.filter((id) => !BOOK_OF.has(id));
-  const items: string[] = [];
-  const seen = new Set<string>();
-  for (const id of shown) {
-    const name = sourceShort(id as SourceId);
-    if (seen.has(name)) continue;
-    seen.add(name);
-    const href =
-      id === "en-wiktionary" || id === "wiktionary-other" ? `https://en.wiktionary.org/wiki/${encodeURIComponent(w.word)}#Albanian`
-      : id === "sq-wiktionary" ? `https://sq.wiktionary.org/wiki/${encodeURIComponent(w.word)}`
-      : STORY_OF.has(id) ? url(`/burimet/${STORY_OF.get(id)!.slug}/`)
-      : url("/burimet/");
-    const ext = href.startsWith("http") ? ` rel="noopener"` : "";
-    items.push(`<a href="${h(href)}"${ext}>${h(name)}</a>`);
-  }
-  if (!own.length) {
-    if ((w.labels ?? []).includes("proverb")) items.push(bi("Fjalë e urtë popullore", "Folk proverb"));
-    else items.push(bi("Shtuar nga redaktori i FjaloriShqip", "Added by the FjaloriShqip editor"));
-  }
+function sourcesLine(w: Word): string {
+  const ids = new Map<string, { id: string; year: number }>();
+  const add = (id: string) => {
+    if (NOT_A_SOURCE.has(id)) return;
+    const k = BOOK_OF.get(id)?.slug ?? STORY_OF.get(id)?.slug ?? sourceShort(id as SourceId);
+    if (!ids.has(k)) ids.set(k, { id, year: BOOK_OF.get(id)?.year ?? 9999 });
+  };
+  for (const id of w.sources ?? []) add(id);
+  for (const e of w.entries) for (const id of e.sources ?? []) add(id);
+  const list = [...ids.values()].sort((a, b) => a.year - b.year);
+  const MAX = 8;
+  const parts = list.slice(0, MAX).map((x) => sourceLink(x.id, w));
+  if (list.length > MAX) parts.push(biHtml(`e ${list.length - MAX} të tjerë`, `and ${list.length - MAX} more`));
+  if (!list.length) parts.push((w.labels ?? []).includes("proverb") ? bi("Fjalë e urtë popullore", "Folk proverb") : bi("Shtuar nga redaktori i FjaloriShqip", "Added by the FjaloriShqip editor"));
   const desc = w.description ? ` · ${bi("Përshkrimi", "Description")} ${bi("shkruar nga FjaloriShqip", "written by FjaloriShqip")}` : "";
-  if (!items.length && !desc) return "";
-  return `<p class="book-line source-line">${icon.source(14)} <b>${bi("Burimet", "Sources")}:</b> ${items.join(" · ")}${items.length ? "" : bi("librat më lart", "the books above")}${desc}</p>`;
+  const label = list.length > 1 ? bi("Burimet", "Sources") : bi("Burimi", "Source");
+  return `<p class="book-line source-line">${icon.source(14)} <b>${label}:</b> ${parts.join(" · ")}${desc}</p>`;
+}
+/**
+ * A separate sentence for the old books that give the word in another form or dialect: "Në librat e vjetër, për
+ * «bukë», Meyer 1891 jep arvanitisht hundurne dhe arbërisht kravelë." In English mode each form also carries the
+ * meaning that book gives. This says how the word was written or said there, not where the word was taken from.
+ */
+function oldFormsLine(w: Word): string {
+  const books = new Map<string, { st: SourceStory; id: string; forms: { form: string; dialect: string }[] }>();
+  for (const d of w.dialects ?? []) {
+    const st = d.source ? BOOK_OF.get(d.source) : undefined;
+    if (!st || d.form === w.word) continue;
+    const b = books.get(st.slug) ?? books.set(st.slug, { st, id: d.source!, forms: [] }).get(st.slug)!;
+    if (!b.forms.some((f) => f.form === d.form)) b.forms.push({ form: d.form, dialect: d.dialect });
+  }
+  if (!books.size) return "";
+  const list = [...books.values()].sort((a, b) => (a.st.year ?? 0) - (b.st.year ?? 0)).slice(0, 4);
+  const join = (xs: string[], and: string) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} ${and} ${xs[xs.length - 1]}`);
+  // forms of one dialect together: "toskërisht hump dhe humburë", "arbërisht dëhjer, bjer dhe arvanitisht rrbjer"
+  const phrase = (forms: { form: string; dialect: string }[], lang: 0 | 1, and: string) => {
+    const groups = new Map<string, string[]>();
+    for (const f of forms.slice(0, 4)) {
+      const g = lang === 1 ? formGloss.get(`${f.form}|${f.dialect}`) : undefined;
+      (groups.get(f.dialect) ?? groups.set(f.dialect, []).get(f.dialect)!).push(`<i lang="sq">${h(f.form)}</i>${g ? ` “${h(g.split(/;|,/)[0].trim())}”` : ""}`);
+    }
+    const words = [...groups].flatMap(([d, xs]) => xs.map((x, i) => (i === 0 ? `${DIALECT_ADV[d]?.[lang] ?? ""} ${x}`.trim() : x)));
+    return join(words, and);
+  };
+  const sq = list.map((b) => `${sourceLink(b.id, w)} jep ${phrase(b.forms, 0, "dhe")}`);
+  const en = list.map((b) => `${sourceLink(b.id, w)} gives ${phrase(b.forms, 1, "and")}`);
+  const more = books.size > 4 ? biHtml(` Edhe ${books.size - 4} libra të tjerë.`, ` And ${books.size - 4} more books.`) : "";
+  return `<p class="book-line old-forms-line">${icon.book(14)} ${biHtml(
+    `Në librat e vjetër, për «${h(w.word)}», ${sq.join(". ")}.`,
+    `In old books, for “${h(w.word)}”, ${en.join(". ")}.`,
+  )}${more}</p>`;
 }
 
 // ── the map on word pages: where the forms of a word are said (src/site/harta.ts) ──
@@ -1903,7 +1937,6 @@ ${pageHead(
 }
 
 /** Like bi(), for trusted texts written here that contain HTML (links, bold). */
-const biHtml = (sq: string, en: string) => `<span data-ui="sq">${sq}</span><span data-ui="en">${en}</span>`;
 
 // ── /arberesh/: speakers send their own words (src/worker/fjalet.ts) ──
 /** Arbëresh villages and towns, by their Italian name, with the Arbëresh name where it is well known. */
