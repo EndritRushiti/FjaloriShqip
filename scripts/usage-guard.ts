@@ -28,7 +28,7 @@ export const STOP = 0.95;
  * behind (the period of 10 Nov 2026 reached 900,000 although every deploy had passed this check), and for a fix
  * later in the period.
  */
-export const UPLOAD_BUDGET = 0.65; // one small deploy on 1 Dec 2026 (the /arberesh/ page, ~70 files), back to 0.6 right after
+export const UPLOAD_BUDGET = 0.75; // one small deploy on 1 Dec 2026 (the /arberesh/ page, ~25 files), back to 0.6 right after
 /** The most files an unattended (scheduled) deploy may upload: a bigger change waits for a deploy someone approves. */
 export const SCHEDULED_MAX = 30_000;
 /** A ceiling no deploy may pass, even if UPLOAD_BUDGET is raised by hand for one deploy. */
@@ -142,6 +142,8 @@ async function main() {
     const line = `Uploads this billing period (since the ${BILLING_DAY}th): ${u.classA.toLocaleString("en")} used + ${planned.toLocaleString("en")} for this deploy = ${pct(u.classA + planned, FREE.classA)} of the free ${FREE.classA.toLocaleString("en")} (limit for deploys: ${Math.min(UPLOAD_BUDGET, HARD_CAP) * 100}%) → ${ok ? "OK" : "TOO MANY, nothing uploaded"}`;
     console.log(line);
     if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, line + "\n");
+    // a note on the run page, readable without signing in, so the real number is never a guess
+    if (process.env.GITHUB_ACTIONS) console.log(`::notice title=R2 uploads::${line}`);
     process.exitCode = ok ? 0 : 5;
     return;
   }

@@ -119,7 +119,7 @@ jobs:
           fi
           code=0
           npx tsx scripts/usage-guard.ts --budget "$planned" || code=$?
-          if [ "$code" = 5 ]; then echo "::error::This deploy would upload $planned files and pass 60% of this billing period's free uploads: nothing was uploaded. Deploy again in the next billing period (from the 10th), or make the change smaller."; exit 1; fi
+          if [ "$code" = 5 ]; then echo "::error::This deploy would upload $planned files and pass this billing period's upload limit for deploys (scripts/usage-guard.ts UPLOAD_BUDGET, exact numbers in the note above): nothing was uploaded. Deploy again in the next billing period (from the 10th), or make the change smaller."; exit 1; fi
           if [ "$code" != 0 ]; then echo "::error::Could not check this billing period's uploads: nothing was uploaded."; exit 1; fi
           # --checksum: only files whose content changed are uploaded; files no longer built are removed afterwards
           # --no-unicode-normalization: names are compared exactly, so a page stored with decomposed letters (e + ̈) is replaced by the composed one (ë) that browsers ask for
