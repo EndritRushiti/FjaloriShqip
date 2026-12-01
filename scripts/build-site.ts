@@ -1905,6 +1905,92 @@ ${pageHead(
 /** Like bi(), for trusted texts written here that contain HTML (links, bold). */
 const biHtml = (sq: string, en: string) => `<span data-ui="sq">${sq}</span><span data-ui="en">${en}</span>`;
 
+// ── /arberesh/: speakers send their own words (src/worker/fjalet.ts) ──
+/** Arbëresh villages and towns, by their Italian name, with the Arbëresh name where it is well known. */
+const ARBERESH_PLACES = [
+  "Piana degli Albanesi (Hora e Arbëreshëvet)", "Contessa Entellina (Kundisa)", "Santa Cristina Gela (Sëndastina)", "Lungro (Ungra)",
+  "Frascineto (Frasnita)", "Civita (Çifti)", "San Demetrio Corone (Shën Mitri)", "Santa Sofia d'Epiro (Shën Sofia)", "Spezzano Albanese (Spixana)",
+  "San Basile", "Acquaformosa (Firmoza)", "Firmo (Ferma)", "Plataci (Pllatëni)", "Vaccarizzo Albanese (Vakarici)", "San Giorgio Albanese",
+  "San Cosmo Albanese", "Falconara Albanese (Fallkunara)", "Cerzeto", "Carfizzi (Karfici)", "Pallagorio", "San Nicola dell'Alto", "Vena di Maida",
+  "Andali", "Marcedusa", "Caraffa di Catanzaro", "San Costantino Albanese", "San Paolo Albanese", "Barile (Barilli)", "Ginestra", "Maschito",
+  "Greci (Katundi)", "Ururi (Ruri)", "Portocannone (Portkanuni)", "Montecilfone", "Campomarino", "Chieuti", "Casalvecchio di Puglia",
+  "San Marzano di San Giuseppe (Shën Marcani)", "Villa Badessa",
+];
+/** One line in Albanian with the same line in Italian under it, for speakers who read Italian more easily. */
+const sqIt = (sq: string, it: string) => `<span class="fj-sq">${sq}</span><span class="fj-it" lang="it">${it}</span>`;
+function arbereshPage(): string {
+  const card = `<fieldset class="fj-card">
+      <legend><span class="fj-num">1</span> ${sqIt("Fjala", "Parola")}</legend>
+      <label class="fj-field"><span class="fj-label">${sqIt("Fjala jote, si e thoni ju", "La tua parola, come la dite voi")}</span>
+        <input name="word" type="text" maxlength="60" autocomplete="off" autocapitalize="off" lang="sq" placeholder="p.sh. biret"></label>
+      <label class="fj-field"><span class="fj-label">${sqIt("Çfarë do të thotë?", "Cosa significa?")} <small>${sqIt("në arbërisht, shqip a italisht", "in arbëresh, albanese o italiano")}</small></span>
+        <input name="meaning" type="text" maxlength="300" autocomplete="off" placeholder="p.sh. si perde"></label>
+      <label class="fj-field"><span class="fj-label">${sqIt("Si thuhet në shqipen standarde?", "Come si dice in albanese standard?")} <small>${sqIt("nëse e di", "se lo sai")}</small></span>
+        <input name="standard" type="text" maxlength="60" autocomplete="off" lang="sq" placeholder="p.sh. humbet"></label>
+      <label class="fj-field"><span class="fj-label">${sqIt("Një fjali ku e përdorni", "Una frase dove la usate")} <small>${sqIt("nëse do", "se vuoi")}</small></span>
+        <input name="example" type="text" maxlength="300" autocomplete="off" lang="sq"></label>
+      <button type="button" class="fj-remove" hidden>${sqIt("Hiqe këtë fjalë", "Togli questa parola")}</button>
+    </fieldset>`;
+  const body = `
+<div class="fj-page" data-fjalet>
+  <header class="fj-hero">
+    <p class="fj-kicker">${sqIt("Për arbëreshët e Italisë", "Per gli arbëreshë d'Italia")}</p>
+    <h1>${sqIt("Na ndihmo të ruajmë fjalët tona", "Aiutaci a conservare le nostre parole")}</h1>
+    <p class="fj-lead">${sqIt(
+      "Shkruaj fjalët që thoni në fshatin tuaj dhe çfarë do të thonë. Çdo fjalë ruhet në fjalorin e hapur të gjuhës shqipe, me emrin e fshatit tuaj.",
+      "Scrivi le parole che dite nel vostro paese e cosa significano. Ogni parola sarà conservata nel dizionario aperto della lingua albanese, con il nome del vostro paese.",
+    )}</p>
+    <ol class="fj-steps">
+      <li>${sqIt("Shkruaj fjalën", "Scrivi la parola")}</li>
+      <li>${sqIt("Shkruaj çfarë do të thotë", "Scrivi cosa significa")}</li>
+      <li>${sqIt("Zgjidh fshatin dhe dërgo", "Scegli il paese e invia")}</li>
+    </ol>
+  </header>
+  <form class="fj-form" novalidate>
+    <div class="fj-cards">${card}</div>
+    <button type="button" class="fj-add"><span class="fj-plus" aria-hidden="true">＋</span>${sqIt("Shto edhe një fjalë", "Aggiungi un'altra parola")}</button>
+    <fieldset class="fj-card fj-about">
+      <legend>${sqIt("Nga jeni?", "Di dove siete?")}</legend>
+      <label class="fj-field"><span class="fj-label">${sqIt("Fshati a qyteti", "Paese o città")}</span>
+        <input name="village" type="text" list="fj-places" maxlength="80" autocomplete="off" placeholder="p.sh. Hora e Arbëreshëvet">
+        <datalist id="fj-places">${ARBERESH_PLACES.map((x) => `<option value="${h(x)}">`).join("")}</datalist></label>
+      <label class="fj-field"><span class="fj-label">${sqIt("Emri juaj", "Il vostro nome")} <small>${sqIt("nëse doni t'ju falënderojmë", "se volete essere ringraziati")}</small></span>
+        <input name="name" type="text" maxlength="60" autocomplete="name"></label>
+      <label class="fj-check"><input name="consent" type="checkbox">
+        <span>${sqIt(
+          "Pranoj që këto fjalë të botohen lirisht në FjaloriShqip, që t'i shohin dhe t'i përdorin të gjithë.",
+          "Accetto che queste parole siano pubblicate liberamente su FjaloriShqip, perché tutti possano vederle e usarle.",
+        )}</span></label>
+      <input name="website" type="text" class="fj-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </fieldset>
+    <p class="fj-error" role="alert" hidden></p>
+    <button type="submit" class="fj-send">${sqIt("Dërgo fjalët", "Invia le parole")}</button>
+    <p class="fj-note">${sqIt(
+      "Nuk nevojitet llogari as email. Çdo fjalë lexohet nga redaktori para se të hyjë në fjalor.",
+      "Non servono account né email. Ogni parola viene letta dal redattore prima di entrare nel dizionario.",
+    )}</p>
+  </form>
+  <div class="fj-done" hidden>
+    <p class="fj-done-big">🎉 ${sqIt("Faleminderit shumë!", "Grazie mille!")}</p>
+    <p>${sqIt("Fjalët tuaja arritën. I lexojmë dhe i shtojmë në fjalor me emrin e fshatit tuaj.", "Le vostre parole sono arrivate. Le leggiamo e le aggiungiamo al dizionario con il nome del vostro paese.")}</p>
+    <button type="button" class="fj-again">${sqIt("Dërgo fjalë të tjera", "Invia altre parole")}</button>
+  </div>
+  <section class="fj-example">
+    <h2>${sqIt("Një shembull", "Un esempio")}</h2>
+    <p>${sqIt(
+      "Një folës arbëresh na tregoi fjalën <b>biret</b>, që në shqipen standarde është <b>humbet</b>. Tani ajo është në fjalor, me burimin «folës vendas».",
+      "Un parlante arbëresh ci ha detto la parola <b>biret</b>, che in albanese standard è <b>humbet</b>. Ora è nel dizionario, con la fonte «parlante nativo».",
+    )} <a href="${wordUrl("biret")}">${sqIt("Shiko fjalën", "Vedi la parola")} →</a></p>
+  </section>
+</div>`;
+  return layout({
+    title: "Fjalët arbëreshe, na ndihmo t'i ruajmë | FjaloriShqip",
+    description: "Shkruaj fjalët arbëreshe që thoni në fshatin tuaj dhe çfarë do të thonë. Scrivi le parole arbëreshe del tuo paese e cosa significano.",
+    body,
+    canonical: "/arberesh/",
+  });
+}
+
 function aboutPage(): string {
   const body = `
 ${pageHead(t("about"), bi("Çdo fjalë shqipe, e ruajtur për brezat që vijnë.", "Every Albanian word, kept for the generations to come."))}
@@ -2253,6 +2339,7 @@ function apiWord(w: Word): object {
   console.log(`source pages: ${sourcePages.length}`);
   write("api/index.html", apiPage());
   write("rreth/index.html", aboutPage());
+  write("arberesh/index.html", arbereshPage());
   // the app and notifications page is not offered for now (appPage is kept for later)
   write("kerko/index.html", searchPage());
   write("404.html", notFoundPage());
@@ -2402,7 +2489,7 @@ function apiWord(w: Word): object {
 
   // ── search engines: sitemaps and robots.txt ──
   // every page that should be found: home, info pages, letter pages and all word pages
-  const pages = ["/", "/burimet/", ...SOURCE_STORIES.map((x) => `/burimet/${x.slug}/`), "/api/", "/rreth/", ...DIALECT_ORDER.flatMap((d) => { const ls = dialectLetters.get(d); return ls ? ls.map((l) => dialectLetterPath(d, l, ls[0])) : [`/dialekt/${DIALECT_INFO[d].slug}/`]; })];
+  const pages = ["/", "/burimet/", ...SOURCE_STORIES.map((x) => `/burimet/${x.slug}/`), "/api/", "/rreth/", "/arberesh/", ...DIALECT_ORDER.flatMap((d) => { const ls = dialectLetters.get(d); return ls ? ls.map((l) => dialectLetterPath(d, l, ls[0])) : [`/dialekt/${DIALECT_INFO[d].slug}/`]; })];
   for (const l of ALPHABET) {
     const n = Math.max(1, Math.ceil((letterCounts.get(l) ?? 0) / PAGE_SIZE));
     for (let p = 1; p <= n; p++) pages.push(`/shkronja/${encodeURIComponent(l)}/${p === 1 ? "" : `${p}/`}`);

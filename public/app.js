@@ -755,4 +755,92 @@
       Array.prototype.forEach.call(counters, function (c) { count.observe(c); });
     }
   })();
+  // ── /arberesh/: "Na ndihmo të ruajmë fjalët tona", several words at once (POST /fjalet, src/worker/fjalet.ts) ──
+  (function () {
+    var page = document.querySelector("[data-fjalet]");
+    if (!page) return;
+    var form = page.querySelector(".fj-form"), cards = page.querySelector(".fj-cards"), add = page.querySelector(".fj-add");
+    var errorBox = page.querySelector(".fj-error"), send = page.querySelector(".fj-send"), done = page.querySelector(".fj-done");
+    var template = cards.querySelector(".fj-card").cloneNode(true);
+    var MAX = 30;
+    function sqIt(sq, it) { return '<span class="fj-sq">' + sq + '</span><span class="fj-it" lang="it">' + it + "</span>"; }
+    function renumber() {
+      var all = cards.querySelectorAll(".fj-card");
+      Array.prototype.forEach.call(all, function (c, i) {
+        c.querySelector(".fj-num").textContent = String(i + 1);
+        c.querySelector(".fj-remove").hidden = all.length < 2;
+      });
+      add.hidden = all.length >= MAX;
+    }
+    function wire(card) {
+      card.querySelector(".fj-remove").addEventListener("click", function () { card.remove(); renumber(); });
+    }
+    wire(cards.querySelector(".fj-card"));
+    add.addEventListener("click", function () {
+      var c = template.cloneNode(true);
+      Array.prototype.forEach.call(c.querySelectorAll("input"), function (i) { i.value = ""; i.removeAttribute("placeholder"); });
+      cards.appendChild(c);
+      wire(c);
+      renumber();
+      c.querySelector('input[name="word"]').focus();
+      c.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    function showError(sq, it, field) {
+      errorBox.innerHTML = sqIt(sq, it);
+      errorBox.hidden = false;
+      if (field) { field.focus(); field.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      errorBox.hidden = true;
+      var rows = [], problem = null;
+      Array.prototype.forEach.call(cards.querySelectorAll(".fj-card"), function (c) {
+        var v = function (n) { return c.querySelector('input[name="' + n + '"]').value.trim(); };
+        var row = { word: v("word"), meaning: v("meaning"), standard: v("standard"), example: v("example") };
+        if (!row.word && !row.meaning && !row.standard && !row.example) return;
+        if (!row.word && !problem) problem = c.querySelector('input[name="word"]');
+        else if (!row.meaning && !row.standard && !problem) problem = c.querySelector('input[name="meaning"]');
+        rows.push(row);
+      });
+      if (!rows.length) return showError("Shkruaj të paktën një fjalë.", "Scrivi almeno una parola.", cards.querySelector('input[name="word"]'));
+      if (problem) {
+        return problem.name === "word"
+          ? showError("Shkruaj fjalën në këtë kuti.", "Scrivi la parola in questa casella.", problem)
+          : showError("Shkruaj çfarë do të thotë fjala, ose si thuhet në shqipen standarde.", "Scrivi cosa significa la parola, o come si dice in albanese standard.", problem);
+      }
+      var consent = form.querySelector('input[name="consent"]');
+      if (!consent.checked) return showError("Shëno kutinë që pranon botimin e fjalëve.", "Spunta la casella per accettare la pubblicazione delle parole.", consent);
+      send.disabled = true;
+      var body = {
+        rows: rows, dialect: "arberesh", village: form.querySelector('input[name="village"]').value.trim(),
+        name: form.querySelector('input[name="name"]').value.trim(), consent: true,
+        website: form.querySelector('input[name="website"]').value, t: openedAt
+      };
+      var wait = Math.max(0, openedAt + 3100 - Date.now()); // the server refuses posts made in the first three seconds
+      new Promise(function (r) { setTimeout(r, wait); })
+        .then(function () { return fetch(BASE + "/fjalet", { method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "application/json", Accept: "application/json" } }); })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          send.disabled = false;
+          if (!r.ok) {
+            return r.error === "full"
+              ? showError("Sot keni dërguar shumë lista. Provoni përsëri nesër, faleminderit!", "Oggi avete inviato molte liste. Riprovate domani, grazie!")
+              : showError("Diçka nuk shkoi. Provoni përsëri pas pak.", "Qualcosa non è andato. Riprovate tra poco.");
+          }
+          form.hidden = true;
+          done.hidden = false;
+          done.scrollIntoView({ behavior: "smooth", block: "center" });
+        })
+        .catch(function () { send.disabled = false; showError("Nuk u lidh me faqen. Kontrolloni internetin dhe provoni përsëri.", "Connessione non riuscita. Controllate internet e riprovate."); });
+    });
+    page.querySelector(".fj-again").addEventListener("click", function () {
+      Array.prototype.forEach.call(cards.querySelectorAll(".fj-card"), function (c, i) { if (i) c.remove(); });
+      Array.prototype.forEach.call(cards.querySelectorAll('input'), function (i) { i.value = ""; });
+      renumber();
+      done.hidden = true;
+      form.hidden = false;
+      cards.querySelector('input[name="word"]').focus();
+    });
+    renumber();
+  })();
 })();

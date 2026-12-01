@@ -798,3 +798,53 @@ a.syn-chip:hover { border-color: var(--accent); background: var(--accent-soft); 
 .book-line svg { vertical-align: -2px; }
 .book-line a { color: var(--text); }
 .book-line a:hover { color: var(--accent); }
+
+/* ── /arberesh/: "Na ndihmo të ruajmë fjalët tona" (large, friendly, for any age; Albanian with Italian under it) ── */
+.fj-page { max-width: 760px; margin: 0 auto; font-size: 1.12rem; }
+.fj-sq { display: block; }
+.fj-it { display: block; color: var(--muted); font-style: italic; font-size: 0.86em; margin-top: 2px; }
+.fj-hero { text-align: center; padding: 8px 0 18px; }
+.fj-kicker { display: inline-block; margin: 0 0 12px; padding: 6px 16px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.fj-kicker .fj-it { color: var(--accent); opacity: 0.8; }
+.fj-hero h1 { font-family: var(--serif); font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 14px; }
+.fj-hero h1 .fj-it { font-size: 0.6em; margin-top: 8px; }
+.fj-lead { margin: 0 auto 18px; max-width: 34em; line-height: 1.55; }
+.fj-steps { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; counter-reset: fj; }
+.fj-steps li { counter-increment: fj; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px 10px 48px; position: relative; text-align: left; font-size: 0.95rem; min-width: 180px; }
+.fj-steps li::before { content: counter(fj); position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; display: grid; place-items: center; font-size: 0.9rem; }
+.fj-form { display: grid; gap: 16px; margin-top: 10px; }
+.fj-cards { display: grid; gap: 16px; }
+.fj-card { border: 2px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 18px 20px 20px; margin: 0; box-shadow: var(--shadow-sm); }
+.fj-card legend { display: flex; align-items: center; gap: 10px; font-weight: 700; padding: 0 6px; font-size: 1.05rem; }
+.fj-card legend .fj-it { font-weight: 400; }
+.fj-num { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: 1rem; flex: none; }
+.fj-field { display: block; margin-top: 14px; }
+.fj-label { display: block; font-weight: 600; margin-bottom: 6px; }
+.fj-label small { display: block; font-weight: 400; color: var(--muted); font-size: 0.85em; }
+.fj-label small .fj-sq, .fj-label small .fj-it { display: inline; }
+.fj-label small .fj-it::before { content: " · "; font-style: normal; }
+.fj-plus { display: block; font-size: 1.6rem; line-height: 1; margin-bottom: 4px; }
+.fj-field input { width: 100%; box-sizing: border-box; font-size: 1.15rem; padding: 14px 16px; border: 2px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); }
+.fj-field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); background: var(--surface); }
+.fj-field input[name="word"] { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; }
+.fj-remove { margin-top: 14px; background: none; border: none; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 0.95rem; padding: 6px 0; text-align: left; }
+.fj-add { font-size: 1.15rem; font-weight: 700; padding: 16px; border: 2px dashed var(--accent); border-radius: var(--radius); background: var(--accent-soft); color: var(--accent); cursor: pointer; }
+.fj-add .fj-it { color: var(--accent); opacity: 0.8; }
+.fj-add:hover { background: var(--surface); }
+.fj-check { display: flex; gap: 14px; align-items: flex-start; margin-top: 18px; cursor: pointer; line-height: 1.45; }
+.fj-check input { width: 28px; height: 28px; flex: none; margin: 2px 0 0; accent-color: var(--accent); }
+.fj-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.fj-send { font-size: 1.3rem; font-weight: 700; padding: 18px; border: none; border-radius: var(--radius); background: var(--accent); color: var(--accent-ink); cursor: pointer; box-shadow: var(--shadow); }
+.fj-send .fj-it { color: var(--accent-ink); opacity: 0.85; }
+.fj-send:hover { background: var(--accent-hover); }
+.fj-send:disabled { opacity: 0.6; cursor: wait; }
+.fj-error { background: var(--warn-bg); border: 2px solid var(--warn-border); border-radius: var(--radius-sm); padding: 12px 16px; margin: 0; font-weight: 600; }
+.fj-note { text-align: center; color: var(--muted); font-size: 0.95rem; margin: 0; }
+.fj-done { text-align: center; border: 2px solid var(--ok); border-radius: var(--radius); background: var(--surface); padding: 28px 20px; margin-top: 10px; }
+.fj-done-big { font-family: var(--serif); font-size: 2rem; font-weight: 700; margin: 0 0 10px; }
+.fj-again { margin-top: 14px; font-size: 1.1rem; padding: 12px 20px; border-radius: var(--radius-sm); border: 2px solid var(--accent); background: none; color: var(--accent); cursor: pointer; font-weight: 600; }
+.fj-example { margin: 28px 0 10px; padding: 18px 20px; border-left: 6px solid var(--arberesh); background: var(--surface-2); border-radius: var(--radius-sm); }
+.fj-example h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.fj-example p { margin: 0; line-height: 1.55; }
+.fj-example a { display: inline-block; margin-top: 8px; font-weight: 600; }
+@media (max-width: 520px) { .fj-page { font-size: 1.05rem; } .fj-card { padding: 14px 14px 16px; } .fj-steps li { min-width: 0; width: 100%; } }

@@ -13,6 +13,7 @@ import { type EmailSender, handleContact } from "./contact.js";
 import { handleOpen, handleSubscribe, type PushBucket, sendBatch, weeklyStats } from "./push.js";
 import { handleReport, type ReportBucket, sendWeekly } from "./report.js";
 import { handleSiThua } from "./si-e-thua.js";
+import { handleWords } from "./fjalet.js";
 
 /** The parts of the Workers R2 API this Worker uses (kept local so the repo needs no Workers type package). */
 export interface R2ObjectBody {
@@ -131,6 +132,8 @@ export default {
     const writable = env.R2_WRITES === "off" ? undefined : env.REPORTS;
     if (new URL(request.url).pathname === "/raporto") return handleReport(request, writable);
     if (new URL(request.url).pathname === "/si-e-thua") return handleSiThua(request, writable);
+    // "Fjalët tona" on /arberesh/: lists of words from speakers, stored and emailed for review (src/worker/fjalet.ts)
+    if (new URL(request.url).pathname === "/fjalet") return handleWords(request, writable, env.CONTACT, env.CONTACT_TO);
     // daily notifications and the app open counter (src/worker/push.ts)
     if (new URL(request.url).pathname === "/njoftime") return handleSubscribe(request, writable);
     if (new URL(request.url).pathname === "/hap") return handleOpen(request, writable);
