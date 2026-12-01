@@ -4,9 +4,9 @@
   "title": "l.facebook.com",
   "kind": "vizita",
   "where": "l.facebook.com",
-  "count": 4,
+  "count": 5,
   "firstSeen": "2026-11-30",
-  "lastSeen": "2026-11-30"
+  "lastSeen": "2026-12-01"
  },
  {
   "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts",
@@ -111,7 +111,7 @@
   "where": "com.linkedin.android",
   "count": 5,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-11-30"
+  "lastSeen": "2026-12-01"
  },
  {
   "url": "https://en.wiktionary.org/",
@@ -120,16 +120,16 @@
   "where": "en.wiktionary.org",
   "count": 3,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-11-30"
+  "lastSeen": "2026-12-01"
  },
  {
   "url": "https://facebook.com/",
   "title": "facebook.com",
   "kind": "vizita",
   "where": "facebook.com",
-  "count": 44,
+  "count": 50,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-11-30"
+  "lastSeen": "2026-12-01"
  },
  {
   "url": "https://github.com/",
@@ -138,7 +138,7 @@
   "where": "github.com",
   "count": 1,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-11-30"
+  "lastSeen": "2026-12-01"
  },
  {
   "url": "https://l.instagram.com/",
@@ -147,16 +147,16 @@
   "where": "l.instagram.com",
   "count": 10,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-11-30"
+  "lastSeen": "2026-12-01"
  },
  {
   "url": "https://lm.facebook.com/",
   "title": "lm.facebook.com",
   "kind": "vizita",
   "where": "lm.facebook.com",
-  "count": 34,
+  "count": 35,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-11-30"
+  "lastSeen": "2026-12-01"
  },
  {
   "url": "https://lnkd.in/",
@@ -165,7 +165,7 @@
   "where": "lnkd.in",
   "count": 1,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-11-30"
+  "lastSeen": "2026-12-01"
  },
  {
   "url": "https://m.facebook.com/",
@@ -174,7 +174,7 @@
   "where": "m.facebook.com",
   "count": 7,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-11-30"
+  "lastSeen": "2026-12-01"
  },
  {
   "url": "https://www.facebook.com/",
@@ -183,16 +183,16 @@
   "where": "www.facebook.com",
   "count": 2,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-11-30"
+  "lastSeen": "2026-12-01"
  },
  {
   "url": "https://www.linkedin.com/",
   "title": "www.linkedin.com",
   "kind": "vizita",
   "where": "www.linkedin.com",
-  "count": 2,
+  "count": 4,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-11-30"
+  "lastSeen": "2026-12-01"
  },
  {
   "url": "https://yep.com/",
@@ -201,6 +201,6 @@
   "where": "yep.com",
   "count": 2,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-11-30"
+  "lastSeen": "2026-12-01"
  }
 ]
