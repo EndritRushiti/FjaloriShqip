@@ -1921,6 +1921,7 @@ const sqIt = (sq: string, it: string) => `<span class="fj-sq">${sq}</span><span 
 function arbereshPage(): string {
   const card = `<fieldset class="fj-card">
       <legend><span class="fj-num">1</span> ${sqIt("Fjala", "Parola")}</legend>
+      <button type="button" class="fj-remove" hidden aria-label="Hiqe këtë fjalë / Togli questa parola"><span aria-hidden="true">✕</span> ${sqIt("Hiqe", "Togli")}</button>
       <label class="fj-field"><span class="fj-label">${sqIt("Fjala jote, si e thoni ju", "La tua parola, come la dite voi")}</span>
         <input name="word" type="text" maxlength="60" autocomplete="off" autocapitalize="off" lang="sq" placeholder="p.sh. biret"></label>
       <label class="fj-field"><span class="fj-label">${sqIt("Çfarë do të thotë?", "Cosa significa?")} <small>${sqIt("në arbërisht, shqip a italisht", "in arbëresh, albanese o italiano")}</small></span>
@@ -1929,29 +1930,32 @@ function arbereshPage(): string {
         <input name="standard" type="text" maxlength="60" autocomplete="off" lang="sq" placeholder="p.sh. humbet"></label>
       <label class="fj-field"><span class="fj-label">${sqIt("Një fjali ku e përdorni", "Una frase dove la usate")} <small>${sqIt("nëse do", "se vuoi")}</small></span>
         <input name="example" type="text" maxlength="300" autocomplete="off" lang="sq"></label>
-      <button type="button" class="fj-remove" hidden>${sqIt("Hiqe këtë fjalë", "Togli questa parola")}</button>
     </fieldset>`;
   const body = `
 <div class="fj-page" data-fjalet>
   <header class="fj-hero">
     <p class="fj-kicker">${sqIt("Për arbëreshët e Italisë", "Per gli arbëreshë d'Italia")}</p>
-    <h1>${sqIt("Na ndihmo të ruajmë fjalët tona", "Aiutaci a conservare le nostre parole")}</h1>
+    <h1>${sqIt("Na ndihmo ta mbajmë gjallë arbërishten", "Aiutaci a mantenere viva la lingua arbëreshe")}</h1>
     <p class="fj-lead">${sqIt(
-      "Shkruaj fjalët që thoni në fshatin tuaj dhe çfarë do të thonë. Çdo fjalë ruhet në fjalorin e hapur të gjuhës shqipe, me emrin e fshatit tuaj.",
-      "Scrivi le parole che dite nel vostro paese e cosa significano. Ogni parola sarà conservata nel dizionario aperto della lingua albanese, con il nome del vostro paese.",
+      "Arbërishtja flitet në Itali prej më shumë se pesë shekujsh, por çdo vit humbasin fjalë që askush nuk i ka shkruar. Ju i dini fjalët që thoni në shtëpi, me prindërit e gjyshërit. Shkruajini këtu me kuptimin e tyre dhe ne i ruajmë përgjithmonë në fjalorin e hapur të gjuhës shqipe, që t'i gjejnë edhe fëmijët tuaj.",
+      "L'arbëresh si parla in Italia da più di cinque secoli, ma ogni anno si perdono parole che nessuno ha mai scritto. Voi conoscete le parole che dite a casa, con i genitori e i nonni. Scrivetele qui con il loro significato e noi le conserveremo per sempre nel dizionario aperto della lingua albanese, perché le trovino anche i vostri figli.",
+    )}</p>
+    <p class="fj-lead fj-lead-small">${sqIt(
+      "Çdo fjalë vlen, edhe një e vetme. Sa më shumë fjalë, aq më mirë.",
+      "Ogni parola conta, anche una sola. Più parole, meglio è.",
     )}</p>
     <ol class="fj-steps">
       <li>${sqIt("Shkruaj fjalën", "Scrivi la parola")}</li>
       <li>${sqIt("Shkruaj çfarë do të thotë", "Scrivi cosa significa")}</li>
-      <li>${sqIt("Zgjidh fshatin dhe dërgo", "Scegli il paese e invia")}</li>
+      <li>${sqIt("Shtyp «Dërgo fjalët»", "Premi «Invia le parole»")}</li>
     </ol>
   </header>
   <form class="fj-form" novalidate>
     <div class="fj-cards">${card}</div>
     <button type="button" class="fj-add"><span class="fj-plus" aria-hidden="true">＋</span>${sqIt("Shto edhe një fjalë", "Aggiungi un'altra parola")}</button>
     <fieldset class="fj-card fj-about">
-      <legend>${sqIt("Nga jeni?", "Di dove siete?")}</legend>
-      <label class="fj-field"><span class="fj-label">${sqIt("Fshati a qyteti", "Paese o città")}</span>
+      <legend>${sqIt("Nga jeni?", "Di dove siete?")} <small class="fj-optional">${sqIt("nuk është e detyrueshme", "facoltativo")}</small></legend>
+      <label class="fj-field"><span class="fj-label">${sqIt("Fshati a qyteti", "Paese o città")} <small>${sqIt("nëse doni", "se volete")}</small></span>
         <input name="village" type="text" list="fj-places" maxlength="80" autocomplete="off" placeholder="p.sh. Hora e Arbëreshëvet">
         <datalist id="fj-places">${ARBERESH_PLACES.map((x) => `<option value="${h(x)}">`).join("")}</datalist></label>
       <label class="fj-field"><span class="fj-label">${sqIt("Emri juaj", "Il vostro nome")} <small>${sqIt("nëse doni t'ju falënderojmë", "se volete essere ringraziati")}</small></span>

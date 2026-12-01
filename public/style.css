@@ -827,7 +827,16 @@ a.syn-chip:hover { border-color: var(--accent); background: var(--accent-soft); 
 .fj-field input { width: 100%; box-sizing: border-box; font-size: 1.15rem; padding: 14px 16px; border: 2px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); }
 .fj-field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); background: var(--surface); }
 .fj-field input[name="word"] { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; }
-.fj-remove { margin-top: 14px; background: none; border: none; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 0.95rem; padding: 6px 0; text-align: left; }
+.fj-card { position: relative; }
+.fj-remove { position: absolute; top: 12px; right: 12px; display: flex; align-items: center; gap: 6px; background: var(--surface-2); border: 2px solid var(--border-strong); border-radius: 999px; color: var(--text); cursor: pointer; font-size: 0.95rem; font-weight: 600; padding: 6px 14px; }
+.fj-remove .fj-sq, .fj-remove .fj-it { display: inline; margin: 0; }
+.fj-remove .fj-it::before { content: "/ "; }
+.fj-remove:hover { border-color: var(--accent); color: var(--accent); }
+.fj-remove[hidden] { display: none; }
+.fj-lead-small { font-weight: 600; }
+.fj-optional { font-weight: 400; color: var(--muted); font-size: 0.85em; margin-left: 6px; }
+.fj-optional .fj-sq, .fj-optional .fj-it { display: inline; }
+.fj-optional .fj-it::before { content: " · "; font-style: normal; }
 .fj-add { font-size: 1.15rem; font-weight: 700; padding: 16px; border: 2px dashed var(--accent); border-radius: var(--radius); background: var(--accent-soft); color: var(--accent); cursor: pointer; }
 .fj-add .fj-it { color: var(--accent); opacity: 0.8; }
 .fj-add:hover { background: var(--surface); }
