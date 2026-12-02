@@ -2068,7 +2068,7 @@ function suggestPage(): string {
     <p class="fj-lead fj-lead-small">${bi("Mund të shtoni sa fjalë të doni, secilën me dialektin e vet.", "You can add as many words as you like, each with its own dialect.")}</p>
     <ol class="fj-steps">
       <li>${bi("Shkruaj fjalën", "Write the word")}</li>
-      <li>${bi("Zgjidh ku thuhet dhe shkruaj çfarë do të thotë", "Choose where it is used and write what it means")}</li>
+      <li>${bi("Zgjidh dialektin dhe shkruaj kuptimin", "Choose the dialect and write the meaning")}</li>
       <li>${bi("Shtyp «Dërgo fjalët»", "Press “Send the words”")}</li>
     </ol>
   </header>
@@ -2100,10 +2100,6 @@ function suggestPage(): string {
     <p>${bi("Fjalët tuaja arritën. I lexojmë dhe i shtojmë në fjalor me emrin e vendit tuaj.", "Your words have arrived. We read them and add them to the dictionary with the name of your place.")}</p>
     <button type="button" class="fj-again">${bi("Dërgo fjalë të tjera", "Send more words")}</button>
   </div>
-  <section class="fj-example">
-    <h2>${bi("Flisni arbërisht?", "Do you speak Arbëresh?")}</h2>
-    <p>${bi("Për arbëreshët e Italisë kemi edhe një faqe në shqip dhe italisht.", "For the Arbëresh of Italy there is also a page in Albanian and Italian.")} <a href="${url("/arberesh/")}">${bi("Fjalët arbëreshe", "Arbëresh words")} →</a></p>
-  </section>
 </div>`;
   return layout({
     title: "Sugjero një fjalë | FjaloriShqip",
