@@ -4,6 +4,18 @@
   var BASE = document.body.getAttribute("data-base") || "";
   var html = document.documentElement;
 
+  // "Sugjero një fjalë" in the top menu, until the pages carry the link themselves: adding it to the page template
+  // re-uploads every page (~130,000 files), this script is one file. Skipped as soon as a page has the link.
+  (function () {
+    var nav = document.getElementById("main-nav");
+    if (!nav || nav.querySelector('a[href$="/sugjero/"]')) return;
+    var a = document.createElement("a");
+    a.href = BASE + "/sugjero/";
+    a.innerHTML = '<span data-ui="sq">Sugjero një fjalë</span><span data-ui="en">Suggest a word</span>';
+    if (/\/sugjero\/$/.test(location.pathname)) a.setAttribute("aria-current", "page");
+    nav.insertBefore(a, nav.querySelector('a[href$="/rreth/"]'));
+  })();
+
   // ── helpers ──
   function isEn() { return html.classList.contains("en"); }
   /** Word class from the search index (Albanian) in the language the visitor chose. */
