@@ -265,6 +265,7 @@ const NAV: [string, string, Parameters<typeof t>[0]][] = [
   ["browse", "/shkronja/a/", "browse"],
   ["api", "/api/", "api"],
   ["sources", "/burimet/", "sources"],
+  ["suggest", "/sugjero/", "suggest"],
   ["about", "/rreth/", "about"],
 ];
 
@@ -347,6 +348,7 @@ ${(opts.structured ?? []).map(jsonLd).join("\n")}
         <li><a href="${url("/")}">${t("home")}</a></li>
         <li><a href="${url("/shkronja/a/")}">${bi("Shfleto sipas shkronjës", "Browse by letter")}</a></li>
         <li><a href="#" class="random-word">${t("randomWord")}</a></li>
+        <li><a href="${url("/sugjero/")}">${t("suggest")}</a></li>
       </ul>
     </div>
     <div>
