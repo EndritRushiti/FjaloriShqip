@@ -24,11 +24,11 @@ export const WARN = 0.8;
 export const STOP = 0.95;
 /**
  * A deploy may only upload while this period's Class A operations, plus its own uploads, stay under this share.
- * It leaves 40% for the Worker's own writes (counters, sign-ups, reports), for Cloudflare's analytics running
- * behind (the period of 10 Nov 2026 reached 900,000 although every deploy had passed this check), and for a fix
- * later in the period.
+ * It leaves 20% for the Worker's own writes (counters, sign-ups, reports, word suggestions), for Cloudflare's analytics
+ * running behind (the period of 10 Nov 2026 reached 900,000 although every deploy had passed this check), and for a fix
+ * later in the period. 80% since 2 Dec 2026 (was 60%), at the owner's request.
  */
-export const UPLOAD_BUDGET = 0.6;
+export const UPLOAD_BUDGET = 0.8;
 /** The most files an unattended (scheduled) deploy may upload: a bigger change waits for a deploy someone approves. */
 export const SCHEDULED_MAX = 30_000;
 /** A ceiling no deploy may pass, even if UPLOAD_BUDGET is raised by hand for one deploy. */

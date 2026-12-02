@@ -106,7 +106,7 @@ jobs:
           fi
           rclone version | head -1
           # Upload budget: count exactly which files would be uploaded (a dry run only lists the bucket, about one
-          # call per 1,000 files) and upload nothing if this billing period's uploads would then pass 60% of the free allowance
+          # call per 1,000 files) and upload nothing if this billing period's uploads would then pass the limit for deploys (UPLOAD_BUDGET)
           # (scripts/usage-guard.ts --budget). A text change in the page layout touches every page (~94,000 files).
           rclone sync dist r2:fjalorishqip --checksum --no-unicode-normalization --fast-list --checkers 64 --dry-run \
             --log-level NOTICE --log-file dryrun.log || { echo "::error::Could not compare with the bucket."; exit 1; }
