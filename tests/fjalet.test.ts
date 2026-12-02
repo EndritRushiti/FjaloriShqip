@@ -54,6 +54,33 @@ describe("word lists from speakers (/fjalet)", () => {
     expect(body).toContain("biret");
     expect(body).toContain("në standard: humbet");
   });
+  it("takes each word's own dialect on /sugjero/, the list's on /arberesh/", () => {
+    const arb = readList(good(), NOW);
+    if ("error" in arb) throw new Error(arb.error);
+    expect(arb.page).toBe("arberesh");
+    expect(arb.rows.map((r) => r.dialect)).toEqual(["arberesh", "arberesh"]);
+    const mixed = readList(good({ page: "sugjero", dialect: undefined, rows: [
+      { dialect: "gheg", word: "kerr", meaning: "makinë" },
+      { dialect: "standard", word: "bujari", meaning: "zemërgjerësi", standard: "ignored" },
+      { dialect: "nonsense", word: "x", meaning: "y" },
+    ] }), NOW);
+    if ("error" in mixed) throw new Error(mixed.error);
+    expect(mixed.page).toBe("sugjero");
+    expect(mixed.rows.map((r) => r.dialect)).toEqual(["gheg", "standard", "unknown"]);
+    expect(mixed.rows[1].standard).toBe(""); // a standard word has no "standard form"
+    expect(readList(good({ page: "sugjero", rows: [{ dialect: "standard", word: "bujari", standard: "bujari" }] }), NOW)).toEqual({ error: "meaning" });
+    expect(readList(good({ dialect: "latin" }), NOW)).toEqual({ error: "dialect" });
+  });
+  it("names the dialects and the page in the review email", () => {
+    const l = readList(good({ page: "sugjero", dialect: undefined, village: "Dibër", rows: [{ dialect: "gheg", word: "kerr", meaning: "makinë" }, { dialect: "tosk", word: "çupë", meaning: "vajzë" }] }), NOW);
+    if ("error" in l) throw new Error(l.error);
+    const mail = reviewMail(l, "editor@example.org", "fjalet/x.json", new Date(NOW));
+    const body = Buffer.from(mail.split("\r\n\r\n")[1].replace(/\r\n/g, ""), "base64").toString("utf8");
+    expect(body).toContain("1. kerr (gege)");
+    expect(body).toContain("fjalorishqip.org/sugjero/");
+    const subject = mail.match(/Subject: =\?UTF-8\?B\?([^?]+)\?=/)![1];
+    expect(Buffer.from(subject, "base64").toString("utf8")).toBe("Fjalë të sugjeruara: 2 fjalë nga Dibër");
+  });
   it("tells robots it worked but stores nothing", async () => {
     const b = memory();
     const req = new Request("https://fjalorishqip.org/fjalet", { method: "POST", body: JSON.stringify(good({ website: "x" })) });

@@ -755,15 +755,25 @@
       Array.prototype.forEach.call(counters, function (c) { count.observe(c); });
     }
   })();
-  // ── /arberesh/: "Na ndihmo të ruajmë fjalët tona", several words at once (POST /fjalet, src/worker/fjalet.ts) ──
+  // ── /sugjero/ and /arberesh/: several words at once (POST /fjalet, src/worker/fjalet.ts) ──
+  // /arberesh/ is in Albanian and Italian with one dialect for the whole list; /sugjero/ follows the site's language
+  // switch (Albanian / English) and asks each word's dialect.
   (function () {
     var page = document.querySelector("[data-fjalet]");
     if (!page) return;
+    var pageName = page.getAttribute("data-page") || "arberesh", listDialect = page.getAttribute("data-dialect");
     var form = page.querySelector(".fj-form"), cards = page.querySelector(".fj-cards"), add = page.querySelector(".fj-add");
     var errorBox = page.querySelector(".fj-error"), send = page.querySelector(".fj-send"), done = page.querySelector(".fj-done");
     var template = cards.querySelector(".fj-card").cloneNode(true);
     var MAX = 30;
-    function sqIt(sq, it) { return '<span class="fj-sq">' + sq + '</span><span class="fj-it" lang="it">' + it + "</span>"; }
+    function esc(x) { return x.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    /** A message in the page's languages: Albanian with Italian under it, or Albanian / English by the switch. */
+    function msg(sq, it, en) {
+      return pageName === "arberesh"
+        ? '<span class="fj-sq">' + esc(sq) + '</span><span class="fj-it" lang="it">' + esc(it) + "</span>"
+        : '<span data-ui="sq">' + esc(sq) + '</span><span data-ui="en">' + esc(en) + "</span>";
+    }
+    function field(c, n) { return c.querySelector('[name="' + n + '"]'); }
     function renumber() {
       var all = cards.querySelectorAll(".fj-card");
       Array.prototype.forEach.call(all, function (c, i) {
@@ -774,48 +784,60 @@
     }
     function wire(card) {
       card.querySelector(".fj-remove").addEventListener("click", function () { card.remove(); renumber(); });
+      // a word of the standard language has no "standard form" to ask for
+      var d = field(card, "dialect"), std = card.querySelector("[data-standard-field]");
+      if (d && std) {
+        var sync = function () { std.hidden = d.value === "standard"; };
+        d.addEventListener("change", sync);
+        sync();
+      }
     }
     wire(cards.querySelector(".fj-card"));
     add.addEventListener("click", function () {
       var c = template.cloneNode(true);
       Array.prototype.forEach.call(c.querySelectorAll("input"), function (i) { i.value = ""; i.removeAttribute("placeholder"); });
+      // a new word starts with the dialect of the word before it: people often send several words of one place
+      var prev = cards.querySelector(".fj-card:last-of-type"), d = field(c, "dialect");
+      if (d && prev && field(prev, "dialect")) d.value = field(prev, "dialect").value;
       cards.appendChild(c);
       wire(c);
       renumber();
-      c.querySelector('input[name="word"]').focus();
+      field(c, "word").focus();
       c.scrollIntoView({ behavior: "smooth", block: "center" });
     });
-    function showError(sq, it, field) {
-      errorBox.innerHTML = sqIt(sq, it);
+    function showError(sq, it, en, at) {
+      errorBox.innerHTML = msg(sq, it, en);
       errorBox.hidden = false;
-      if (field) { field.focus(); field.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      if (at) { at.focus(); at.scrollIntoView({ behavior: "smooth", block: "center" }); }
     }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       errorBox.hidden = true;
       var rows = [], problem = null;
       Array.prototype.forEach.call(cards.querySelectorAll(".fj-card"), function (c) {
-        var v = function (n) { return c.querySelector('input[name="' + n + '"]').value.trim(); };
-        var row = { word: v("word"), meaning: v("meaning"), standard: v("standard"), example: v("example") };
+        var v = function (n) { var f = field(c, n); return f ? f.value.trim() : ""; };
+        var dialect = v("dialect") || listDialect || "unknown";
+        var row = { dialect: dialect, word: v("word"), meaning: v("meaning"), standard: dialect === "standard" ? "" : v("standard"), example: v("example") };
         if (!row.word && !row.meaning && !row.standard && !row.example) return;
-        if (!row.word && !problem) problem = c.querySelector('input[name="word"]');
-        else if (!row.meaning && !row.standard && !problem) problem = c.querySelector('input[name="meaning"]');
+        if (!row.word && !problem) problem = field(c, "word");
+        else if (!row.meaning && !row.standard && !problem) problem = field(c, "meaning");
         rows.push(row);
       });
-      if (!rows.length) return showError("Shkruaj të paktën një fjalë.", "Scrivi almeno una parola.", cards.querySelector('input[name="word"]'));
+      if (!rows.length) return showError("Shkruaj të paktën një fjalë.", "Scrivi almeno una parola.", "Write at least one word.", field(cards, "word"));
       if (problem) {
         return problem.name === "word"
-          ? showError("Shkruaj fjalën në këtë kuti.", "Scrivi la parola in questa casella.", problem)
-          : showError("Shkruaj çfarë do të thotë fjala, ose si thuhet në shqipen standarde.", "Scrivi cosa significa la parola, o come si dice in albanese standard.", problem);
+          ? showError("Shkruaj fjalën në këtë kuti.", "Scrivi la parola in questa casella.", "Write the word in this box.", problem)
+          : showError("Shkruaj çfarë do të thotë fjala, ose si thuhet në shqipen standarde.", "Scrivi cosa significa la parola, o come si dice in albanese standard.", "Write what the word means, or how it is said in standard Albanian.", problem);
       }
-      var consent = form.querySelector('input[name="consent"]');
-      if (!consent.checked) return showError("Shëno kutinë që pranon botimin e fjalëve.", "Spunta la casella per accettare la pubblicazione delle parole.", consent);
+      var consent = field(form, "consent");
+      if (!consent.checked) return showError("Shëno kutinë që pranon botimin e fjalëve.", "Spunta la casella per accettare la pubblicazione delle parole.", "Tick the box to agree that the words are published.", consent);
       send.disabled = true;
       var body = {
-        rows: rows, dialect: "arberesh", village: form.querySelector('input[name="village"]').value.trim(),
-        name: form.querySelector('input[name="name"]').value.trim(), consent: true,
-        website: form.querySelector('input[name="website"]').value, t: openedAt
+        rows: rows, page: pageName, village: field(form, "village").value.trim(),
+        name: field(form, "name").value.trim(), consent: true,
+        website: field(form, "website").value, t: openedAt
       };
+      if (listDialect) body.dialect = listDialect;
       var wait = Math.max(0, openedAt + 3100 - Date.now()); // the server refuses posts made in the first three seconds
       new Promise(function (r) { setTimeout(r, wait); })
         .then(function () { return fetch(BASE + "/fjalet", { method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "application/json", Accept: "application/json" } }); })
@@ -824,22 +846,22 @@
           send.disabled = false;
           if (!r.ok) {
             return r.error === "full"
-              ? showError("Sot keni dërguar shumë lista. Provoni përsëri nesër, faleminderit!", "Oggi avete inviato molte liste. Riprovate domani, grazie!")
-              : showError("Diçka nuk shkoi. Provoni përsëri pas pak.", "Qualcosa non è andato. Riprovate tra poco.");
+              ? showError("Sot keni dërguar shumë lista. Provoni përsëri nesër, faleminderit!", "Oggi avete inviato molte liste. Riprovate domani, grazie!", "You have sent many lists today. Please try again tomorrow, thank you!")
+              : showError("Diçka nuk shkoi. Provoni përsëri pas pak.", "Qualcosa non è andato. Riprovate tra poco.", "Something went wrong. Please try again shortly.");
           }
           form.hidden = true;
           done.hidden = false;
           done.scrollIntoView({ behavior: "smooth", block: "center" });
         })
-        .catch(function () { send.disabled = false; showError("Nuk u lidh me faqen. Kontrolloni internetin dhe provoni përsëri.", "Connessione non riuscita. Controllate internet e riprovate."); });
+        .catch(function () { send.disabled = false; showError("Nuk u lidh me faqen. Kontrolloni internetin dhe provoni përsëri.", "Connessione non riuscita. Controllate internet e riprovate.", "Could not connect. Check your internet and try again."); });
     });
     page.querySelector(".fj-again").addEventListener("click", function () {
       Array.prototype.forEach.call(cards.querySelectorAll(".fj-card"), function (c, i) { if (i) c.remove(); });
-      Array.prototype.forEach.call(cards.querySelectorAll('input'), function (i) { i.value = ""; });
+      Array.prototype.forEach.call(cards.querySelectorAll("input"), function (i) { i.value = ""; });
       renumber();
       done.hidden = true;
       form.hidden = false;
-      cards.querySelector('input[name="word"]').focus();
+      field(cards, "word").focus();
     });
     renumber();
   })();

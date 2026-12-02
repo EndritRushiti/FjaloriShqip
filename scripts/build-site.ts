@@ -263,6 +263,7 @@ const NAV: [string, string, Parameters<typeof t>[0]][] = [
   ["browse", "/shkronja/a/", "browse"],
   ["api", "/api/", "api"],
   ["sources", "/burimet/", "sources"],
+  ["suggest", "/sugjero/", "suggest"],
   ["about", "/rreth/", "about"],
 ];
 
@@ -345,6 +346,7 @@ ${(opts.structured ?? []).map(jsonLd).join("\n")}
         <li><a href="${url("/")}">${t("home")}</a></li>
         <li><a href="${url("/shkronja/a/")}">${bi("Shfleto sipas shkronjës", "Browse by letter")}</a></li>
         <li><a href="#" class="random-word">${t("randomWord")}</a></li>
+        <li><a href="${url("/sugjero/")}">${t("suggest")}</a></li>
       </ul>
     </div>
     <div>
@@ -1932,7 +1934,7 @@ function arbereshPage(): string {
         <input name="example" type="text" maxlength="300" autocomplete="off" lang="sq"></label>
     </fieldset>`;
   const body = `
-<div class="fj-page" data-fjalet>
+<div class="fj-page" data-fjalet data-page="arberesh" data-dialect="arberesh">
   <header class="fj-hero">
     <p class="fj-kicker">${sqIt("Për arbëreshët e Italisë", "Per gli arbëreshë d'Italia")}</p>
     <h1>${sqIt("Na ndihmo ta mbajmë gjallë arbërishten", "Aiutaci a mantenere viva la lingua arbëreshe")}</h1>
@@ -1992,6 +1994,90 @@ function arbereshPage(): string {
     description: "Shkruaj fjalët arbëreshe që thoni në fshatin tuaj dhe çfarë do të thonë. Scrivi le parole arbëreshe del tuo paese e cosa significano.",
     body,
     canonical: "/arberesh/",
+  });
+}
+
+// ── /sugjero/: anyone suggests words of any dialect, or of the standard language (same form and endpoint as /arberesh/) ──
+const SUGGEST_DIALECTS: [string, string, string][] = [
+  ["standard", "Shqipe standarde", "Standard Albanian"],
+  ["gheg", "Gegërisht", "Gheg"],
+  ["tosk", "Toskërisht", "Tosk"],
+  ["arberesh", "Arbërisht (Itali)", "Arbëresh (Italy)"],
+  ["arvanitika", "Arvanitisht (Greqi)", "Arvanitika (Greece)"],
+  ["unknown", "Nuk e di", "I don't know"],
+];
+function suggestPage(): string {
+  // <option> cannot hold the language switch's spans, so each option carries both names
+  const options = SUGGEST_DIALECTS.map(([v, sq, en]) => `<option value="${v}">${h(sq === en ? sq : `${sq} / ${en}`)}</option>`).join("");
+  const card = `<fieldset class="fj-card">
+      <legend><span class="fj-num">1</span> ${bi("Fjala", "Word")}</legend>
+      <button type="button" class="fj-remove" hidden aria-label="Hiqe këtë fjalë / Remove this word"><span aria-hidden="true">✕</span> ${bi("Hiqe", "Remove")}</button>
+      <label class="fj-field"><span class="fj-label">${bi("Fjala", "The word")}</span>
+        <input name="word" type="text" maxlength="60" autocomplete="off" autocapitalize="off" lang="sq" placeholder="p.sh. bujari"></label>
+      <label class="fj-field"><span class="fj-label">${bi("Ku thuhet kjo fjalë?", "Where is this word used?")}</span>
+        <select name="dialect"><option value="">${h("Zgjidh / Choose")}</option>${options}</select></label>
+      <label class="fj-field"><span class="fj-label">${bi("Çfarë do të thotë?", "What does it mean?")}</span>
+        <input name="meaning" type="text" maxlength="300" autocomplete="off" placeholder="p.sh. zemërgjerësi, dhënie pa kursim"></label>
+      <label class="fj-field" data-standard-field><span class="fj-label">${bi("Si thuhet në shqipen standarde?", "How is it said in standard Albanian?")} <small>${bi("nëse e di", "if you know")}</small></span>
+        <input name="standard" type="text" maxlength="60" autocomplete="off" lang="sq"></label>
+      <label class="fj-field"><span class="fj-label">${bi("Një fjali ku përdoret", "A sentence where it is used")} <small>${bi("nëse do", "if you like")}</small></span>
+        <input name="example" type="text" maxlength="300" autocomplete="off" lang="sq"></label>
+    </fieldset>`;
+  const body = `
+<div class="fj-page" data-fjalet data-page="sugjero">
+  <header class="fj-hero">
+    <p class="fj-kicker">${bi("Për të gjithë shqipfolësit", "For every Albanian speaker")}</p>
+    <h1>${bi("Sugjero një fjalë", "Suggest a word")}</h1>
+    <p class="fj-lead">${bi(
+      "Njihni një fjalë që mungon në fjalor? Një fjalë të vjetër që e thoshin gjyshërit, një fjalë të fshatit a qytetit tuaj, apo një fjalë të gjuhës standarde? Shkruajeni këtu me kuptimin e saj dhe zgjidhni ku thuhet. Çdo fjalë e ruajtur sot është një fjalë që nuk humbet.",
+      "Do you know a word that is missing from the dictionary? An old word your grandparents used, a word from your village or town, or a word of the standard language? Write it here with its meaning and choose where it is used. Every word saved today is a word that is not lost.",
+    )}</p>
+    <p class="fj-lead fj-lead-small">${bi("Mund të shtoni sa fjalë të doni, secilën me dialektin e vet.", "You can add as many words as you like, each with its own dialect.")}</p>
+    <ol class="fj-steps">
+      <li>${bi("Shkruaj fjalën", "Write the word")}</li>
+      <li>${bi("Zgjidh ku thuhet dhe shkruaj çfarë do të thotë", "Choose where it is used and write what it means")}</li>
+      <li>${bi("Shtyp «Dërgo fjalët»", "Press “Send the words”")}</li>
+    </ol>
+  </header>
+  <form class="fj-form" novalidate>
+    <div class="fj-cards">${card}</div>
+    <button type="button" class="fj-add"><span class="fj-plus" aria-hidden="true">＋</span>${bi("Shto edhe një fjalë", "Add another word")}</button>
+    <fieldset class="fj-card fj-about">
+      <legend>${bi("Nga jeni?", "Where are you from?")} <small class="fj-optional">${bi("nuk është e detyrueshme", "optional")}</small></legend>
+      <label class="fj-field"><span class="fj-label">${bi("Fshati, qyteti ose krahina", "Village, town or region")} <small>${bi("nëse doni", "if you like")}</small></span>
+        <input name="village" type="text" maxlength="80" autocomplete="off" placeholder="p.sh. Dibër, Gjakovë, Korçë"></label>
+      <label class="fj-field"><span class="fj-label">${bi("Emri juaj", "Your name")} <small>${bi("nëse doni t'ju falënderojmë", "if you would like to be thanked")}</small></span>
+        <input name="name" type="text" maxlength="60" autocomplete="name"></label>
+      <label class="fj-check"><input name="consent" type="checkbox">
+        <span>${bi(
+          "Pranoj që këto fjalë të botohen lirisht në FjaloriShqip, që t'i shohin dhe t'i përdorin të gjithë.",
+          "I agree that these words are published freely in FjaloriShqip, for everyone to see and use.",
+        )}</span></label>
+      <input name="website" type="text" class="fj-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </fieldset>
+    <p class="fj-error" role="alert" hidden></p>
+    <button type="submit" class="fj-send">${bi("Dërgo fjalët", "Send the words")}</button>
+    <p class="fj-note">${bi(
+      "Nuk nevojitet llogari as email. Çdo fjalë lexohet nga redaktori para se të hyjë në fjalor.",
+      "No account or email needed. Every word is read by the editor before it goes into the dictionary.",
+    )}</p>
+  </form>
+  <div class="fj-done" hidden>
+    <p class="fj-done-big">🎉 ${bi("Faleminderit shumë!", "Thank you very much!")}</p>
+    <p>${bi("Fjalët tuaja arritën. I lexojmë dhe i shtojmë në fjalor me emrin e vendit tuaj.", "Your words have arrived. We read them and add them to the dictionary with the name of your place.")}</p>
+    <button type="button" class="fj-again">${bi("Dërgo fjalë të tjera", "Send more words")}</button>
+  </div>
+  <section class="fj-example">
+    <h2>${bi("Flisni arbërisht?", "Do you speak Arbëresh?")}</h2>
+    <p>${bi("Për arbëreshët e Italisë kemi edhe një faqe në shqip dhe italisht.", "For the Arbëresh of Italy there is also a page in Albanian and Italian.")} <a href="${url("/arberesh/")}">${bi("Fjalët arbëreshe", "Arbëresh words")} →</a></p>
+  </section>
+</div>`;
+  return layout({
+    title: "Sugjero një fjalë | FjaloriShqip",
+    description: "Shtoni në fjalor një fjalë shqipe që mungon, të gjuhës standarde ose të çdo dialekti, me kuptimin e saj. Suggest a missing Albanian word, of the standard language or any dialect.",
+    body,
+    active: "suggest",
+    canonical: "/sugjero/",
   });
 }
 
@@ -2344,6 +2430,7 @@ function apiWord(w: Word): object {
   write("api/index.html", apiPage());
   write("rreth/index.html", aboutPage());
   write("arberesh/index.html", arbereshPage());
+  write("sugjero/index.html", suggestPage());
   // the app and notifications page is not offered for now (appPage is kept for later)
   write("kerko/index.html", searchPage());
   write("404.html", notFoundPage());
@@ -2493,7 +2580,7 @@ function apiWord(w: Word): object {
 
   // ── search engines: sitemaps and robots.txt ──
   // every page that should be found: home, info pages, letter pages and all word pages
-  const pages = ["/", "/burimet/", ...SOURCE_STORIES.map((x) => `/burimet/${x.slug}/`), "/api/", "/rreth/", "/arberesh/", ...DIALECT_ORDER.flatMap((d) => { const ls = dialectLetters.get(d); return ls ? ls.map((l) => dialectLetterPath(d, l, ls[0])) : [`/dialekt/${DIALECT_INFO[d].slug}/`]; })];
+  const pages = ["/", "/burimet/", ...SOURCE_STORIES.map((x) => `/burimet/${x.slug}/`), "/api/", "/rreth/", "/sugjero/", "/arberesh/", ...DIALECT_ORDER.flatMap((d) => { const ls = dialectLetters.get(d); return ls ? ls.map((l) => dialectLetterPath(d, l, ls[0])) : [`/dialekt/${DIALECT_INFO[d].slug}/`]; })];
   for (const l of ALPHABET) {
     const n = Math.max(1, Math.ceil((letterCounts.get(l) ?? 0) / PAGE_SIZE));
     for (let p = 1; p <= n; p++) pages.push(`/shkronja/${encodeURIComponent(l)}/${p === 1 ? "" : `${p}/`}`);
