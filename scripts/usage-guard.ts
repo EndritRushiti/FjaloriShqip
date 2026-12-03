@@ -28,7 +28,7 @@ export const STOP = 0.95;
  * running behind (the period of 10 Nov 2026 reached 900,000 although every deploy had passed this check), and for a fix
  * later in the period. 80% since 2 Dec 2026 (was 60%), at the owner's request.
  */
-export const UPLOAD_BUDGET = 0.89; // one time, for the dialect map fixes of 3 Dec 2026 (~31,200 files); back to 0.8 after
+export const UPLOAD_BUDGET = 0.8;
 /** The most files an unattended (scheduled) deploy may upload: a bigger change waits for a deploy someone approves. */
 export const SCHEDULED_MAX = 30_000;
 /** A ceiling no deploy may pass, even if UPLOAD_BUDGET is raised by hand for one deploy. */
