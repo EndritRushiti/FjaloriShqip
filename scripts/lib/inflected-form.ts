@@ -22,6 +22,8 @@ const isVerb = (w: Word) => w.entries.some((e) => e.pos === "verb");
 export function standardReading(form: string, w: Word): string {
   let s = form.toLowerCase().normalize("NFC").replace(/[âáà]/g, "a").replace(/[êéè]/g, "e").replace(/[îí]/g, "i").replace(/[ôó]/g, "o").replace(/[ûú]/g, "u").replace(/ŷ/g, "y");
   s = s.replace(/un(?=(a|at|ë|ët|i|it|in|ve|t)?$)/, "ur");
+  // Sicilian Arbëresh gh for the standard dark ll (moghë = mollë, figh = fill, mjegugh = mjegull)
+  if (/gh/.test(s) && /ll/.test(w.word)) s = s.replace(/gh/g, "ll");
   if (isVerb(w)) s = s.replace(/uem$/, "uar").replace(/ue$/, "uar").replace(/ye$/, "yer").replace(/g$/, "q").replace(/(?<=[^aeiouy])u$/, "uar");
   else s = s.replace(/ue(?=$|[js])/, "ua").replace(/ija$/, "ia");
   return s;

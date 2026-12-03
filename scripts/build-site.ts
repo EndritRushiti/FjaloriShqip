@@ -565,7 +565,7 @@ function wordPage(w: Word): string {
       // what it is in the standard language when that is a form of the word (biret: humbet, of humb),
       // where it is said, and which source gives it
       const std = v.kind !== "alternative" ? stdFormOf.get(`${w.word}|${v.kind}`) : undefined;
-      const place = placeOf.get(w.word);
+      const place = v.kind !== "alternative" ? placeOf.get(`${w.word}|${v.kind}`) : undefined;
       const extra = [
         std ? `${bi("në standard", "standard")} <b lang="sq">${h(std)}</b>` : "",
         place ? h(place) : "",
@@ -916,10 +916,27 @@ function meyerPlaces(note: string): string[] {
   if (/\bPiana\b/.test(note)) out.push("Hora e Arbëreshëvet");
   else if (/\bsic\./.test(note)) out.push("Sicili");
   if (/\bcal\./.test(note)) out.push("Kalabri");
+  // Arvanite towns in Greece: "(gr. Kranidi)", "(gr. Poros, Reinhold)"; a bare "(gr.)" names no place
+  const GR: [RegExp, string][] = [[/\bKranidi\b/, "Kranidi"], [/\bPoros\b/, "Poros"], [/\bHydra\b/, "Hidra"], [/\b(Spetses|Spezzia)\b/, "Spetse"], [/\bAthens\b/, "Athinë"]];
+  if (/\bgr\./.test(note)) for (const [re, place] of GR) if (re.test(note)) out.push(place);
   return out;
 }
-/** Where the dialect books say a form is used: Kristoforidhi's region column, Jungg's Shkodër. */
+/** A place may stand for a row of this dialect: Gheg and Tosk places mix at the border, Italy and Greece do not. */
+function sameArea(p: string, dialect: string): boolean {
+  const pd = PLACES[p]?.dialect;
+  return !pd || pd === dialect || ((pd === "gheg" || pd === "tosk") && (dialect === "gheg" || dialect === "tosk"));
+}
+/**
+ * Where the dialect books say a form is used: Kristoforidhi's region column, Jungg's Shkodër. Keyed by form and
+ * dialect ("rekë|arvanitika"), since one spelling can be two words in two dialects (Arvanitika rekë "trousers" of
+ * Kranidi, Arbëresh rekë "brook" of Calabria). A place in another dialect's area is dropped ("gr., cal." rows).
+ */
 const placeOf = new Map<string, string>();
+/** The pins of a form in a dialect: its places that are on the map. */
+function pinsOf(form: string, d: Dialect): string[] {
+  const raw = placeOf.get(`${form}|${d}`) ?? "";
+  return PLACES[raw] ? [raw] : raw.split(/,\s*/).filter((p) => PLACES[p]);
+}
 {
   const PLACE: Record<string, string> = { Σ: "Shkodër", bogdan: "Bogdani", Budi: "Budi", Jakovë: "Gjakovë", Jakova: "Gjakovë" };
   const dir = path.join(process.cwd(), "dialekte");
@@ -932,7 +949,10 @@ const placeOf = new Map<string, string>();
       const region = fixed || (file === "meyer-1891.tsv" ? meyerPlaces(cols[7] ?? "").join(", ") : cols[7]) || "";
       // speakers' words name their towns as written (Tetovë, Gostivar, Kërçovë)
       const place = file === "folesit.tsv" || file === "si-e-thua.tsv" || file === "meyer-1891.tsv" ? region : PLACE[region] ?? (/^[A-ZÇË][a-zçë]+$/.test(region) && region !== "Arbëresh" ? region : "");
-      if (place && !placeOf.has(cols[0])) placeOf.set(cols[0], place);
+      // a cell may name several places ("Kalabri, Sicili"): keep those in the row's own dialect area
+      const own = (place || "").split(/,\s*/).filter((p) => p && sameArea(p, cols[1])).join(", ");
+      const key = `${cols[0]}|${cols[1]}`;
+      if (own && !placeOf.has(key)) placeOf.set(key, own);
     }
   }
 }
@@ -1077,6 +1097,9 @@ function oldFormsLine(w: Word): string {
 const DATED_BOOKS = new Set<string>(SOURCE_STORIES.filter((x) => x.kind === "book").flatMap((x) => x.ids));
 /** For each standard word: its dialect forms with the places the books and speakers give. */
 const mapFormsOf = new Map<string, MapForm[]>();
+/** A standard word that a dialect uses with another meaning: brekë → Arbëresh "pantallona" (Sicili, Shqipopedia). */
+type OtherSense = { dialect: Dialect; std: string; places: string[]; sources: SourceId[] };
+const otherSensesOf = new Map<string, OtherSense[]>();
 {
   const FIXED: Record<string, string> = { "jungg-1895.tsv": "Shkodër", "bashkimi-1908.tsv": "Shkodër", "busetti-1911.tsv": "Shkodër", "korpus-i-folur.tsv": "Kosovë" };
   const dir = path.join(process.cwd(), "dialekte");
@@ -1088,11 +1111,21 @@ const mapFormsOf = new Map<string, MapForm[]>();
       if (!form || !std || !byWord.has(std) || !(DIALECTS as string[]).includes(dialect)) continue;
       const raw = FIXED[file] ?? (file === "meyer-1891.tsv" ? meyerPlaces(c[7] ?? "").join(", ") : (c[7] ?? "").trim());
       // a cell may name several places: "Tetovë, Gostivar, Kërçovë" is one entry, "Pukë; Mirditë" two
-      const places = PLACES[raw] ? [raw] : raw.split(/[;,]\s*/).filter((p) => PLACES[p]);
+      // and only places in the row's own dialect area: a Meyer row "(gr., cal.)" of Arvanitika gets no Calabrian pin
+      const places = (PLACES[raw] ? [raw] : raw.split(/[;,]\s*/).filter((p) => PLACES[p])).filter((p) => sameArea(p, dialect));
       const list = mapFormsOf.get(std) ?? mapFormsOf.set(std, []).get(std)!;
       const e = list.find((x) => x.form === form && x.dialect === dialect);
       if (e) { for (const p of places) if (!e.places.includes(p)) e.places.push(p); }
       else list.push({ form, dialect: dialect as Dialect, places });
+      // the same spelling as a standard word, with another meaning in the dialect (Arbëresh brekë = pantallona):
+      // not an inflected form (9th column), which is a form of its word and not a second meaning
+      if (form !== std && byWord.has(form) && !c[8]?.trim()) {
+        const senses = otherSensesOf.get(form) ?? otherSensesOf.set(form, []).get(form)!;
+        const o = senses.find((x) => x.dialect === dialect && x.std === std);
+        const src = file.replace(/\.tsv$/, "") as SourceId;
+        if (o) { for (const p of places) if (!o.places.includes(p)) o.places.push(p); if (!o.sources.includes(src)) o.sources.push(src); }
+        else senses.push({ dialect: dialect as Dialect, std, places: [...places], sources: [src] });
+      }
     }
   }
 }
@@ -1133,11 +1166,16 @@ function mapCard(w: Word): string {
   // a dialect word's own page (lângcinë, or nênvizoj for nënvizoj): the word itself, in its dialect, where the books place it
   // the family card's dialect forms that are this same word (nênvizoj on the page of nënvizoj)
   for (const [form, ds] of fam?.dialects ?? [])
-    if (onMap(form, main)) for (const d of ds) if (!forms.some((y) => y.form === form && y.dialect === d)) forms.push({ form, dialect: d, places: placeOf.has(form) && PLACES[placeOf.get(form)!] ? [placeOf.get(form)!] : [] });
+    if (onMap(form, main)) for (const d of ds) if (!forms.some((y) => y.form === form && y.dialect === d)) forms.push({ form, dialect: d, places: pinsOf(form, d) });
   for (const x of main === w ? [w] : [main, w])
     for (const d of x.dialectOnly ?? [])
       if ((x === main || onMap(x.word, main)) && !forms.some((y) => y.form === x.word && y.dialect === d))
-        forms.push({ form: x.word, dialect: d, places: placeOf.has(x.word) && PLACES[placeOf.get(x.word)!] ? [placeOf.get(x.word)!] : [] });
+        forms.push({ form: x.word, dialect: d, places: pinsOf(x.word, d) });
+  // the places where a dialect uses this word with another meaning (Sicili: brekë = pantallona)
+  // (also this page's own word when the map is its main word's: drejt = djathtë on the map of drejtë)
+  for (const x of new Set([main.word, w.word]))
+    for (const o of otherSensesOf.get(x) ?? [])
+      if (o.places.length) forms.push({ form: `${x} = ${o.std}`, dialect: o.dialect, places: [...o.places] });
   if (!forms.length) return "";
   // the form nearest the standard word first: it is the one written in the dialect's area
   const near = (f: string) => lev(standardReading(f, main), main.word);
@@ -1149,7 +1187,8 @@ function mapCard(w: Word): string {
   const same: Dialect[] = dialects.includes("tosk") || main.dialectOnly?.length ? [] : ["tosk"];
   // other dialects we hold no form for: nothing is drawn there, the legend only asks
   const unknown = DIALECT_ORDER.filter((d) => !dialects.includes(d) && !same.includes(d));
-  const formLink = (x: string) => (byWord.has(x) && x !== w.word ? `<a href="${wordUrl(x)}" lang="sq">${h(x)}</a>` : `<b lang="sq">${h(x)}</b>`);
+  const other = (x: string) => /^(.+) = (.+)$/.exec(x);
+  const formLink = (x: string) => other(x) && byWord.has(other(x)![2]) ? `<b lang="sq">${h(other(x)![1])}</b> = <a href="${wordUrl(other(x)![2])}" lang="sq">${h(other(x)![2])}</a>` : (byWord.has(x) && x !== w.word ?`<a href="${wordUrl(x)}" lang="sq">${h(x)}</a>` : `<b lang="sq">${h(x)}</b>`);
   return `<section class="card harta-card">
   <h2>${icon.map(18)} ${bi("Ku thuhet", "Where it is said")}</h2>
   <figure class="harta">
@@ -1177,7 +1216,14 @@ function sameMeaningCard(w: Word): string {
   const albanian = albanianAlternatives(w);
   const shown = new Set<string>(fam ? [fam.main.word, ...fam.others, ...fam.dialects.keys(), ...fam.other] : albanian);
   const root = sameRoot(w, shown);
-  if (!fam && !albanian.length && !root.length) return "";
+  const senses = otherSensesOf.get(w.word) ?? [];
+  if (!fam && !albanian.length && !root.length && !senses.length) return "";
+  // this word with another meaning in a dialect, in that dialect's row: «brekë = pantallona», Sicili · Shqipopedia
+  const senseChips = (d: Dialect) =>
+    senses.filter((o) => o.dialect === d).slice(0, 6).map((o) => {
+      const note = [...o.places.map((p) => PLACES[p]?.name ?? p), ...new Set(o.sources.map(sourceShort))].slice(0, 3).join(" · ");
+      return `<a class="syn-chip" href="${wordUrl(o.std)}" lang="sq"><span class="w">${h(w.word)} = ${h(o.std)}</span>${note ? `<small>${h(note)}</small>` : ""}</a>`;
+    }).join("");
   // the hint under each chip: the Albanian description in Albanian mode, the English meaning in English mode
   const cut = (s: string) => (s.length > 28 ? `${s.slice(0, 26)}…` : s);
   const meaning = (x: string) => {
@@ -1204,7 +1250,7 @@ function sameMeaningCard(w: Word): string {
     // the place (or old writer) a dialect book gives for the form: dinok (Krujë), agjnoj (Budi)
     // and the sources that give it, so it is clear what comes from where (bjer: Kalabri, Sicili · Meyer 1891)
     const srcs = (x: string, d: Dialect) => [...(formSources.get(`${x}|${d}`) ?? [])].filter((s) => s !== "ai").map(sourceShort);
-    const where = (x: string, d: Dialect) => [placeOf.get(x), ...new Set(srcs(x, d))].filter(Boolean).slice(0, 3).join(" · ");
+    const where = (x: string, d: Dialect) => [placeOf.get(`${x}|${d}`), ...new Set(srcs(x, d))].filter(Boolean).slice(0, 3).join(" · ");
     const place = (x: string, d: Dialect) => (where(x, d) ? `<small>${h(where(x, d))}</small>` : "");
     const placed = (d: Dialect) => (x: string) => chip(x, "", false).replace(/<\/(a|span)>$/, `${place(x, d)}</$1>`);
     // each dialect's row holds the ways it says the word (des for vdes); its inflected forms (vdekuna, vdig) come after
@@ -1215,9 +1261,12 @@ function sameMeaningCard(w: Word): string {
       const kin = [fam.main, ...fam.others.map((o) => byWord.get(o)).filter((o): o is Word => !!o)];
       const forms = all.filter((x) => !kin.some((k) => inflectedForm(x, k)));
       for (const x of all) if (!forms.includes(x)) inflected.push([x, d]);
-      if (forms.length) rows.push(row(`<span class="dialect-dot ${d}"></span>${t(d)}`, forms.slice(0, 12).map(placed(d)).join("")));
+      if (forms.length || senseChips(d)) rows.push(row(`<span class="dialect-dot ${d}"></span>${t(d)}`, forms.slice(0, 12).map(placed(d)).join("") + senseChips(d)));
     }
     // an inflected form says which standard form it is (biret: humbet), its dialect, place and source
+    // the dialects with fewer forms first, so 40 Gheg forms do not push out the one Arbëresh form (ngjaghem of ngjall)
+    const per = (d: Dialect) => inflected.filter(([, y]) => y === d).length;
+    inflected.sort((a, b) => per(a[1]) - per(b[1]));
     if (inflected.length)
       rows.push(row(bi("Forma të fjalës në dialekte", "Forms of the word in the dialects"), inflected.slice(0, 12).map(([x, d]) => {
         const std = stdFormOf.get(`${x}|${d}`);
@@ -1242,7 +1291,7 @@ function sameMeaningCard(w: Word): string {
         }).join("")));
     }
     if (fam.other.length) rows.push(row(bi("Për kuptimet e tjera", "For its other meanings"), fam.other.slice(0, 4).map((x) => chip(x, " also")).join("")));
-  }
+  } else for (const d of DIALECT_ORDER) if (senseChips(d)) rows.push(row(`<span class="dialect-dot ${d}"></span>${t(d)}`, senseChips(d)));
   if (root.length) rows.push(row(bi("Fjalë nga e njëjta rrënjë", "Words from the same root"), root.map((x) => chip(x, " also")).join("")));
   return `<section class="card same-meaning">
   <h2>${icon.layers(18)} ${bi("Familja e fjalës", "Word family")}</h2>

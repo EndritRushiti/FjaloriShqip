@@ -104,6 +104,12 @@ export const PLACES: Record<string, { lat: number; lon: number; name: string; di
   "Beoti": { lat: 38.35, lon: 23.2, name: "Beoti", dialect: "arvanitika" },
   "Peloponez": { lat: 37.6, lon: 22.8, name: "Peloponez", dialect: "arvanitika" },
   "Evia": { lat: 38.25, lon: 24.15, name: "Evia", dialect: "arvanitika" },
+  // the Arvanite towns Meyer (1891) names: "(gr. Kranidi)", "(gr. Poros)", "(gr. Hydra)", "(gr. Spetses)", "(gr. Athens)"
+  "Kranidi": { lat: 37.38, lon: 23.16, name: "Kranidi", dialect: "arvanitika" },
+  "Poros": { lat: 37.5, lon: 23.46, name: "Poros", dialect: "arvanitika" },
+  "Hidra": { lat: 37.35, lon: 23.47, name: "Hidra", dialect: "arvanitika" },
+  "Spetse": { lat: 37.26, lon: 23.16, name: "Spetse", dialect: "arvanitika" },
+  "Athinë": { lat: 37.98, lon: 23.73, name: "Athinë", dialect: "arvanitika" },
   // Thrace lies east of the map: listed under the map, without a pin
   "Trakë": { lat: 41.1, lon: 26.2, name: "Trakë", dialect: "arvanitika" },
 };
