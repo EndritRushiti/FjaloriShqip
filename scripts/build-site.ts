@@ -923,7 +923,7 @@ const placeOf = new Map<string, string>();
 {
   const PLACE: Record<string, string> = { Σ: "Shkodër", bogdan: "Bogdani", Budi: "Budi", Jakovë: "Gjakovë", Jakova: "Gjakovë" };
   const dir = path.join(process.cwd(), "dialekte");
-  for (const [file, fixed] of [["bardhi-1635.tsv", ""], ["meyer-1891.tsv", ""], ["kristoforidhi-1904.tsv", ""], ["gazulli-1942.tsv", ""], ["dozon-1879.tsv", ""], ["jungg-1895.tsv", "Shkodër"], ["folesit.tsv", ""], ["si-e-thua.tsv", ""], ["xylander-1835.tsv", ""], ["voskopojari-1802.tsv", ""], ["bashkimi-1908.tsv", "Shkodër"], ["reinhold-1855.tsv", ""], ["busetti-1911.tsv", "Shkodër"], ["weigand-1914.tsv", ""], ["meyer-1896.tsv", ""], ["leake-1814.tsv", ""], ["fiorilli-2002.tsv", ""], ["gallo-sanmarzano.tsv", ""], ["molise-arberesh.tsv", ""], ["studime-arberesh.tsv", ""], ["studime-dialektore.tsv", ""], ["korpus-dialektor.tsv", ""], ["fjalor-arberesh.tsv", ""], ["libra-te-vjeter.tsv", ""], ["ndreca-1972.tsv", ""], ["korpus-i-folur.tsv", "Kosovë"], ["arvanitika-living.tsv", ""], ["hplt.tsv", ""], ["letersia-gege.tsv", ""], ["mitko-1878.tsv", ""]] as const) {
+  for (const [file, fixed] of [["bardhi-1635.tsv", ""], ["meyer-1891.tsv", ""], ["kristoforidhi-1904.tsv", ""], ["gazulli-1942.tsv", ""], ["dozon-1879.tsv", ""], ["jungg-1895.tsv", "Shkodër"], ["folesit.tsv", ""], ["si-e-thua.tsv", ""], ["xylander-1835.tsv", ""], ["voskopojari-1802.tsv", ""], ["bashkimi-1908.tsv", "Shkodër"], ["reinhold-1855.tsv", ""], ["busetti-1911.tsv", "Shkodër"], ["weigand-1914.tsv", ""], ["meyer-1896.tsv", ""], ["leake-1814.tsv", ""], ["fiorilli-2002.tsv", ""], ["gallo-sanmarzano.tsv", ""], ["molise-arberesh.tsv", ""], ["studime-arberesh.tsv", ""], ["studime-dialektore.tsv", ""], ["korpus-dialektor.tsv", ""], ["fjalor-arberesh.tsv", ""], ["libra-te-vjeter.tsv", ""], ["ndreca-1972.tsv", ""], ["korpus-i-folur.tsv", "Kosovë"], ["arvanitika-living.tsv", ""], ["hplt.tsv", ""], ["letersia-gege.tsv", ""], ["mitko-1878.tsv", ""], ["shqipopedia-arberesh.tsv", ""], ["wikivoyage-arberesh.tsv", ""]] as const) {
     const f = path.join(dir, file);
     if (!fs.existsSync(f)) continue;
     for (const line of fs.readFileSync(f, "utf8").split(/\r?\n/)) {
@@ -956,7 +956,7 @@ const SOURCE_SHORT: Partial<Record<SourceId, string>> = {
   folesit: "folës vendas", "si-e-thua": "Si e thua ti?", hplt: "korpusi HPLT", macocu: "korpusi MaCoCu",
   "wikipedia-sq": "Wikipedia", "korpus-gege": "korpus i gegërishtes", "rregull-gege": "rregull i gegërishtes",
   "korpus-dialektor": "korpus dialektor", "korpus-i-folur": "korpus i së folurës", "fjalor-arberesh": "fjalor arbëresh",
-  "studime-arberesh": "studime arbëreshe", "studime-dialektore": "studime dialektore", "arvanitika-living": "Arvanitika Living",
+  "studime-arberesh": "studime arbëreshe", "studime-dialektore": "studime dialektore", "arvanitika-living": "Arvanitika Living", "shqipopedia-arberesh": "Shqipopedia", "wikivoyage-arberesh": "Wikivoyage",
   albanet: "Albanet", tatoeba: "Tatoeba", editor: "redaktori", "hunspell-sq": "Hunspell",
 };
 function sourceShort(id: SourceId): string {

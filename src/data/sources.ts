@@ -3,7 +3,7 @@
  * The References page ("Burimet") and the attribution in the API/downloads
  * are generated from this list — nothing enters the dictionary without an entry here.
  */
-export type SourceId = "bardhi-1635" | "en-wiktionary" | "wikidata" | "sq-wiktionary" | "hunspell-sq" | "wikipedia-sq" | "wiktionary-other" | "albanet" | "macocu" | "auto" | "editor" | "ai" | "meyer-1891" | "jungg-1895" | "rossi-1875" | "tatoeba" | "kristoforidhi-1904" | "gazulli-1942" | "dozon-1879" | "hplt" | "korpus-gege" | "eurovoc" | "mann-1948" | "hahn-1854" | "folesit" | "uniparser" | "xylander-1835" | "voskopojari-1802" | "bashkimi-1908" | "reinhold-1855" | "busetti-1911" | "weigand-1914" | "meyer-1896" | "leake-1814" | "fiorilli-2002" | "gallo-sanmarzano" | "molise-arberesh" | "ndreca-1972" | "dhora" | "revistat-krahinat" | "bufli-rocchi-2021" | "morina-juridik" | "si-e-thua" | "studime-arberesh" | "letersia-gege" | "mitko-1878" | "rregull-gege" | "studime-dialektore" | "korpus-dialektor" | "fjalor-arberesh" | "libra-te-vjeter" | "korpus-i-folur" | "arvanitika-living";
+export type SourceId = "bardhi-1635" | "en-wiktionary" | "wikidata" | "sq-wiktionary" | "hunspell-sq" | "wikipedia-sq" | "wiktionary-other" | "albanet" | "macocu" | "auto" | "editor" | "ai" | "meyer-1891" | "jungg-1895" | "rossi-1875" | "tatoeba" | "kristoforidhi-1904" | "gazulli-1942" | "dozon-1879" | "hplt" | "korpus-gege" | "eurovoc" | "mann-1948" | "hahn-1854" | "folesit" | "uniparser" | "xylander-1835" | "voskopojari-1802" | "bashkimi-1908" | "reinhold-1855" | "busetti-1911" | "weigand-1914" | "meyer-1896" | "leake-1814" | "fiorilli-2002" | "gallo-sanmarzano" | "molise-arberesh" | "ndreca-1972" | "dhora" | "revistat-krahinat" | "bufli-rocchi-2021" | "morina-juridik" | "si-e-thua" | "studime-arberesh" | "letersia-gege" | "mitko-1878" | "rregull-gege" | "studime-dialektore" | "korpus-dialektor" | "fjalor-arberesh" | "libra-te-vjeter" | "korpus-i-folur" | "arvanitika-living" | "shqipopedia-arberesh" | "wikivoyage-arberesh";
 
 export interface SourceInfo {
   id: SourceId;
@@ -719,6 +719,38 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
     notUsed: {
       sq: "Nuk janë marrë përkufizimet dhe janë lënë jashtë huazimet nga greqishtja dhe turqishtja.",
       en: "Definitions are not used, and loans from Greek and Turkish are left out.",
+    },
+  },
+  "shqipopedia-arberesh": {
+    id: "shqipopedia-arberesh",
+    name: "Fjalor i shkurtër arbëresh",
+    publisher: "Shqipopedia, nga brinjat.net",
+    url: "https://fjalor.shqipopedia.org/fjalor-i-shkurter-arberesh",
+    licence: "Vetëm fjalët, shkrimet janë tonat",
+    licenceUrl: "https://fjalorishqip.org/burimet/",
+    usedFor: {
+      sq: "Fjalë arbëreshe të Sicilisë me fjalën e tyre në shqipen standarde.",
+      en: "Arbëresh words of Sicily with their standard Albanian match.",
+    },
+    notUsed: {
+      sq: "Janë lënë jashtë huazimet nga italishtja dhe fjalët me kuptim të paqartë.",
+      en: "Italian loans and words with an unclear meaning are left out.",
+    },
+  },
+  "wikivoyage-arberesh": {
+    id: "wikivoyage-arberesh",
+    name: "Arberesh phrasebook",
+    publisher: "Wikivoyage",
+    url: "https://en.wikivoyage.org/wiki/Arberesh_phrasebook",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    usedFor: {
+      sq: "Fjalë arbëreshe të Sicilisë nga një fjalorth për udhëtarë.",
+      en: "Arbëresh words of Sicily from a travel phrasebook.",
+    },
+    notUsed: {
+      sq: "Merren vetëm fjalët e veçuara, jo shprehjet. Janë lënë jashtë huazimet nga italishtja dhe sicilishtja.",
+      en: "Only single words are taken, not the phrases. Italian and Sicilian loans are left out.",
     },
   },
   "bardhi-1635": {
