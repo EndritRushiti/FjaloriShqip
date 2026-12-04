@@ -705,7 +705,8 @@
   }
   // the button on a word's map opens the "Si e thua ti?" box, where the visitor gives their form and their place
   document.querySelectorAll("[data-sithua-open]").forEach(function (b) {
-    b.addEventListener("click", function () {
+    b.addEventListener("click", function (e) {
+      e.stopPropagation(); // else the document "click outside closes" listener of the report box closes it again
       var toggle = document.querySelector(".report .report-btn");
       if (!toggle) return;
       if (toggle.getAttribute("aria-expanded") !== "true") toggle.click();
