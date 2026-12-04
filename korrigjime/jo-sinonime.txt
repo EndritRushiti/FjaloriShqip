@@ -6,3 +6,4 @@ kompeticion | konkurrencë   # konkurrencë = rivalitet, p.sh. në treg
 garë | konkurs              # konkurs = garë e veçantë për një vend pune a çmim, jo çdo garë
 konkurrencë | konkurs       # konkurrencë = rivalitet, konkurs = garë për një vend pune a çmim
 festë | parti             # parti = parti politike, festë = kremtim
+zemër | palc                # palc = palcë (marrow), not the heart
