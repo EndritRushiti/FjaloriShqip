@@ -230,7 +230,7 @@ function addMeyerDialects(): { linked: number; own: number; known: number } {
   const out = { linked: 0, own: 0, known: 0 };
   // one file per public-domain book (meyer-1891.tsv, jungg-1895.tsv…); the file name is the source id
   const dir = path.join(process.cwd(), "dialekte");
-  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWith(".tsv")).sort() : [];
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWith(".tsv")).sort((a, b) => Number(a === "folesit.tsv") - Number(b === "folesit.tsv") || (a < b ? -1 : a > b ? 1 : 0)) : []; // speakers last: a form already known from a book keeps its page
   for (const file of files) {
   const source = file.replace(/\.tsv$/, "") as SourceId;
   for (const raw of fs.readFileSync(path.join(dir, file), "utf8").split("\n")) {
