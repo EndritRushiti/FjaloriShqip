@@ -69,6 +69,7 @@ export const PLACES: Record<string, { lat: number; lon: number; name: string; di
   "Villa Badessa": { lat: 42.43, lon: 14.0, name: "Villa Badessa", dialect: "arberesh" },
   "San Costantino Albanese": { lat: 40.04, lon: 16.31, name: "San Costantino Albanese", dialect: "arberesh" },
   "Greci": { lat: 41.25, lon: 15.17, name: "Greci", dialect: "arberesh" },
+  "Frascineto": { lat: 39.83, lon: 16.26, name: "Frasnita", dialect: "arberesh" },
   "Andros": { lat: 37.85, lon: 24.85, name: "Andros", dialect: "arvanitika" },
   // the places offered by the "Si e thua ti?" box (public/app.js), so speakers' answers get a pin too
   "Has": { lat: 42.18, lon: 20.45, name: "Has", dialect: "gheg" },
