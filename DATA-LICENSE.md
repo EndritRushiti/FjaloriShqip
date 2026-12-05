@@ -1,6 +1,9 @@
 # Data licence
 
-The **code** in this repository is MIT-licensed (see `LICENSE`).
+Copyright © 2026 Endrit Rushiti and FjaloriShqip contributors.
+The selection, checking, linking and descriptions of the dictionary, and the database as a whole, are the work of the project.
+
+The **code** in this repository is licensed under the GNU Affero General Public License v3.0 or later (see `LICENSE`).
 
 The **dictionary data** (everything under `data/`, and the generated `dist/api/` files)
 is published under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**:
@@ -35,5 +38,18 @@ entirely, including their word list, because they appear to be copied from a cop
 
 Every Albanian description (`pershkrime/pershkrime.tsv`) is written by the project; no definitions, examples or structure are copied from copyrighted dictionaries.
 
-When you reuse the data, credit **"FjaloriShqip"** and the sources above. Share your work under CC BY-SA 4.0,
-and under GPL-2.0-or-later for any of the unverified Hunspell words you include.
+## How to credit
+
+When you reuse the data, in whole or in part (words, descriptions, dialect forms, links between words):
+
+1. Name **FjaloriShqip** and link to **https://fjalorishqip.org** (or to the word's own page) wherever the data is shown,
+   for example: *Source: FjaloriShqip (fjalorishqip.org), CC BY-SA 4.0*.
+2. Say if you changed the data.
+3. Share your work under **CC BY-SA 4.0**, and under GPL-2.0-or-later for any of the unverified Hunspell words you include.
+4. Do not suggest that FjaloriShqip endorses you or your use.
+
+Keep the credits of the sources above as well. Reuse that does not follow these terms ends the licence for that user
+(section 6 of CC BY-SA 4.0), and the rights holder may ask hosts and search engines to remove the copy.
+
+Words sent by speakers through fjalorishqip.org/arberesh/ and fjalorishqip.org/sugjero/ are published under CC BY-SA 4.0,
+as the senders agree on the form.

@@ -1,0 +1,14 @@
+{
+  "title": "FjaloriShqip: an open dictionary of the Albanian language and its dialects",
+  "upload_type": "dataset",
+  "description": "<p>FjaloriShqip (<a href=\"https://fjalorishqip.org\">fjalorishqip.org</a>) is a free, open dictionary of the Albanian language that aims to keep every Albanian word in every dialect: standard Albanian, Gheg, Tosk, Arbëresh and Arvanitika, and old words from written sources. Every word has a description in Albanian, with inflection, words of the same meaning, dialect forms with their places, and the source of each form.</p><p>Data: CC BY-SA 4.0 (unverified Hunspell words: GPL-2.0-or-later). Code: AGPL-3.0-or-later. See DATA-LICENSE.md for the sources and how to credit.</p>",
+  "creators": [
+    { "name": "Rushiti, Endrit" }
+  ],
+  "license": "cc-by-sa-4.0",
+  "keywords": ["Albanian", "dictionary", "lexicography", "dialects", "Gheg", "Tosk", "Arbëresh", "Arvanitika", "open data"],
+  "language": "sqi",
+  "related_identifiers": [
+    { "identifier": "https://fjalorishqip.org", "relation": "isDocumentedBy", "resource_type": "other" }
+  ]
+}

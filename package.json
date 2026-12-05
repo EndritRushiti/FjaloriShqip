@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "FjaloriShqip — an open Albanian dictionary that keeps every Albanian word in every dialect, built from openly licensed sources and public-domain books, with a static JSON API.",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "type": "module",
   "scripts": {
     "sources": "tsx scripts/fetch-sources.ts",
@@ -12,7 +12,8 @@
     "all": "npm run sources && npm run data && npm run build",
     "serve": "tsx scripts/serve.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "kopje": "tsx scripts/gjej-kopje.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",

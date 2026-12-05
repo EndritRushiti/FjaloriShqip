@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use FjaloriShqip or its data, please cite it as below and link to https://fjalorishqip.org."
+title: "FjaloriShqip: an open dictionary of the Albanian language and its dialects"
+type: dataset
+authors:
+  - family-names: Rushiti
+    given-names: Endrit
+  - name: "FjaloriShqip contributors"
+repository-code: "https://github.com/EndritRushiti/FjaloriShqip"
+url: "https://fjalorishqip.org"
+abstract: >-
+  FjaloriShqip is a free, open dictionary of the Albanian language that aims to keep every
+  Albanian word in every dialect: standard Albanian, Gheg, Tosk, Arbëresh and Arvanitika,
+  and old words from written sources. Every word has a description in Albanian, with
+  inflection, words of the same meaning, dialect forms with their places, and the source of each form.
+keywords:
+  - Albanian
+  - dictionary
+  - lexicography
+  - dialects
+  - Gheg
+  - Tosk
+  - Arbëresh
+  - Arvanitika
+  - open data
+license: CC-BY-SA-4.0
+date-released: "2026-10-10"

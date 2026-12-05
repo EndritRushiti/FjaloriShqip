@@ -125,8 +125,11 @@ The full list, with every source's licence and date, is on [fjalorishqip.org/bur
 
 **Never copied:** definitions, examples or structure from copyrighted dictionaries, such as the Academy's *Fjalori i gjuhës shqipe* (FGJSSH). Every Albanian description is written by the project. About 33,000 Wikifjalor pages copy the FGJSSH layout and are excluded completely. See [DATA-LICENSE.md](DATA-LICENSE.md).
 
-- Code: **MIT** ([LICENSE](LICENSE))
-- Data: **CC BY-SA 4.0**; the unverified Hunspell words: **GPL-2.0-or-later**
+Copyright © 2026 Endrit Rushiti and FjaloriShqip contributors.
+
+- Code: **AGPL-3.0-or-later** ([LICENSE](LICENSE)). If you run a changed copy of the code as a website, you must publish its full source under the same licence and keep this copyright notice. Code taken before 5 December 2026 was published under MIT.
+- Data: **CC BY-SA 4.0**; the unverified Hunspell words: **GPL-2.0-or-later**. Credit **FjaloriShqip** with a link to https://fjalorishqip.org (see [DATA-LICENSE.md](DATA-LICENSE.md)).
+- Apps and sites that only read the data or the API are not bound by the code licence; they credit FjaloriShqip as the data licence asks.
 
 ---
 
