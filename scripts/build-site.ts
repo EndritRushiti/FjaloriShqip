@@ -988,6 +988,15 @@ function sourceShort(id: SourceId): string {
  * dialekte/*.tsv): biret (Arbëresh) is humbet, the verb is humb.
  */
 const stdFormOf = new Map<string, string>();
+/**
+ * Forms the editor marked as the dialect's own way of saying the word, by giving the word itself in the 9th column:
+ * Gheg zemra for zemër looks like the standard "the heart", but it is how Gheg names the word. "zemra|zemër".
+ */
+const ownForm = new Set<string>();
+const isOwn = (x: string, w: Word) => ownForm.has(`${x}|${w.word}`) && sameWord(x, w);
+/** onMap and inflectedForm, with the editor's own forms always the word itself. */
+const onMapHere = (x: string, w: Word) => isOwn(x, w) || onMap(x, w);
+const inflectedHere = (x: string, w: Word) => !isOwn(x, w) && inflectedForm(x, w);
 /** The sources of each dialect form: "zbier|arberesh" → fjalor-arberesh. */
 const formSources = new Map<string, Set<SourceId>>();
 {
@@ -997,6 +1006,7 @@ const formSources = new Map<string, Set<SourceId>>();
       if (!line || line.startsWith("#")) continue;
       const c = line.split("\t");
       if (c[8]?.trim()) stdFormOf.set(`${c[0]}|${c[1]}`, c[8].trim());
+      if (c[8]?.trim() && c[8].trim() === c[4]?.trim()) ownForm.add(`${c[0]}|${c[4].trim()}`);
     }
   for (const w of words) {
     for (const d of w.dialects ?? []) if (d.source) (formSources.get(`${d.form}|${d.dialect}`) ?? formSources.set(`${d.form}|${d.dialect}`, new Set()).get(`${d.form}|${d.dialect}`)!).add(d.source);
@@ -1153,11 +1163,11 @@ function mapCard(w: Word): string {
   const main = formOf ?? (fam && fam.main !== w && sameWord(w.word, fam.main) ? fam.main : w);
   // the map shows the word as each dialect says it (Gheg des for vdes): never an inflected form (vdekuna, vdig)
   // or another word with the same meaning (kath for mjegull)
-  const forms: MapForm[] = (mapFormsOf.get(main.word) ?? []).filter((x) => onMap(x.form, main));
-  for (const d of main.dialects ?? []) if (onMap(d.form, main) && !forms.some((x) => x.form === d.form && x.dialect === d.dialect)) forms.push({ form: d.form, dialect: d.dialect, places: [] });
+  const forms: MapForm[] = (mapFormsOf.get(main.word) ?? []).filter((x) => onMapHere(x.form, main));
+  for (const d of main.dialects ?? []) if (onMapHere(d.form, main) && !forms.some((x) => x.form === d.form && x.dialect === d.dialect)) forms.push({ form: d.form, dialect: d.dialect, places: [] });
   // an inflected form that shows the plain word with a regular sound change (Kosovo kapuqi → kapuq): the plain form
   for (const x of mapFormsOf.get(main.word) ?? []) {
-    const plain = onMap(x.form, main) ? undefined : plainOfInflected(x.form, main);
+    const plain = onMapHere(x.form, main) ? undefined : plainOfInflected(x.form, main);
     if (!plain) continue;
     const e = forms.find((y) => y.form === plain && y.dialect === x.dialect);
     if (e) { for (const p of x.places) if (!e.places.includes(p)) e.places.push(p); }
@@ -1166,10 +1176,10 @@ function mapCard(w: Word): string {
   // a dialect word's own page (lângcinë, or nênvizoj for nënvizoj): the word itself, in its dialect, where the books place it
   // the family card's dialect forms that are this same word (nênvizoj on the page of nënvizoj)
   for (const [form, ds] of fam?.dialects ?? [])
-    if (onMap(form, main)) for (const d of ds) if (!forms.some((y) => y.form === form && y.dialect === d)) forms.push({ form, dialect: d, places: pinsOf(form, d) });
+    if (onMapHere(form, main)) for (const d of ds) if (!forms.some((y) => y.form === form && y.dialect === d)) forms.push({ form, dialect: d, places: pinsOf(form, d) });
   for (const x of main === w ? [w] : [main, w])
     for (const d of x.dialectOnly ?? [])
-      if ((x === main || onMap(x.word, main)) && !forms.some((y) => y.form === x.word && y.dialect === d))
+      if ((x === main || onMapHere(x.word, main)) && !forms.some((y) => y.form === x.word && y.dialect === d))
         forms.push({ form: x.word, dialect: d, places: pinsOf(x.word, d) });
   // the places where a dialect uses this word with another meaning (Sicili: brekë = pantallona)
   // (also this page's own word when the map is its main word's: drejt = djathtë on the map of drejtë)
@@ -1259,7 +1269,7 @@ function sameMeaningCard(w: Word): string {
       const all = [...fam.dialects].filter(([, ds]) => ds.includes(d)).map(([f]) => f);
       // an inflected form of the main word or of another word of the family (ngordhun of ngordh)
       const kin = [fam.main, ...fam.others.map((o) => byWord.get(o)).filter((o): o is Word => !!o)];
-      const forms = all.filter((x) => !kin.some((k) => inflectedForm(x, k)));
+      const forms = all.filter((x) => !kin.some((k) => inflectedHere(x, k)));
       for (const x of all) if (!forms.includes(x)) inflected.push([x, d]);
       if (forms.length || senseChips(d)) rows.push(row(`<span class="dialect-dot ${d}"></span>${t(d)}`, forms.slice(0, 12).map(placed(d)).join("") + senseChips(d)));
     }
