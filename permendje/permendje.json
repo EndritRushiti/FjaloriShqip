@@ -94,16 +94,16 @@
   "where": "instagram.com",
   "count": 1,
   "firstSeen": "2026-12-03",
-  "lastSeen": "2026-12-03"
+  "lastSeen": "2026-12-05"
  },
  {
   "url": "https://l.facebook.com/",
   "title": "l.facebook.com",
   "kind": "vizita",
   "where": "l.facebook.com",
-  "count": 11,
+  "count": 13,
   "firstSeen": "2026-11-30",
-  "lastSeen": "2026-12-03"
+  "lastSeen": "2026-12-05"
  },
  {
   "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts",
@@ -208,25 +208,25 @@
   "where": "com.linkedin.android",
   "count": 7,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-03"
+  "lastSeen": "2026-12-05"
  },
  {
   "url": "https://en.wiktionary.org/",
   "title": "en.wiktionary.org",
   "kind": "vizita",
   "where": "en.wiktionary.org",
-  "count": 3,
+  "count": 5,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-03"
+  "lastSeen": "2026-12-05"
  },
  {
   "url": "https://facebook.com/",
   "title": "facebook.com",
   "kind": "vizita",
   "where": "facebook.com",
-  "count": 63,
+  "count": 68,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-03"
+  "lastSeen": "2026-12-05"
  },
  {
   "url": "https://github.com/",
@@ -235,25 +235,25 @@
   "where": "github.com",
   "count": 1,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-03"
+  "lastSeen": "2026-12-05"
  },
  {
   "url": "https://l.instagram.com/",
   "title": "l.instagram.com",
   "kind": "vizita",
   "where": "l.instagram.com",
-  "count": 16,
+  "count": 36,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-03"
+  "lastSeen": "2026-12-05"
  },
  {
   "url": "https://lm.facebook.com/",
   "title": "lm.facebook.com",
   "kind": "vizita",
   "where": "lm.facebook.com",
-  "count": 43,
+  "count": 46,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-03"
+  "lastSeen": "2026-12-05"
  },
  {
   "url": "https://lnkd.in/",
@@ -262,25 +262,25 @@
   "where": "lnkd.in",
   "count": 1,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-03"
+  "lastSeen": "2026-12-05"
  },
  {
   "url": "https://m.facebook.com/",
   "title": "m.facebook.com",
   "kind": "vizita",
   "where": "m.facebook.com",
-  "count": 11,
+  "count": 20,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-03"
+  "lastSeen": "2026-12-05"
  },
  {
   "url": "https://www.facebook.com/",
   "title": "www.facebook.com",
   "kind": "vizita",
   "where": "www.facebook.com",
-  "count": 17,
+  "count": 19,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-03"
+  "lastSeen": "2026-12-05"
  },
  {
   "url": "https://www.linkedin.com/",
@@ -289,7 +289,7 @@
   "where": "www.linkedin.com",
   "count": 6,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-03"
+  "lastSeen": "2026-12-05"
  },
  {
   "url": "https://yep.com/",
