@@ -1,5 +1,14 @@
 [
  {
+  "url": "https://www.tiktok.com/@endro0o/video/7715100364864900358",
+  "title": "FjaloriShqip — fjalori gjithëdialektor i shqipes (pa pagesë) | TikTok",
+  "kind": "social",
+  "where": "Google: tiktok.com",
+  "nameOnly": true,
+  "firstSeen": "2026-12-07",
+  "lastSeen": "2026-12-07"
+ },
+ {
   "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/0906b5b8553692c2e7042b3e200fabea67d667cb/scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts",
   "title": "sokolgora-sketch/linguistic-decoder: scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts",
   "kind": "github",
@@ -94,16 +103,16 @@
   "where": "instagram.com",
   "count": 1,
   "firstSeen": "2026-12-03",
-  "lastSeen": "2026-12-06"
+  "lastSeen": "2026-12-07"
  },
  {
   "url": "https://l.facebook.com/",
   "title": "l.facebook.com",
   "kind": "vizita",
   "where": "l.facebook.com",
-  "count": 15,
+  "count": 12,
   "firstSeen": "2026-11-30",
-  "lastSeen": "2026-12-06"
+  "lastSeen": "2026-12-07"
  },
  {
   "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts",
@@ -206,27 +215,27 @@
   "title": "com.linkedin.android",
   "kind": "vizita",
   "where": "com.linkedin.android",
-  "count": 3,
+  "count": 2,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-06"
+  "lastSeen": "2026-12-07"
  },
  {
   "url": "https://en.wiktionary.org/",
   "title": "en.wiktionary.org",
   "kind": "vizita",
   "where": "en.wiktionary.org",
-  "count": 4,
+  "count": 5,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-06"
+  "lastSeen": "2026-12-07"
  },
  {
   "url": "https://facebook.com/",
   "title": "facebook.com",
   "kind": "vizita",
   "where": "facebook.com",
-  "count": 56,
+  "count": 30,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-06"
+  "lastSeen": "2026-12-07"
  },
  {
   "url": "https://github.com/",
@@ -242,18 +251,18 @@
   "title": "l.instagram.com",
   "kind": "vizita",
   "where": "l.instagram.com",
-  "count": 65,
+  "count": 77,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-06"
+  "lastSeen": "2026-12-07"
  },
  {
   "url": "https://lm.facebook.com/",
   "title": "lm.facebook.com",
   "kind": "vizita",
   "where": "lm.facebook.com",
-  "count": 35,
+  "count": 18,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-06"
+  "lastSeen": "2026-12-07"
  },
  {
   "url": "https://lnkd.in/",
@@ -269,9 +278,9 @@
   "title": "m.facebook.com",
   "kind": "vizita",
   "where": "m.facebook.com",
-  "count": 24,
+  "count": 21,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-06"
+  "lastSeen": "2026-12-07"
  },
  {
   "url": "https://www.facebook.com/",
@@ -280,7 +289,7 @@
   "where": "www.facebook.com",
   "count": 22,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-06"
+  "lastSeen": "2026-12-07"
  },
  {
   "url": "https://www.linkedin.com/",
@@ -289,7 +298,7 @@
   "where": "www.linkedin.com",
   "count": 4,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-06"
+  "lastSeen": "2026-12-07"
  },
  {
   "url": "https://yep.com/",

@@ -1,6 +1,6 @@
 # Ku përmendet FjaloriShqip
 
-Përditësuar më 2026-12-06, çdo ditë nga `scripts/permendje.ts`. 36 vende gjithsej. Më të rejat sipër.
+Përditësuar më 2026-12-07, çdo ditë nga `scripts/permendje.ts`. 37 vende gjithsej. Më të rejat sipër.
 
 Burimet: Google Alerts (përfshi postimet në rrjete sociale që gjen Google), Wikipedia, GitHub, Bluesky, Lemmy, Hacker News dhe Cloudflare (faqet që na sjellin vizitorë, kush thërret API-në). Për pjesën tjetër të internetit shihni raportin «Links» te Google Search Console.
 
@@ -34,16 +34,22 @@ Këtë javë nuk u arrit: GitHub, API (Cloudflare).
 
 ## Faqe që na sjellin vizitorë (13)
 
-- [instagram.com](https://instagram.com/) · instagram.com · 1 · 2026-12-03 → 2026-12-06
-- [l.facebook.com](https://l.facebook.com/) · l.facebook.com · 15 · 2026-11-30 → 2026-12-06
-- [com.linkedin.android](https://com.linkedin.android/) · com.linkedin.android · 3 · 2026-11-29 → 2026-12-06
-- [en.wiktionary.org](https://en.wiktionary.org/) · en.wiktionary.org · 4 · 2026-11-29 → 2026-12-06
-- [facebook.com](https://facebook.com/) · facebook.com · 56 · 2026-11-29 → 2026-12-06
+- [instagram.com](https://instagram.com/) · instagram.com · 1 · 2026-12-03 → 2026-12-07
+- [l.facebook.com](https://l.facebook.com/) · l.facebook.com · 12 · 2026-11-30 → 2026-12-07
+- [com.linkedin.android](https://com.linkedin.android/) · com.linkedin.android · 2 · 2026-11-29 → 2026-12-07
+- [en.wiktionary.org](https://en.wiktionary.org/) · en.wiktionary.org · 5 · 2026-11-29 → 2026-12-07
+- [facebook.com](https://facebook.com/) · facebook.com · 30 · 2026-11-29 → 2026-12-07
 - [github.com](https://github.com/) · github.com · 1 · 2026-11-29 → 2026-12-05
-- [l.instagram.com](https://l.instagram.com/) · l.instagram.com · 65 · 2026-11-29 → 2026-12-06
-- [lm.facebook.com](https://lm.facebook.com/) · lm.facebook.com · 35 · 2026-11-29 → 2026-12-06
+- [l.instagram.com](https://l.instagram.com/) · l.instagram.com · 77 · 2026-11-29 → 2026-12-07
+- [lm.facebook.com](https://lm.facebook.com/) · lm.facebook.com · 18 · 2026-11-29 → 2026-12-07
 - [lnkd.in](https://lnkd.in/) · lnkd.in · 1 · 2026-11-29 → 2026-12-05
-- [m.facebook.com](https://m.facebook.com/) · m.facebook.com · 24 · 2026-11-29 → 2026-12-06
-- [www.facebook.com](https://www.facebook.com/) · www.facebook.com · 22 · 2026-11-29 → 2026-12-06
-- [www.linkedin.com](https://www.linkedin.com/) · www.linkedin.com · 4 · 2026-11-29 → 2026-12-06
+- [m.facebook.com](https://m.facebook.com/) · m.facebook.com · 21 · 2026-11-29 → 2026-12-07
+- [www.facebook.com](https://www.facebook.com/) · www.facebook.com · 22 · 2026-11-29 → 2026-12-07
+- [www.linkedin.com](https://www.linkedin.com/) · www.linkedin.com · 4 · 2026-11-29 → 2026-12-07
 - [yep.com](https://yep.com/) · yep.com · 2 · 2026-11-29 → 2026-12-03
+
+## Për t'u kontrolluar (1)
+
+Përmendin emrin «fjalorishqip» (p.sh. si hashtag), por jo adresën fjalorishqip.org. Nuk dërgohen me email. Ato që s'kanë lidhje shtohen te permendje/injoro.txt.
+
+- [FjaloriShqip — fjalori gjithëdialektor i shqipes (pa pagesë) | TikTok](https://www.tiktok.com/@endro0o/video/7715100364864900358) · Google: tiktok.com · parë më 2026-12-07
