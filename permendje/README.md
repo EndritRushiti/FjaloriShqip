@@ -1,6 +1,6 @@
 # Ku përmendet FjaloriShqip
 
-Përditësuar më 2026-12-07, çdo ditë nga `scripts/permendje.ts`. 37 vende gjithsej. Më të rejat sipër.
+Përditësuar më 2026-12-08, çdo ditë nga `scripts/permendje.ts`. 38 vende gjithsej. Më të rejat sipër.
 
 Burimet: Google Alerts (përfshi postimet në rrjete sociale që gjen Google), Wikipedia, GitHub, Bluesky, Lemmy, Hacker News dhe Cloudflare (faqet që na sjellin vizitorë, kush thërret API-në). Për pjesën tjetër të internetit shihni raportin «Links» te Google Search Console.
 
@@ -32,21 +32,22 @@ Këtë javë nuk u arrit: GitHub, API (Cloudflare).
 - [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.singleWordMotivationWorkbench.v0_1.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/tests/ui.instrument.singleWordMotivationWorkbench.v0_1.spec.tsx) · github: kod · parë më 2026-11-29
 - [test: isolate synthetic Fjalori lookup from network access](https://github.com/sokolgora-sketch/linguistic-decoder/pull/2268) · github: diskutim · 2026-11-29 → 2026-12-03
 
-## Faqe që na sjellin vizitorë (13)
+## Faqe që na sjellin vizitorë (14)
 
-- [instagram.com](https://instagram.com/) · instagram.com · 1 · 2026-12-03 → 2026-12-07
-- [l.facebook.com](https://l.facebook.com/) · l.facebook.com · 12 · 2026-11-30 → 2026-12-07
-- [com.linkedin.android](https://com.linkedin.android/) · com.linkedin.android · 2 · 2026-11-29 → 2026-12-07
-- [en.wiktionary.org](https://en.wiktionary.org/) · en.wiktionary.org · 5 · 2026-11-29 → 2026-12-07
-- [facebook.com](https://facebook.com/) · facebook.com · 30 · 2026-11-29 → 2026-12-07
+- [chatgpt.com](https://chatgpt.com/) · chatgpt.com · 2 · parë më 2026-12-08
+- [instagram.com](https://instagram.com/) · instagram.com · 1 · 2026-12-03 → 2026-12-08
+- [l.facebook.com](https://l.facebook.com/) · l.facebook.com · 11 · 2026-11-30 → 2026-12-08
+- [com.linkedin.android](https://com.linkedin.android/) · com.linkedin.android · 2 · 2026-11-29 → 2026-12-08
+- [en.wiktionary.org](https://en.wiktionary.org/) · en.wiktionary.org · 5 · 2026-11-29 → 2026-12-08
+- [facebook.com](https://facebook.com/) · facebook.com · 25 · 2026-11-29 → 2026-12-08
 - [github.com](https://github.com/) · github.com · 1 · 2026-11-29 → 2026-12-05
-- [l.instagram.com](https://l.instagram.com/) · l.instagram.com · 77 · 2026-11-29 → 2026-12-07
-- [lm.facebook.com](https://lm.facebook.com/) · lm.facebook.com · 18 · 2026-11-29 → 2026-12-07
+- [l.instagram.com](https://l.instagram.com/) · l.instagram.com · 93 · 2026-11-29 → 2026-12-08
+- [lm.facebook.com](https://lm.facebook.com/) · lm.facebook.com · 19 · 2026-11-29 → 2026-12-08
 - [lnkd.in](https://lnkd.in/) · lnkd.in · 1 · 2026-11-29 → 2026-12-05
-- [m.facebook.com](https://m.facebook.com/) · m.facebook.com · 21 · 2026-11-29 → 2026-12-07
-- [www.facebook.com](https://www.facebook.com/) · www.facebook.com · 22 · 2026-11-29 → 2026-12-07
-- [www.linkedin.com](https://www.linkedin.com/) · www.linkedin.com · 4 · 2026-11-29 → 2026-12-07
-- [yep.com](https://yep.com/) · yep.com · 2 · 2026-11-29 → 2026-12-03
+- [m.facebook.com](https://m.facebook.com/) · m.facebook.com · 47 · 2026-11-29 → 2026-12-08
+- [www.facebook.com](https://www.facebook.com/) · www.facebook.com · 28 · 2026-11-29 → 2026-12-08
+- [www.linkedin.com](https://www.linkedin.com/) · www.linkedin.com · 2 · 2026-11-29 → 2026-12-08
+- [yep.com](https://yep.com/) · yep.com · 1 · 2026-11-29 → 2026-12-08
 
 ## Për t'u kontrolluar (1)
 
