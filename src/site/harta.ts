@@ -52,6 +52,8 @@ export const PLACES: Record<string, { lat: number; lon: number; name: string; di
   "Pejë": { lat: 42.66, lon: 20.29, name: "Pejë", dialect: "gheg" },
   "Istog": { lat: 42.78, lon: 20.49, name: "Istog", dialect: "gheg" },
   "Opojë": { lat: 42.06, lon: 20.68, name: "Opojë", dialect: "gheg" },
+  "Prizren": { lat: 42.21, lon: 20.74, name: "Prizren", dialect: "gheg" },
+  "Kaçanik": { lat: 42.23, lon: 21.26, name: "Kaçanik", dialect: "gheg" },
   "Karadak i Shkupit": { lat: 42.12, lon: 21.38, name: "Karadak i Shkupit", dialect: "gheg" },
   "Arbanasi, Zarë": { lat: 44.12, lon: 15.23, name: "Arbanasi (Zarë)", dialect: "gheg" },
   "Berat": { lat: 40.7, lon: 19.95, name: "Berat", dialect: "tosk" },
