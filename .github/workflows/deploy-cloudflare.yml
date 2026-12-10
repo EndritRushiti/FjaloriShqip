@@ -10,10 +10,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # PAUSED until the R2 billing period that starts on 10 Dec 2026: the period 10 Nov – 9 Dec reached 900,000 of the
-  # free 1,000,000 uploads. Put the Monday refresh back then:
-  # schedule:
-  #   - cron: "0 3 * * 1" # every Monday: refresh data from the sources
+  schedule:
+    - cron: "0 3 * * 1" # every Monday: refresh data from the sources
 permissions:
   contents: read
 concurrency:
