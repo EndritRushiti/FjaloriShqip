@@ -1731,7 +1731,8 @@ function storyData(): StoryData[] {
   const formsBy = new Map<string, StoryData["forms"]>();
   for (const w of words) {
     for (const s of w.sources ?? []) (headsBy.get(s) ?? headsBy.set(s, []).get(s)!).push(w);
-    for (const d of w.dialects ?? []) if (d.source) (formsBy.get(d.source) ?? formsBy.set(d.source, []).get(d.source)!).push({ form: d.form, dialect: d.dialect, word: w.word });
+    // only forms with a page of their own: a click on a form opens that form (a misspelling the editor removed is left out)
+    for (const d of w.dialects ?? []) if (d.source && byWord.has(d.form)) (formsBy.get(d.source) ?? formsBy.set(d.source, []).get(d.source)!).push({ form: d.form, dialect: d.dialect, word: w.word });
   }
   const sayings: Saying[] = [];
   const sayingsFile = path.join(ROOT, "thenie", "thenie.tsv");

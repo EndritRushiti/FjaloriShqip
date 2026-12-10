@@ -4437,3 +4437,5 @@ cinxur | cinxër | tosk
 çapënj | çapit | tosk
 çafë | çaf | tosk
 vërri | verr | gheg
+bot | botë | gheg
+pet | petë | gheg

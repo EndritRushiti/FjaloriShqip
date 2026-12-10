@@ -44,7 +44,6 @@ shqiptaro   # pjesë e fjalëve të përbëra (shqiptaro-amerikan)
 serbo   # pjesë e fjalëve të përbëra (serbo-kroatisht)
 sul   # pa kuptim të qartë
 union   # fjalë e huaj
-lik   # pa kuptim të qartë
 iso   # shkurtim i huaj
 # ── n2.tsv ──
 trans   # parashtesë e huaj
@@ -60,7 +59,6 @@ spiro   # emër vetjak
 astrit   # emër vetjak
 facto   # pjesë e shprehjes latine «de facto»
 sidë   # pa kuptim të qartë
-bot   # fjalë e huaj
 zhvill   # pa kuptim të qartë
 spi   # pa kuptim të qartë
 iliro   # pjesë e fjalëve të përbëra
@@ -72,8 +70,6 @@ kundërpërgjigj   # formë e paplotë
 sllavo   # pjesë e fjalëve të përbëra
 sars   # shkurtim i huaj
 dako   # pjesë e fjalëve të përbëra
-baro   # pa kuptim të qartë
-dum   # pa kuptim të qartë
 gërvalla   # emër vetjak
 gli   # pa kuptim të qartë
 turko   # pjesë e fjalëve të përbëra
@@ -108,11 +104,9 @@ ganga   # emër vetjak
 sek   # pa kuptim të qartë
 rod   # pa kuptim të qartë
 vardar   # emër vetjak (lumë)
-shkuj   # pa kuptim të qartë
 ano   # pa kuptim të qartë
 makro   # parashtesë
 tekniko   # pjesë e fjalëve të përbëra
-ruk   # pa kuptim të qartë
 truth   # fjalë e huaj
 koko   # pa kuptim të qartë
 kyl   # pa kuptim të qartë
@@ -137,7 +131,6 @@ ushtarako   # pjesë e fjalëve të përbëra
 shop   # fjalë e huaj
 cens   # pa kuptim të qartë
 saze   # pa kuptim të qartë
-pet   # pa kuptim të qartë
 rebelua   # formë e paqartë
 administrativo   # pjesë e fjalëve të përbëra
 fiziko   # pjesë e fjalëve të përbëra
@@ -299,7 +292,6 @@ brige   # pa kuptim të qartë
 celestine   # emër vetjak
 yeu   # pa kuptim të qartë
 glance   # fjalë e huaj
-bruç   # pa kuptim të qartë
 crank   # fjalë e huaj
 hikrrës   # pa kuptim të qartë
 kariq   # pa kuptim të qartë
@@ -357,7 +349,6 @@ currulaq   # pa kuptim të qartë
 çepka   # formë e paqartë
 shrati   # pa kuptim të qartë
 # ── w6.tsv ──
-glas   # fjalë e huaj
 # ── w18.tsv ──
 bularës   # formë e paqartë
 jose   # emër vetjak

@@ -1002,6 +1002,7 @@ function addHunspell(d: Deduper, dic: Set<string>): number {
   console.log(`hunspell: ${addHunspell(deduper, dic)} new words confirmed by Wikipedia/MaCoCu`);
 
 
+  const beforeCorrections = new Set(words.keys());
   // Reviewed corrections: words that are not words of their own (korrigjime/hiq.txt)
   const removed = readRemoveList();
   for (const r of removed) words.delete(r);
@@ -1013,12 +1014,53 @@ function addHunspell(d: Deduper, dic: Set<string>): number {
   const vulgar = removeVulgar();
   console.log(`vulgar: ${vulgar.words} words and ${vulgar.senses} vulgar meanings removed (korrigjime/fyese.txt)`);
   console.log(`corrections: ${removeWrongMeanings()} wrong meanings removed (korrigjime/kuptime.txt)`);
+  // Wiktionary/Wikidata sometimes give a grammar line instead of a meaning ("abetár m (plural abetárë, definite abetári…)")
+  // or only "Alternative form of X". The grammar lines go. "Alternative form of X" becomes a link to X and stays as text
+  // only when the word has no other meaning.
+  let tables = 0, alts = 0;
+  const TABLE = /^\S+ [mfn]\.? \((plural|definite|indefinite)\b/i;
+  const ALT = /^alternative form of ([a-zçëâêîôûáéíóú'-]+)/i;
+  const plain = (x: string) => x.normalize("NFD").replace(/[̀́]/g, "").normalize("NFC").toLowerCase();
+  for (const w of words.values()) {
+    for (const e of w.entries) {
+      const before = e.senses.length;
+      e.senses = e.senses.filter((x) => !TABLE.test(x.gloss));
+      tables += before - e.senses.length;
+    }
+    const count = w.entries.reduce((n, e) => n + e.senses.length, 0);
+    for (const e of w.entries)
+      e.senses = e.senses.filter((x) => {
+        const m = x.gloss.match(ALT);
+        if (!m) return true;
+        const main = words.get(plain(m[1]));
+        if (main && main.word !== w.word && !w.variantOf?.some((v) => v.word === main.word)) (w.variantOf ??= []).push({ word: main.word, kind: "alternative", source: x.source });
+        if (count > 1) { alts++; return false; }
+        return true;
+      });
+  }
+  console.log(`corrections: ${tables} grammar lines and ${alts} "alternative form" meanings removed`);
   const classes = fixWordClasses();
   console.log(`corrections: ${classes.fixed} word classes corrected (korrigjime/lloji.txt), ${classes.emptied} empty entries dropped`);
 
   console.log(`order: standard meanings first in ${standardFirst()} words`);
   console.log(`order: ${firstMeanings()} first meanings set (korrigjime/pare.txt)`);
 
+  // Every dialect form listed on a word gets a page of its own that leads to that word (akshom → aksham), so a
+  // click on a form always opens the form. Words the corrections removed (misspellings, inflected forms) stay out.
+  const removedNow = new Set([...beforeCorrections].filter((x) => !words.has(x)));
+  let formPages = 0;
+  for (const w of [...words.values()]) {
+    for (const d of w.dialects ?? []) {
+      if (d.form === w.word || !VALID_WORD.test(d.form) || removedNow.has(d.form)) continue;
+      let f = words.get(d.form);
+      if (!f) { f = getWord(d.form); formPages++; }
+      else if (f.entries.length || f.dialectOnly) continue;
+      f.variantOf ??= [];
+      if (!f.variantOf.some((v) => v.word === w.word)) f.variantOf.push({ word: w.word, kind: d.dialect, source: d.source });
+      addSource(f.sources, d.source);
+    }
+  }
+  console.log(`dialect forms: ${formPages} forms listed on a word got a page of their own`);
   // Approximate meanings for words that have none, from words we know (clearly marked as such)
   console.log(`approximate meanings: ${addApproximateMeanings()} words`);
 
