@@ -7,3 +7,5 @@
 
 shqiponjë   # "eagle"; shqipe përdoret kryesisht për gjuhën
 mbush
+kokë        # "head"; krye numërohet më shumë sepse përdoret edhe në shprehje (në krye, krye-kreje)
+kastravec   # "cucumber"; fjala e përditshme, trangull është më e rrallë

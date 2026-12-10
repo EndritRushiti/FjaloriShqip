@@ -37,6 +37,11 @@ const DAILY_MIN_USE = 2000;
 const NOINDEX = process.env.NOINDEX === "1"; // test hosting: keep out of search engines
 
 const words: Word[] = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "fjalori.json"), "utf8"));
+/** Words without ë that have a twin with ë (bute: butë, pune: punë): their web counts mostly belong to the twin. */
+const E_TWIN = (() => {
+  const withE = new Set(words.filter((w) => w.word.includes("ë")).map((w) => w.word.replace(/ë/g, "e")));
+  return new Set(words.filter((w) => !w.word.includes("ë") && withE.has(w.word)).map((w) => w.word));
+})();
 const stats = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "stats.json"), "utf8"));
 // a meaning with ";" reads as notes: English meanings take a comma ("to graduate, to absolve"), Albanian ones a
 // full stop and a capital letter. data/fjalori.json keeps its own punctuation; the pages and the API show this.
@@ -203,6 +208,60 @@ function sameSense(a: string, b: string, key: string): boolean {
 }
 const TOO_GENERAL = 25;
 
+// ── the Albanian meaning decides the family ──────────────────────────────────
+// A description names what a word means: «bythë» in "Formë arbëreshe e fjalës «bythë»", Shushunjë in "Shushunjë.",
+// Fuçi and govatë in "Fuçi, govatë, enë e madhe prej druri." Two words belong together when one names the other or
+// both name the same word, so families follow the Albanian and not an English word with several meanings
+// ("butt": bythë, bute, poligon). What comes after "edhe" or in a later sentence is another meaning of the word.
+const SQ_DEFS = new Map<string, Set<string>>();
+const SQ_OTHER = new Map<string, Set<string>>();
+const SQ_DEFINED_BY = new Map<string, Set<string>>();
+const sqItems = (part: string, self: string) => {
+  const out: string[] = [];
+  for (const item of part.split(",")) {
+    const x = item.trim().replace(/^(i|e|të|së)\s+/, "").replace(/^«|»$/g, "");
+    if (!x || /\s/.test(x)) continue;
+    const hw = sqHead(x.toLowerCase());
+    if (hw && hw.word !== self && !hw.unverified) out.push(hw.word);
+  }
+  return out;
+};
+for (const w of words) {
+  if (w.unverified) continue;
+  const text = w.description?.text ?? "";
+  const defs = new Set<string>();
+  const other = new Set<string>();
+  for (const v of w.variantOf ?? []) if (byWord.has(v.word)) defs.add(v.word);
+  for (const m of text.matchAll(/«([^»]+)»/g)) if (byWord.has(m[1]) && m[1] !== w.word && /e fjalës «/.test(text.slice(0, m.index! + 1))) defs.add(m[1]);
+  const body = text.replace(/^(Formë|Trajtë|Fjalë)[^«.]*(«[^»]+»)?[^.]*?[.:]\s*/, "");
+  const [first = "", ...rest] = body.split(/\.\s+|;\s*/);
+  const [main = "", ...more] = first.split(/,?\s*\bedhe\b,?\s*/);
+  for (const x of sqItems(main.replace(/\.$/, ""), w.word)) defs.add(x);
+  for (const x of sqItems([...more, ...rest].join(",").replace(/\./g, ","), w.word)) if (!defs.has(x)) other.add(x);
+  SQ_DEFS.set(w.word, defs);
+  SQ_OTHER.set(w.word, other);
+  for (const d of defs) (SQ_DEFINED_BY.get(d) ?? SQ_DEFINED_BY.set(d, new Set()).get(d)!).add(w.word);
+}
+/** One word names the other, or both name the same word. */
+function sqLinked(a: string, b: string): boolean {
+  if (a === b) return false;
+  const da = SQ_DEFS.get(a), db = SQ_DEFS.get(b);
+  if (!da || !db) return false;
+  if (da.has(b) || db.has(a)) return true;
+  for (const x of da) if (db.has(x)) return true;
+  return false;
+}
+/** The words that share this word's Albanian meaning: the words it names, the words that name it, and their kin. */
+function sqNeighbours(word: string): string[] {
+  const cand = new Set<string>([...(SQ_DEFS.get(word) ?? []), ...(SQ_DEFINED_BY.get(word) ?? [])]);
+  for (const d of SQ_DEFS.get(word) ?? []) for (const y of SQ_DEFINED_BY.get(d) ?? []) cand.add(y);
+  cand.delete(word);
+  const standardFirst = (x: string) => (byWord.get(x)?.variantOf?.length || byWord.get(x)?.dialectOnly?.length ? 1 : 0);
+  return [...cand].filter((y) => sqLinked(word, y)).sort((a, b) => standardFirst(a) - standardFirst(b) || (byWord.get(b)?.frequency ?? 0) - (byWord.get(a)?.frequency ?? 0));
+}
+/** How many of the given words name x as their meaning: the forms of a family point to its main word (bithë, bith → bythë). */
+const sqVotes = (x: string, among: string[]) => among.filter((m) => m !== x && SQ_DEFS.get(m)?.has(x)).length;
+
 type SameMeaning = { word: string; how: "listed" | "same" | "also" | "other" };
 function sameMeaning(w: Word): SameMeaning[] {
   const skip = new Set([w.word, ...(w.dialects ?? []).map((d) => d.form), ...(w.variantOf ?? []).map((v) => v.word)]);
@@ -224,17 +283,25 @@ function sameMeaning(w: Word): SameMeaning[] {
   // a listed synonym that shares no English meaning with the word holds for one minor sense only
   // (yll "star" lists kampion for a star player): shown under its other meanings, never as the same meaning
   const myKeys = allKeys.get(w.word);
+  // a listed synonym must also agree in Albanian when both words are described (sqMeaning: the words of the descriptions)
+  const sqOk = (s: string) => sqLinked(w.word, s) || !sqMeaning(w.word) || !sqMeaning(s) || [...sqMeaning(w.word)!].some((x) => sqMeaning(s)!.has(x));
   for (const s of listedSynonyms.get(w.word) ?? []) {
     const theirs = allKeys.get(s);
-    add(s, !myKeys?.size || !theirs?.size || [...theirs].some((k) => myKeys.has(k)) ? "listed" : "other");
+    // the Albanian says they are one meaning (bythë: «Prapanicë») even when the English differs (ass, buttocks)
+    add(s, sqLinked(w.word, s) || ((!myKeys?.size || !theirs?.size || [...theirs].some((k) => myKeys.has(k))) && sqOk(s)) ? "listed" : "other");
   }
   const mine = new Set(primaryKeys.get(w.word) ?? []);
   for (const s of reverseSynonyms.get(w.word) ?? [])
-    if ([...(primaryKeys.get(s) ?? []), ...(secondaryKeys.get(s) ?? [])].some((k) => mine.has(k))) add(s, "listed");
-  from(primaryKeys.get(w.word), byPrimary, "same"); // same main meaning
-  // Not used: words that have this meaning only as a minor sense (bimë: "plant", rarely "girl")
-  // look unrelated on a word page. Search still shows them, marked "also".
-  from(secondaryKeys.get(w.word), byPrimary, "other", 6, 2); // words for this word's other meanings (nënë: grandmother → gjyshe)
+    if ([...(primaryKeys.get(s) ?? []), ...(secondaryKeys.get(s) ?? [])].some((k) => mine.has(k)) && sqOk(s)) add(s, "listed");
+  if (SQ_DEFS.get(w.word)?.size) {
+    // the Albanian meaning decides: the words the description names, the words that name this one, and their kin
+    for (const x of sqNeighbours(w.word)) add(x, "same");
+    for (const x of SQ_OTHER.get(w.word) ?? []) add(x, "other"); // after "edhe": its other meanings
+  } else {
+    // no Albanian description to go by: the English meaning, checked against the other word's Albanian (sameSense)
+    from(primaryKeys.get(w.word), byPrimary, "same");
+    from(secondaryKeys.get(w.word), byPrimary, "other", 6, 2);
+  }
   const all = [...out].map(([word, how]) => ({ word, how }));
   return [...all.filter((x) => x.how !== "other").slice(0, 12), ...all.filter((x) => x.how === "other").slice(0, 4)];
 }
@@ -886,8 +953,12 @@ function family(w: Word): Family | null {
   // the main word: the most used standard word, its use shared out over its meanings
   // (shqipe is used mostly for the language, so shqiponjë is the main word for "eagle")
   const senseCount = (x: Word) => Math.max(1, x.entries.flatMap((e) => e.senses).filter((s) => s.lang === "en" && s.source !== "auto").length);
-  const score = (x: Word) => (x.frequency ?? 0) / senseCount(x);
-  const standard = near.filter(isStandard).sort((a, b) => Number(MAIN_WORDS.has(b.word)) - Number(MAIN_WORDS.has(a.word)) || score(b) - score(a) || Number(!!a.loan) - Number(!!b.loan));
+  // a word written without ë whose twin with ë exists (bute, butë): web texts that drop the ë count the other word,
+  // so its count says little and it does not become the main word on its count (bute "barrel" over bythë)
+  const score = (x: Word) => (x.frequency ?? 0) / senseCount(x) / (E_TWIN.has(x.word) ? 10 : 1);
+  // the dialect forms of a family name their standard word (bithë, bith → bythë): the word they point to leads
+  const forms = [...new Set(near.flatMap((x) => [...(SQ_DEFINED_BY.get(x.word) ?? [])]))].filter((f) => !isStandard(byWord.get(f) ?? w));
+  const standard = near.filter(isStandard).sort((a, b) => Number(MAIN_WORDS.has(b.word)) - Number(MAIN_WORDS.has(a.word)) || score(b) - score(a) || sqVotes(b.word, forms) - sqVotes(a.word, forms) || Number(!!a.loan) - Number(!!b.loan));
   // a native word is preferred to a loan only when it is at least a third as common: people say garë (10,379 uses),
   // and the less used konkurs (955) is no main word for it, even though garë came from Italian
   const top = standard[0];
