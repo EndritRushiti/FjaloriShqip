@@ -1944,13 +1944,14 @@ function sourceDetailPage(d: StoryData, prev?: StoryData, next?: StoryData): str
       const l = firstLetter(f.form);
       const head = l !== letter ? `</ul><h3 class="src-letter">${h(l.toUpperCase())}</h3><ul class="src-forms">` : "";
       letter = l;
-      return `${head}<li><a href="${wordUrl(f.word)}" lang="sq"><span class="dialect-dot ${f.dialect}" aria-hidden="true"></span><b>${h(f.form)}</b>${f.form !== f.word ? `<span class="src-std">${h(f.word)}</span>` : ""}</a></li>`;
+      // the form opens its own page, which leads on to the standard word and the other dialects
+      return `${head}<li><a href="${wordUrl(byWord.has(f.form) ? f.form : f.word)}" lang="sq"><span class="dialect-dot ${f.dialect}" aria-hidden="true"></span><b>${h(f.form)}</b>${f.form !== f.word ? `<span class="src-std">${h(f.word)}</span>` : ""}</a></li>`;
     })
     .join("");
   const forms = d.forms.length
     ? `<section class="src-section">
   <h2>${bi("Format dialektore nga ky burim", "Dialect forms from this source")}</h2>
-  <p class="muted">${bi("Çdo formë të çon te fjala standarde përkatëse.", "Each form leads to its standard word.")}${d.forms.length > FORMS_SHOWN ? " " + bi(`Shfaqen ${num(FORMS_SHOWN)} nga ${num(d.forms.length)}.`, `Showing ${numEn(FORMS_SHOWN)} of ${numEn(d.forms.length)}.`) : ""}</p>
+  <p class="muted">${bi("Çdo formë hapet në faqen e vet, me lidhje te fjala standarde dhe te format e dialekteve të tjera.", "Each form opens its own page, with links to the standard word and the forms of the other dialects.")}${d.forms.length > FORMS_SHOWN ? " " + bi(`Shfaqen ${num(FORMS_SHOWN)} nga ${num(d.forms.length)}.`, `Showing ${numEn(FORMS_SHOWN)} of ${numEn(d.forms.length)}.`) : ""}</p>
   <div class="src-forms-wrap"><ul class="src-forms">${formsHtmlList}</ul></div>
 </section>`.replace(/<ul class="src-forms"><\/ul>/g, "")
     : "";
