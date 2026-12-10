@@ -228,6 +228,8 @@ export const SOURCE_STORIES: SourceStory[] = [
     about: { sq: "Fjalët arbëreshe të San Marzanos në Pulja.", en: "The Arbëresh words of San Marzano in Apulia." } },
   { slug: "molise-arberesh", ref: "Vocabolario polinomico e sociale italiano-arbëresh delle varietà molisane", ids: ["molise-arberesh"], kind: "study", title: "Vocabolario polinomico italiano-arbëresh", author: "Mnamon",
     about: { sq: "Fjalor i arbërishtes së fshatrave të Molizes.", en: "A dictionary of the Arbëresh of the villages of Molise." } },
+  { slug: "massaro-2010", ref: "Mario Massaro, Fjalor krahasues i të folmeve arbëreshe të Kazallveqit dhe të Qeftit", ids: ["massaro-2010"], kind: "study", title: "Fjalor krahasues i të folmeve arbëreshe të Kazallveqit dhe të Qeftit", author: "Mario Massaro",
+    about: { sq: "Fjalët arbëreshe të Qeftit dhe të Kazallveqit në Pulja, të mbledhura nga Mario Massaro dhe të përdorura me lejen e tij.", en: "The Arbëresh words of Chieuti and Casalvecchio di Puglia in Apulia, collected by Mario Massaro and used with his permission." } },
   { slug: "fjalor-arberesh", ref: "Dizionario Arbëreshë-Italiano", ids: ["fjalor-arberesh"], kind: "study", title: "Dizionario Arbëreshë-Italiano", author: "Roberto Basile",
     about: { sq: "Fjalor i hapur në internet me fjalët e Horës së Arbëreshëvet dhe të Ururit.", en: "An open online dictionary with the words of Piana degli Albanesi and Ururi." } },
   { slug: "arvanitika-living", ref: "Arvanitika Living Dictionary", ids: ["arvanitika-living"], kind: "study", title: "Arvanitika Living Dictionary", author: "Living Dictionaries",

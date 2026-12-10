@@ -49,6 +49,9 @@ export const PLACES: Record<string, { lat: number; lon: number; name: string; di
   "Tetovë": { lat: 42.01, lon: 20.97, name: "Tetovë", dialect: "gheg" },
   "Gostivar": { lat: 41.8, lon: 20.91, name: "Gostivar", dialect: "gheg" },
   "Kërçovë": { lat: 41.51, lon: 20.96, name: "Kërçovë", dialect: "gheg" },
+  "Pejë": { lat: 42.66, lon: 20.29, name: "Pejë", dialect: "gheg" },
+  "Istog": { lat: 42.78, lon: 20.49, name: "Istog", dialect: "gheg" },
+  "Opojë": { lat: 42.06, lon: 20.68, name: "Opojë", dialect: "gheg" },
   "Karadak i Shkupit": { lat: 42.12, lon: 21.38, name: "Karadak i Shkupit", dialect: "gheg" },
   "Arbanasi, Zarë": { lat: 44.12, lon: 15.23, name: "Arbanasi (Zarë)", dialect: "gheg" },
   "Berat": { lat: 40.7, lon: 19.95, name: "Berat", dialect: "tosk" },
@@ -71,6 +74,8 @@ export const PLACES: Record<string, { lat: number; lon: number; name: string; di
   "Greci": { lat: 41.25, lon: 15.17, name: "Greci", dialect: "arberesh" },
   "Frascineto": { lat: 39.83, lon: 16.26, name: "Frasnita", dialect: "arberesh" },
   "Montecilfone": { lat: 41.90, lon: 14.83, name: "Munxhufun", dialect: "arberesh" },
+  "Chieuti": { lat: 41.85, lon: 15.17, name: "Qefti", dialect: "arberesh" },
+  "Casalvecchio di Puglia": { lat: 41.59, lon: 15.11, name: "Kazallveqi", dialect: "arberesh" },
   "Spezzano Albanese": { lat: 39.67, lon: 16.31, name: "Spixana", dialect: "arberesh" },
   "Andros": { lat: 37.85, lon: 24.85, name: "Andros", dialect: "arvanitika" },
   // the places offered by the "Si e thua ti?" box (public/app.js), so speakers' answers get a pin too
