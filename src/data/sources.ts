@@ -162,7 +162,7 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
   ai: {
     id: "ai",
     name: "Përshkrime shqip me ndihmë të AI-së / Albanian descriptions written with AI help",
-    publisher: "FjaloriShqip; shkruar me ndihmën e Claude (Anthropic), duke u nisur nga kuptimet e burimeve të hapura",
+    publisher: "FjaloriShqip, Endrit Rushiti",
     url: "https://github.com/EndritRushiti/FjaloriShqip/blob/main/pershkrime/pershkrime.tsv",
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",

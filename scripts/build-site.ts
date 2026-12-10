@@ -148,7 +148,49 @@ for (const key of notSame) {
  * Two words share an English meaning only when what Wiktionary adds in brackets agrees: "competition (sports)"
  * (kompeticion) is not "competition (contest for a prize or award)" (konkurs). A meaning without brackets fits any.
  */
+/**
+ * The Albanian check on an English match. English has many words with unrelated meanings ("butt" is a bum,
+ * a barrel and a shooting range), so bythë, bute and poligon shared "butt" and showed as one family. Two words
+ * linked only through English must also agree in Albanian: their descriptions share a word (or a word one step
+ * away, through that word's own description), or they share two English meanings, or the shared English word is
+ * the first meaning of both. A word without a description is not judged.
+ */
+const SQ_STOP = new Set("një ose edhe për që dhe nga tjetër diçka dikush dikujt diçkaje është janë kur ku me pa si më të së te tek nuk por kjo ky këtë atë ato ata bëj bën bëhet mund duhet shumë pak në ndonjë gjë gjëja gjëje vend vendi formë fjalës fjala fjalë arbëreshe gege toske arvanitase trajtë tjetër standarde pjesë pjesa lloj llojit zakonisht ndryshe njeri njeriu bëhem kthej mënyrë krahinore".split(" "));
+const sqStem = (x: string) => x.toLowerCase().replace(/ë/g, "e").slice(0, 5);
+const sqBody = (x: Word | undefined) => (x?.description?.text ?? "").replace(/^(Formë|Trajtë|Fjalë)[^«.]*(«[^»]+»)?[^.]*?[.:]\s*/, "");
+const sqWords = (x: Word | undefined) => [
+  ...sqBody(x).toLowerCase().split(/[^a-zçë]+/).filter((y) => y.length >= 4 && !SQ_STOP.has(y)),
+  ...[...(x?.description?.text ?? "").matchAll(/«([^»]+)»/g)].map((m) => m[1]),
+  ...(x?.variantOf ?? []).map((v) => v.word),
+];
+const sqHead = (y: string) => {
+  for (const c of [y, y.replace(/on$/, "oj"), y.replace(/en$/, "ej"), y.replace(/et$/, ""), y.replace(/n$/, "j"), y.replace(/het$/, "hem"), y + "ë"]) if (byWord.has(c)) return byWord.get(c);
+};
+const sqCache = new Map<string, Set<string> | null>();
+function sqMeaning(word: string): Set<string> | null {
+  if (sqCache.has(word)) return sqCache.get(word)!;
+  const x = byWord.get(word);
+  const first = sqWords(x);
+  let out: Set<string> | null = null;
+  if (first.length) {
+    out = new Set([...first.map(sqStem), sqStem(word)]);
+    for (const y of first) { const hw = sqHead(y); if (hw && hw.word !== word) for (const z of sqWords(hw)) out.add(sqStem(z)); }
+  }
+  sqCache.set(word, out);
+  return out;
+}
+function albanianAgrees(a: string, b: string, key: string): boolean {
+  const A = sqMeaning(a), B = sqMeaning(b);
+  if (!A || !B) return true;
+  for (const x of A) if (B.has(x)) return true;
+  if (primaryKeys.get(a)?.[0] === key && primaryKeys.get(b)?.[0] === key) return true;
+  const ka = allKeys.get(a), kb = allKeys.get(b);
+  let n = 0;
+  if (ka && kb) for (const k of ka) if (kb.has(k) && ++n >= 2) return true;
+  return false;
+}
 function sameSense(a: string, b: string, key: string): boolean {
+  if (!albanianAgrees(a, b, key) && lev(a, b) > Math.floor(Math.max(a.length, b.length) * 0.4)) return false;
   const qa = qualifiers.get(a)?.get(key), qb = qualifiers.get(b)?.get(key);
   // an English word with several unrelated meanings links two words only when both brackets say which one
   // (trial: gjyq or provë); another shared meaning, or a listed synonym, still links them
@@ -1321,8 +1363,8 @@ function sameMeaningCard(w: Word): string {
   const senses = otherSensesOf.get(w.word) ?? [];
   if (!fam && !albanian.length && !root.length && !senses.length) return "";
   // this word with another meaning in a dialect, in that dialect's row: «brekë = pantallona», Sicili · Shqipopedia
-  const senseChips = (d: Dialect) =>
-    senses.filter((o) => o.dialect === d).slice(0, 6).map((o) => {
+  const senseChips = (d: Dialect, skip?: Set<string>) =>
+    senses.filter((o) => o.dialect === d && !skip?.has(o.std)).slice(0, 6).map((o) => {
       const note = [...o.places.map((p) => PLACES[p]?.name ?? p), ...new Set(o.sources.map(sourceShort))].slice(0, 3).join(" · ");
       return `<a class="syn-chip" href="${wordUrl(o.std)}" lang="sq"><span class="w">${h(w.word)} = ${h(o.std)}</span>${note ? `<small>${h(note)}</small>` : ""}</a>`;
     }).join("");
@@ -1355,26 +1397,23 @@ function sameMeaningCard(w: Word): string {
     const where = (x: string, d: Dialect) => [placeOf.get(`${x}|${d}`), ...new Set(srcs(x, d))].filter(Boolean).slice(0, 3).join(" · ");
     const place = (x: string, d: Dialect) => (where(x, d) ? `<small>${h(where(x, d))}</small>` : "");
     const placed = (d: Dialect) => (x: string) => chip(x, "", false).replace(/<\/(a|span)>$/, `${place(x, d)}</$1>`);
-    // each dialect's row holds the ways it says the word (des for vdes); its inflected forms (vdekuna, vdig) come after
-    const inflected: [string, Dialect][] = [];
+    // each dialect's row holds the ways it says the word (des for vdes), then its inflected forms (vdekuna, vdig),
+    // each saying which standard form it is (biret: humbet): all in one row per dialect, not repeated in a row of their own
+    // a dialect meaning that only repeats the family's meaning (falem = përshëndes on the page of falem) is left out
+    const sameAsFamily = new Set([fam.main.word, ...fam.others]);
+    const kin = [fam.main, ...fam.others.map((o) => byWord.get(o)).filter((o): o is Word => !!o)];
     for (const d of DIALECT_ORDER) {
       const all = [...fam.dialects].filter(([, ds]) => ds.includes(d)).map(([f]) => f);
       // an inflected form of the main word or of another word of the family (ngordhun of ngordh)
-      const kin = [fam.main, ...fam.others.map((o) => byWord.get(o)).filter((o): o is Word => !!o)];
       const forms = all.filter((x) => !kin.some((k) => inflectedHere(x, k)));
-      for (const x of all) if (!forms.includes(x)) inflected.push([x, d]);
-      if (forms.length || senseChips(d)) rows.push(row(`<span class="dialect-dot ${d}"></span>${t(d)}`, forms.slice(0, 12).map(placed(d)).join("") + senseChips(d)));
-    }
-    // an inflected form says which standard form it is (biret: humbet), its dialect, place and source
-    // the dialects with fewer forms first, so 40 Gheg forms do not push out the one Arbëresh form (ngjaghem of ngjall)
-    const per = (d: Dialect) => inflected.filter(([, y]) => y === d).length;
-    inflected.sort((a, b) => per(a[1]) - per(b[1]));
-    if (inflected.length)
-      rows.push(row(bi("Forma të fjalës në dialekte", "Forms of the word in the dialects"), inflected.slice(0, 12).map(([x, d]) => {
+      const inflected = all.filter((x) => !forms.includes(x)).slice(0, 8).map((x) => {
         const std = stdFormOf.get(`${x}|${d}`);
         const tail = [std ? `= ${h(std)}` : "", where(x, d) ? h(where(x, d)) : ""].filter(Boolean).join(" · ");
-        return chip(x, "", false).replace(/<\/(a|span)>$/, `<small><span class="dialect-dot ${d}" aria-hidden="true"></span> ${t(d)}${tail ? ` · ${tail}` : ""}</small></$1>`);
-      }).join("")));
+        return chip(x, "", false).replace(/<\/(a|span)>$/, `${tail ? `<small>${tail}</small>` : ""}</$1>`);
+      }).join("");
+      const meanings = senses.filter((o) => o.dialect === d && !sameAsFamily.has(o.std)).length ? senseChips(d, sameAsFamily) : "";
+      if (forms.length || inflected || meanings) rows.push(row(`<span class="dialect-dot ${d}"></span>${t(d)}`, forms.slice(0, 12).map(placed(d)).join("") + inflected + meanings));
+    }
     // forms of one root across the standard and the dialects: bjerr, bierr, bjer, biret, zbier (z- + bier)
     if (w.word !== fam.main.word) {
       const dialectsOf = (x: string) => fam.dialects.get(x) ?? [];
@@ -1699,7 +1738,7 @@ function sourceRefs(): SourceRef[] {
       sq: "Vetëm fjalët dhe faktet për to, pra fjalë të vjetra, krahinore e dialektore (gege, toske, arbëreshe, arvanitase), me klasën e fjalës, dialektin dhe fjalën standarde përkatëse. Përkufizimet, shembujt dhe etimologjitë e librit nuk kopjohen, përshkrimet shqip janë tonat.", en: "Only the words and facts about them: old, regional and dialect words (Gheg, Tosk, Arbëresh, Arvanitika), with their word class, dialect and corresponding standard word. The book's definitions, examples and etymologies are not copied; the Albanian descriptions are our own." },
     { title: "Tatoeba", author: "Shoqata Tatoeba dhe kontribuesit e saj (autori i secilës fjali në shembuj/tatoeba.tsv)", link: "https://tatoeba.org/", licence: "CC BY 2.0 FR", licenceUrl: "https://creativecommons.org/licenses/by/2.0/fr/",
       sq: "Fjali shembull shqip me përkthimin anglisht, të përzgjedhura e të rishikuara një nga një.", en: "Albanian example sentences with their English translation, selected and reviewed one by one." },
-    { title: "Puna e autorit", author: "Endrit Rushiti, me ndihmën e inteligjencës artificiale (Claude, Anthropic)", link: "https://github.com/EndritRushiti/FjaloriShqip", licence: "CC BY-SA 4.0", licenceUrl: CC_BY_SA,
+    { title: "Puna e autorit", author: "Endrit Rushiti", link: "https://github.com/EndritRushiti/FjaloriShqip", licence: "CC BY-SA 4.0", licenceUrl: CC_BY_SA,
       sq: "Përshkrimet shqip të fjalëve, fjalë dhe kuptime të shtuara e të korrigjuara, kuptime të përafërta të nxjerra nga fjalë të tjera dhe lidhjet ndërmjet fjalëve.", en: "The Albanian descriptions, added and corrected words and meanings, approximate meanings worked out from other words, and the links between words." },
   ];
   return refs;

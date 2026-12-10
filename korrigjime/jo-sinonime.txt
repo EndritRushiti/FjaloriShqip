@@ -7,3 +7,4 @@ garë | konkurs              # konkurs = garë e veçantë për një vend pune a
 konkurrencë | konkurs       # konkurrencë = rivalitet, konkurs = garë për një vend pune a çmim
 festë | parti             # parti = parti politike, festë = kremtim
 zemër | palc                # palc = palcë (marrow), not the heart
+poligon | prrallëz   # poligon = shumëkëndësh, fushë qitjeje. prrallëz = gazmend, objekt talljeje. "butt" në anglisht ka të dy kuptimet
