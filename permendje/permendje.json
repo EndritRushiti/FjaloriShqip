@@ -1,12 +1,37 @@
 [
  {
+  "url": "https://www.facebook.com/DielliNewspaper/posts/endrit-rushiti-fjalorishqiporg-si-nj%C3%AB-hapsir%C3%AB-ku-fjala-standarde-rri-pran%C3%AB-forma/1617194780449038/",
+  "title": "Endrit Rushiti: &quot;Fjalorishqip.org&quot;, si një hapsirë ku fjala standarde rri pranë formave gege ...",
+  "kind": "social",
+  "where": "Google: facebook.com",
+  "firstSeen": "2026-12-10",
+  "lastSeen": "2026-12-10"
+ },
+ {
+  "url": "https://www.tiktok.com/",
+  "title": "www.tiktok.com",
+  "kind": "vizita",
+  "where": "www.tiktok.com",
+  "count": 1,
+  "firstSeen": "2026-12-10",
+  "lastSeen": "2026-12-10"
+ },
+ {
+  "url": "https://gazetadielli.com/endrit-rushiti-fjalorishqip-org-si-nje-hapsire-ku-fjala-standarde-rri-prane-formave-gege-toske-arbereshe-dhe-arvanitase/",
+  "title": "Endrit Rushiti: “Fjalorishqip.org”, si një hapsirë ku fjala standarde rri pranë formave gege ...",
+  "kind": "web",
+  "where": "Google: gazetadielli.com",
+  "firstSeen": "2026-12-10",
+  "lastSeen": "2026-12-10"
+ },
+ {
   "url": "https://chatgpt.com/",
   "title": "chatgpt.com",
   "kind": "vizita",
   "where": "chatgpt.com",
   "count": 5,
   "firstSeen": "2026-12-08",
-  "lastSeen": "2026-12-09"
+  "lastSeen": "2026-12-10"
  },
  {
   "url": "https://www.tiktok.com/@endro0o/video/7715100364864900358",
@@ -112,16 +137,16 @@
   "where": "instagram.com",
   "count": 1,
   "firstSeen": "2026-12-03",
-  "lastSeen": "2026-12-09"
+  "lastSeen": "2026-12-10"
  },
  {
   "url": "https://l.facebook.com/",
   "title": "l.facebook.com",
   "kind": "vizita",
   "where": "l.facebook.com",
-  "count": 6,
+  "count": 13,
   "firstSeen": "2026-11-30",
-  "lastSeen": "2026-12-09"
+  "lastSeen": "2026-12-10"
  },
  {
   "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts",
@@ -235,16 +260,16 @@
   "where": "en.wiktionary.org",
   "count": 5,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-09"
+  "lastSeen": "2026-12-10"
  },
  {
   "url": "https://facebook.com/",
   "title": "facebook.com",
   "kind": "vizita",
   "where": "facebook.com",
-  "count": 22,
+  "count": 38,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-09"
+  "lastSeen": "2026-12-10"
  },
  {
   "url": "https://github.com/",
@@ -260,18 +285,18 @@
   "title": "l.instagram.com",
   "kind": "vizita",
   "where": "l.instagram.com",
-  "count": 135,
+  "count": 229,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-09"
+  "lastSeen": "2026-12-10"
  },
  {
   "url": "https://lm.facebook.com/",
   "title": "lm.facebook.com",
   "kind": "vizita",
   "where": "lm.facebook.com",
-  "count": 18,
+  "count": 41,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-09"
+  "lastSeen": "2026-12-10"
  },
  {
   "url": "https://lnkd.in/",
@@ -287,18 +312,18 @@
   "title": "m.facebook.com",
   "kind": "vizita",
   "where": "m.facebook.com",
-  "count": 43,
+  "count": 45,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-09"
+  "lastSeen": "2026-12-10"
  },
  {
   "url": "https://www.facebook.com/",
   "title": "www.facebook.com",
   "kind": "vizita",
   "where": "www.facebook.com",
-  "count": 14,
+  "count": 13,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-09"
+  "lastSeen": "2026-12-10"
  },
  {
   "url": "https://www.linkedin.com/",
@@ -316,6 +341,6 @@
   "where": "yep.com",
   "count": 1,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-09"
+  "lastSeen": "2026-12-10"
  }
 ]
