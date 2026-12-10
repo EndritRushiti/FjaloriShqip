@@ -4,7 +4,7 @@
  */
 export const UI = {
   siteName: { sq: "FjaloriShqip", en: "FjaloriShqip" },
-  tagline: { sq: "Fjalori i hapur i gjuhës shqipe", en: "The open dictionary of the Albanian language" },
+  tagline: { sq: "Fjalori shqip me të gjitha dialektet", en: "The Albanian dictionary of every dialect" },
   home: { sq: "Kryefaqja", en: "Home" },
   browse: { sq: "Shfleto", en: "Browse" },
   api: { sq: "API", en: "API" },

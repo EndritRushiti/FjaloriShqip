@@ -93,7 +93,9 @@ html.en .word-meanings .word-desc { margin-top: 6px; font-size: 1.02rem; color: 
 html.en .word-meanings p.word-summary[data-ui="en"] { display: block; }
 html.en .word-meanings .word-desc::before { content: "In Albanian: "; font-family: var(--sans); font-size: 0.85rem; }
 /* English mode: the meanings card comes before the word family */
-html.en .word-main > .same-meaning { order: 2; }
+html.en .word-main > .same-meaning, html.en .word-main > .te-lidhura > .same-meaning { order: 2; }
+/* the word family card and the map, put in by app.js from a shared file: laid out as if written in the page */
+.te-lidhura { display: contents; }
 
 /* ── base ── */
 *, *::before, *::after { box-sizing: border-box; }
@@ -860,3 +862,9 @@ a.syn-chip:hover { border-color: var(--accent); background: var(--accent-soft); 
 .fj-field select { appearance: auto; cursor: pointer; }
 .fj-dialect-hint { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
 .fj-field[hidden] { display: none; }
+
+/* the word's dialect forms as one plain line under the meaning (scripts/build-site.ts dialectLine) */
+.dialect-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 12px 0 0; font-size: 0.95rem; }
+.dialect-line > b { font-weight: 600; color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.dialect-line .dl-form { display: inline-flex; align-items: center; gap: 5px; }
+.dialect-line .dl-form small { color: var(--muted); }

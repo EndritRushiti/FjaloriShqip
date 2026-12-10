@@ -704,15 +704,32 @@
     }
   }
   // the button on a word's map opens the "Si e thua ti?" box, where the visitor gives their form and their place
-  document.querySelectorAll("[data-sithua-open]").forEach(function (b) {
-    b.addEventListener("click", function (e) {
-      e.stopPropagation(); // else the document "click outside closes" listener of the report box closes it again
-      var toggle = document.querySelector(".report .report-btn");
-      if (!toggle) return;
-      if (toggle.getAttribute("aria-expanded") !== "true") toggle.click();
-      toggle.scrollIntoView({ block: "center", behavior: "smooth" });
-      setTimeout(function () { var i = document.querySelector(".report .sithua-form"); if (i) i.focus({ preventScroll: true }); }, 350);
+  function bindSiThua(root) {
+    root.querySelectorAll("[data-sithua-open]").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.stopPropagation(); // else the document "click outside closes" listener of the report box closes it again
+        var toggle = document.querySelector(".report .report-btn");
+        if (!toggle) return;
+        if (toggle.getAttribute("aria-expanded") !== "true") toggle.click();
+        toggle.scrollIntoView({ block: "center", behavior: "smooth" });
+        setTimeout(function () { var i = document.querySelector(".report .sithua-form"); if (i) i.focus({ preventScroll: true }); }, 350);
+      });
     });
+  }
+  bindSiThua(document);
+  // the word family card and the map come from a shared file (dist/lidhje/0a3.json, scripts/build-site.ts relatedSlot),
+  // so a new dialect word does not change the pages of all its relatives
+  document.querySelectorAll(".te-lidhura[data-lidhje]").forEach(function (slot) {
+    if (!window.fetch) return;
+    fetch(slot.getAttribute("data-lidhje"))
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (cards) {
+        var html = cards[slot.getAttribute("data-fjala")];
+        if (!html) return;
+        slot.innerHTML = html;
+        bindSiThua(slot);
+      })
+      .catch(function () {});
   });
 
   // ── /burimet/: the timeline line fills as the page scrolls, cards slide in, numbers count up ──

@@ -131,6 +131,8 @@ Copyright © 2026 Endrit Rushiti and FjaloriShqip contributors.
 - Data: **CC BY-SA 4.0**; the unverified Hunspell words: **GPL-2.0-or-later**. Credit **FjaloriShqip** with a link to https://fjalorishqip.org (see [DATA-LICENSE.md](DATA-LICENSE.md)).
 - Apps and sites that only read the data or the API are not bound by the code licence; they credit FjaloriShqip as the data licence asks.
 
+**Cite:** Rushiti, E. and FjaloriShqip contributors. *FjaloriShqip: an open dictionary of the Albanian language and its dialects.* Zenodo. [doi:10.5281/zenodo.24864308](https://doi.org/10.5281/zenodo.24864308) (this DOI always points to the latest archived version). See also [CITATION.cff](CITATION.cff).
+
 ---
 
 ## For developers

@@ -17,6 +17,7 @@ import { FORM_TAG_SQ, formsHtml } from "../src/site/tables.js";
 import { addDays, calendar, type DailyDay, dayOf, hash, shuffled, todayInAlbania } from "./lib/daily.js";
 import { deriveMeaning } from "./lib/derive-meaning.js";
 import { inflectedForm, lev, onMap, plainOfInflected, sameWord, standardReading } from "./lib/inflected-form.js";
+import { lidhjeShard } from "./lib/lidhje.js";
 import { relatedMeaning } from "./lib/related-meaning.js";
 import { HIDDEN_TAGS, LANGUAGE_SQ, TAG_SQ } from "./lib/labels.js";
 
@@ -305,7 +306,7 @@ ${canonical ? `<meta property="og:url" content="${h(canonical)}">` : ""}
 ${image ? `<meta property="og:image" content="${h(image)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="FjaloriShqip — Fjalori i hapur i gjuhës shqipe">` : ""}
+<meta property="og:image:alt" content="FjaloriShqip — Fjalori shqip me të gjitha dialektet">` : ""}
 <meta name="twitter:card" content="summary_large_image">
 <!-- search engines take the site icon from a fixed address (Google: a multiple of 48px, stable URL) -->
 <link rel="icon" href="${url("/favicon.ico")}" sizes="48x48">
@@ -340,7 +341,7 @@ ${(opts.structured ?? []).map(jsonLd).join("\n")}
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="logo" href="${url("/")}"><span class="logo-mark" aria-hidden="true">F</span><span class="logo-text">Fjalori<b>Shqip</b></span></a>
-      <p>${t("tagline")}. ${bi("Falas, i hapur dhe pa llogari.", "Free, open and without accounts.")}</p>
+      <p>${t("tagline")}. ${bi("Falas dhe pa llogari.", "Free and without accounts.")}</p>
     </div>
     <div>
       <h2>${bi("Fjalori", "Dictionary")}</h2>
@@ -367,7 +368,7 @@ ${(opts.structured ?? []).map(jsonLd).join("\n")}
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>© ${new Date().getFullYear()} ${bi("Fjalori i hapur i gjuhës shqipe", "The open dictionary of the Albanian language")}</p>
+    <p>© ${new Date().getFullYear()} Endrit Rushiti · ${bi("Fjalori shqip me të gjitha dialektet", "The Albanian dictionary of every dialect")} · <a href="${url("/burimet/")}">${bi("Të dhënat", "Data")} CC BY-SA 4.0 · ${bi("Kodi", "Code")} AGPL-3.0</a></p>
   </div>
 </footer>
 <script src="${asset("app.js")}" defer></script>
@@ -551,6 +552,31 @@ function expressionsCard(w: Word): string {
     .join("")}</ul></section>`;
 }
 
+/**
+ * The word family card and the map ("Familja e fjalës", "Ku thuhet") are not written into the word pages: they show
+ * other words' forms, places and meanings, so one new dialect word changed the pages of all its relatives, and a
+ * fix to them changed 31,000 pages (3 Dec 2026), each one a paid upload once the free million is used. They are
+ * kept instead in LIDHJE_SHARDS shared files (dist/lidhje/0a3.json: word → the two cards' HTML), and public/app.js
+ * puts them in the page. A change now uploads at most that many files, and a word page changes only when the word
+ * itself changes. The file a word is in depends only on the word (scripts/lib/lidhje.ts), so the page's link never changes.
+ */
+const lidhje = new Map<string, Record<string, string>>();
+/** The place in a word page where app.js puts the word family card and the map, kept for the shared file. */
+function relatedSlot(w: Word): string {
+  const id = lidhjeShard(w.word);
+  const cards = `${sameMeaningCard(w)}${mapCard(w)}`.trim();
+  if (cards) (lidhje.get(id) ?? lidhje.set(id, {}).get(id)!)[w.word] = tidyPage(cards);
+  return `<div class="te-lidhura" data-lidhje="${url(`/lidhje/${id}.json`)}" data-fjala="${h(w.word)}"></div>`;
+}
+/** Writes the shared files of the word family cards and maps (relatedSlot), keys sorted so a rebuild is the same. */
+function writeLidhje(): void {
+  for (const [id, cards] of lidhje) {
+    const sorted = Object.fromEntries(Object.keys(cards).sort().map((k) => [k, cards[k]]));
+    write(`lidhje/${id}.json`, JSON.stringify(sorted));
+  }
+  console.log(`shared files of word families and maps: ${lidhje.size}`);
+}
+
 function wordPage(w: Word): string {
   const variant = (w.variantOf ?? [])
     .map((v) => {
@@ -647,11 +673,12 @@ ${breadcrumbs([[t("home"), url("/")], [`${t("letter")} ${h(letter.toUpperCase())
       ${w.description ? `<p class="word-desc" lang="sq"><span class="lang-badge sq">SQ</span> ${h(w.description.text)}</p>` : ""}${sourcesLine(w)}${oldFormsLine(w)}
       ${firstGloss ? `<p class="word-summary" lang="en"><span class="lang-badge">EN</span>${approx ? `<span class="approx">≈ ${bi("i përafërt", "approximate")}</span>` : ""} ${enSummary(w, firstGloss)}</p>` : mainWord ? `<p class="word-summary" lang="en"><span class="lang-badge">EN</span> ${h(mainGloss.replace(/[“”]/g, ""))} <span class="muted small">(${bi("si", "as")} <a href="${wordUrl(mainWord.word)}" lang="sq">${h(mainWord.word)}</a>)</span></p>` : `<p class="word-summary no-english" data-ui="en" lang="en"><span class="lang-badge">EN</span> <i>No English meaning yet — the Albanian description is below.</i></p>`}
       </div>
+      ${dialectLine(w)}
       ${variant}${alsoNote}${partsNote(w)}
       ${reportBox(w)}
     </header>
     ${unverified}
-    ${sameMeaningCard(w)}${mapCard(w)}
+    ${relatedSlot(w)}
     ${w.unverified && !approx ? "" : w.entries.filter((e) => !w.unverified || e.senses.length).map(entryHtml).join("")}
     ${borrowed}
     ${examplesCard(w)}
@@ -680,14 +707,25 @@ ${breadcrumbs([[t("home"), url("/")], [`${t("letter")} ${h(letter.toUpperCase())
     [
       w.description ? `${w.word}: ${w.description.text.replace(/\.$/, "")}.` : `${w.word}${pos.length ? ` (${pos.map((p) => POS_SQ[p]).join(", ")})` : ""}.`,
       firstGloss ? `Anglisht: ${firstGloss}.` : "",
-      "Kuptimi, format dhe sinonimet në Fjalorin e hapur shqip.",
+      dialectSentence(dialectForms(w)),
+      "Kuptimi, format dhe sinonimet në FjaloriShqip, fjalori me të gjitha dialektet.",
     ]
       .filter(Boolean)
       .join(" "),
   );
   const pagePath = `/fjala/${encodeURIComponent(slug(w.word))}/`;
+  // what people search: "moghë" (a dialect word: the standard word and the dialect), "mollë në arbërisht" (a standard word)
+  const dv = w.variantOf?.[0];
+  const titleForms = [...new Set(dialectForms(w).map((x) => x.form))].slice(0, 2);
+  const title =
+    dv && dv.kind !== "alternative" && byWord.has(dv.word) && !formOnly(w)
+      ? `${w.word} — ${dv.word} në ${DIALECT_ADV[dv.kind][0]} | FjaloriShqip`
+      : titleForms.length
+        ? `${w.word} — kuptimi dhe në dialekte (${titleForms.join(", ")}) | FjaloriShqip`
+        : `${w.word} — kuptimi | FjaloriShqip`;
   return layout({
-    title: `${w.word} — kuptimi | FjaloriShqip`,
+    title,
+    noindex: formOnly(w),
     description: metaDesc,
     body,
     canonical: pagePath,
@@ -940,7 +978,7 @@ function pinsOf(form: string, d: Dialect): string[] {
 {
   const PLACE: Record<string, string> = { Σ: "Shkodër", bogdan: "Bogdani", Budi: "Budi", Jakovë: "Gjakovë", Jakova: "Gjakovë" };
   const dir = path.join(process.cwd(), "dialekte");
-  for (const [file, fixed] of [["bardhi-1635.tsv", ""], ["meyer-1891.tsv", ""], ["kristoforidhi-1904.tsv", ""], ["gazulli-1942.tsv", ""], ["dozon-1879.tsv", ""], ["jungg-1895.tsv", "Shkodër"], ["folesit.tsv", ""], ["si-e-thua.tsv", ""], ["xylander-1835.tsv", ""], ["voskopojari-1802.tsv", ""], ["bashkimi-1908.tsv", "Shkodër"], ["reinhold-1855.tsv", ""], ["busetti-1911.tsv", "Shkodër"], ["weigand-1914.tsv", ""], ["meyer-1896.tsv", ""], ["leake-1814.tsv", ""], ["fiorilli-2002.tsv", ""], ["gallo-sanmarzano.tsv", ""], ["molise-arberesh.tsv", ""], ["studime-arberesh.tsv", ""], ["studime-dialektore.tsv", ""], ["korpus-dialektor.tsv", ""], ["fjalor-arberesh.tsv", ""], ["libra-te-vjeter.tsv", ""], ["ndreca-1972.tsv", ""], ["korpus-i-folur.tsv", "Kosovë"], ["arvanitika-living.tsv", ""], ["hplt.tsv", ""], ["letersia-gege.tsv", ""], ["mitko-1878.tsv", ""], ["shqipopedia-arberesh.tsv", ""], ["wikivoyage-arberesh.tsv", ""]] as const) {
+  for (const [file, fixed] of [["bardhi-1635.tsv", ""], ["meyer-1891.tsv", ""], ["kristoforidhi-1904.tsv", ""], ["gazulli-1942.tsv", ""], ["dozon-1879.tsv", ""], ["jungg-1895.tsv", "Shkodër"], ["folesit.tsv", ""], ["si-e-thua.tsv", ""], ["xylander-1835.tsv", ""], ["voskopojari-1802.tsv", ""], ["bashkimi-1908.tsv", "Shkodër"], ["reinhold-1855.tsv", ""], ["busetti-1911.tsv", "Shkodër"], ["weigand-1914.tsv", ""], ["meyer-1896.tsv", ""], ["leake-1814.tsv", ""], ["fiorilli-2002.tsv", ""], ["gallo-sanmarzano.tsv", ""], ["massaro-2010.tsv", ""], ["molise-arberesh.tsv", ""], ["studime-arberesh.tsv", ""], ["studime-dialektore.tsv", ""], ["korpus-dialektor.tsv", ""], ["fjalor-arberesh.tsv", ""], ["libra-te-vjeter.tsv", ""], ["ndreca-1972.tsv", ""], ["korpus-i-folur.tsv", "Kosovë"], ["arvanitika-living.tsv", ""], ["hplt.tsv", ""], ["letersia-gege.tsv", ""], ["mitko-1878.tsv", ""], ["shqipopedia-arberesh.tsv", ""], ["wikivoyage-arberesh.tsv", ""]] as const) {
     const f = path.join(dir, file);
     if (!fs.existsSync(f)) continue;
     for (const line of fs.readFileSync(f, "utf8").split(/\r?\n/)) {
@@ -948,7 +986,7 @@ function pinsOf(form: string, d: Dialect): string[] {
       const cols = line.split("\t");
       const region = fixed || (file === "meyer-1891.tsv" ? meyerPlaces(cols[7] ?? "").join(", ") : cols[7]) || "";
       // speakers' words name their towns as written (Tetovë, Gostivar, Kërçovë)
-      const place = file === "folesit.tsv" || file === "si-e-thua.tsv" || file === "meyer-1891.tsv" ? region : PLACE[region] ?? (/^[A-ZÇË][a-zçë]+$/.test(region) && region !== "Arbëresh" ? region : "");
+      const place = file === "folesit.tsv" || file === "si-e-thua.tsv" || file === "meyer-1891.tsv" || file === "massaro-2010.tsv" ? region : PLACE[region] ?? (/^[A-ZÇË][a-zçë]+$/.test(region) && region !== "Arbëresh" ? region : "");
       // a cell may name several places ("Kalabri, Sicili"): keep those in the row's own dialect area
       const own = (place || "").split(/,\s*/).filter((p) => p && sameArea(p, cols[1])).join(", ");
       const key = `${cols[0]}|${cols[1]}`;
@@ -997,6 +1035,60 @@ const isOwn = (x: string, w: Word) => ownForm.has(`${x}|${w.word}`) && sameWord(
 /** onMap and inflectedForm, with the editor's own forms always the word itself. */
 const onMapHere = (x: string, w: Word) => isOwn(x, w) || onMap(x, w);
 const inflectedHere = (x: string, w: Word) => !isOwn(x, w) && inflectedForm(x, w);
+
+/**
+ * A page that is only an inflected form of a dialect word's standard word (Gheg zemres for zemër, Arbëresh mogha for
+ * mollë). It stays on the site and in search here, but out of Google and the sitemap: a young site gets a small crawl,
+ * and thousands of pages that only say "a form of zemër" make Google think less of the words themselves.
+ */
+function formOnly(w: Word): boolean {
+  const v = w.variantOf?.[0];
+  if (!v || v.kind === "alternative" || w.dialects?.length || w.examples?.length) return false;
+  const std = byWord.get(v.word);
+  // the Gheg and Arbëresh first person is how the dialect names the verb (dashuronj for dashuroj), not a form of it
+  if (std && /oj$/.test(std.word) && w.word === std.word.replace(/oj$/, "onj")) return false;
+  return !!std && inflectedHere(w.word, std);
+}
+
+/**
+ * The word's own dialect forms, as each dialect says it (never an inflected form or another word): moghë for mollë.
+ * The dialects take turns (zêmër, zëmër, zëmbra, zêmbër…), so a long Gheg list does not push out the Arbëresh form.
+ */
+function dialectForms(w: Word): { form: string; dialect: Dialect; place?: string }[] {
+  const seen = new Set<string>();
+  const per = DIALECT_ORDER.map((d) => {
+    const list: { form: string; dialect: Dialect; place?: string }[] = [];
+    for (const x of w.dialects ?? [])
+      if (x.dialect === d && x.form !== w.word && !seen.has(`${x.form}|${d}`) && onMapHere(x.form, w)) {
+        seen.add(`${x.form}|${d}`);
+        list.push({ form: x.form, dialect: d, place: placeOf.get(`${x.form}|${d}`) });
+      }
+    return list;
+  });
+  const out: { form: string; dialect: Dialect; place?: string }[] = [];
+  for (let i = 0; per.some((l) => l.length > i); i++) for (const l of per) if (l[i]) out.push(l[i]);
+  return out;
+}
+
+/** "Në arbërisht moghë, në gegërisht mola." for the page's description in search results. */
+function dialectSentence(forms: { form: string; dialect: Dialect }[]): string {
+  const by = DIALECT_ORDER.map((d) => [d, forms.filter((x) => x.dialect === d).slice(0, 2).map((x) => x.form)] as const).filter(([, f]) => f.length).slice(0, 3);
+  if (!by.length) return "";
+  const s = by.map(([d, f]) => `në ${DIALECT_ADV[d][0]} ${f.join(" a ")}`).join(", ");
+  return `${s[0].toUpperCase()}${s.slice(1)}.`;
+}
+
+/** One plain line under the meaning: the dialect forms as links, in the page itself (the full card and map load later). */
+function dialectLine(w: Word): string {
+  const forms = dialectForms(w).slice(0, 8);
+  if (!forms.length) return "";
+  const chip = (x: { form: string; dialect: Dialect; place?: string }) => {
+    const name = byWord.has(x.form) ? `<a href="${wordUrl(x.form)}" lang="sq">${h(x.form)}</a>` : `<span lang="sq">${h(x.form)}</span>`;
+    const where = [bi(DIALECT_ADV[x.dialect][0], DIALECT_ADV[x.dialect][1]), x.place ? h(PLACES[x.place]?.name ?? x.place) : ""].filter(Boolean).join(", ");
+    return `<span class="dl-form"><span class="dialect-dot ${x.dialect}" aria-hidden="true"></span>${name} <small>${where}</small></span>`;
+  };
+  return `<p class="dialect-line"><b>${bi("Në dialekte", "In the dialects")}</b> ${forms.map(chip).join(" ")}</p>`;
+}
 /** The sources of each dialect form: "zbier|arberesh" → fjalor-arberesh. */
 const formSources = new Map<string, Set<SourceId>>();
 {
@@ -1382,7 +1474,7 @@ function homePage(): string {
   const body = `
 <section class="hero">
   <p class="kicker">${bi("Çdo fjalë · Çdo dialekt · Falas", "Every word · Every dialect · Free")}</p>
-  <h1>${bi("Fjalori i hapur i", "The open dictionary of")} <span class="accent">${bi("gjuhës shqipe", "the Albanian language")}</span></h1>
+  <h1>${bi("Fjalori shqip me", "The Albanian dictionary of")} <span class="accent">${bi("të gjitha dialektet", "every dialect")}</span></h1>
   <p class="lead">${biHtml(
     "<strong>Çdo fjalë e ruajtur është një copë historie e shpëtuar.</strong> Këtu ruhen fjalët standarde, gege, toske, arbëreshe e arvanitase, bashkë me fjalët e vjetra që po harrohen.",
     "<strong>Every word saved is a piece of history rescued.</strong> Here the Albanian language is kept in all its forms: standard, Gheg, Tosk, Arbëresh and Arvanitika, together with the old words that are being forgotten.",
@@ -1460,8 +1552,8 @@ function homePage(): string {
  </div>
 </section>`;
   return layout({
-    title: "FjaloriShqip — Fjalori i hapur i gjuhës shqipe: çdo fjalë, çdo dialekt",
-    description: "Fjalori i hapur i gjuhës shqipe: ruan çdo fjalë në çdo dialekt, standarde, gege, toske, arbëreshe e arvanitase, me përshkrim në shqip. Falas.",
+    title: "Fjalor shqip me të gjitha dialektet | FjaloriShqip",
+    description: "Fjalor shqip-shqip online me të gjitha dialektet: fjala standarde bashkë me format gege, toske, arbëreshe e arvanitase, me hartë, burim dhe përshkrim në shqip. Falas.",
     body,
     active: "home",
     canonical: "/",
@@ -1471,7 +1563,7 @@ function homePage(): string {
           {
             "@type": "WebSite",
             name: SITE_NAME,
-            alternateName: "Fjalori i hapur i gjuhës shqipe",
+            alternateName: "Fjalori shqip me të gjitha dialektet",
             url: absolute("/"),
             inLanguage: "sq",
             // lets search engines show a search box for the site
@@ -1542,6 +1634,8 @@ function sourceRefs(): SourceRef[] {
       sq: "Vetëm format arbëreshe të San Marzanos. Përshkrimet janë tonat.", en: "Only the Arbëresh forms of San Marzano. The descriptions are our own." },
     { title: "Vocabolario polinomico e sociale italiano-arbëresh delle varietà molisane", author: "Mnamon", link: "https://www.mnamon.it/vocabolario-polinomico-e-sociale-italiano-arberesh/", licence: "Vetëm fjalët", licenceUrl: "https://fjalorishqip.org/rreth/",
       sq: "Vetëm format arbëreshe të Molizes. Përshkrimet janë tonat.", en: "Only the Arbëresh forms of Molise. The descriptions are our own." },
+    { title: "Mario Massaro, Fjalor krahasues i të folmeve arbëreshe të Kazallveqit dhe të Qeftit (QSPA, Tiranë; botimi i parë italisht 2010)", author: "Mario Massaro", link: "https://heyzine.com/flip-book/493fcc165b.html", licence: "Vetëm fjalët, me lejen e autorit", licenceUrl: "https://fjalorishqip.org/rreth/",
+      sq: "Vetëm format arbëreshe të Qeftit dhe të Kazallveqit, me lejen e autorit. Përshkrimet janë tonat.", en: "Only the Arbëresh forms of Chieuti and Casalvecchio di Puglia, with the author's permission. The descriptions are our own." },
     { title: "Gjorgji Bufli dhe Luciano Rocchi, A Historical-Etymological Dictionary of Turkisms in Albanian, 1555-1954 (Trieste 2021)", author: "Gjorgji Bufli, Luciano Rocchi", link: "https://archive.org/details/tuchisms", licence: "Vetëm fjalët", licenceUrl: "https://archive.org/details/tuchisms", sq: "Fjalë të vjetra me prejardhje turke, të shënuara si huazime. Përshkrimet janë tonat.", en: "Old words of Turkish origin, marked as loans. The descriptions are our own." },
     { title: "Iset Morina (red.), Fjalor juridik, e drejta private, publike dhe penale", author: "Iset Morina, Ardrit Gashi, Avni Puka, Nebojša Boričić, Visar Morina", link: "https://archive.org/details/fjalor-juridik-e-drejta-private-e-drejta-publike-e-drejta-penale", licence: "Vetëm fjalët", licenceUrl: "https://archive.org/details/fjalor-juridik-e-drejta-private-e-drejta-publike-e-drejta-penale", sq: "Terma juridikë shqip. Përshkrimet janë tonat.", en: "Albanian legal terms. The descriptions are our own." },
     { title: "Studime për arbëreshët dhe arvanitasit", author: "Perta, Ciccolone e Canù; Studia Linguistica Italo-Albanica; Gjurmime Albanologjike; Giuseppina Turano; Vito Matranga; Aferdita Picari; Vikipedia arbëreshe në Wikimedia Incubator", link: "https://www.ledonline.it/Il-Segno-le-Lettere/allegati/Perta-Sopravvivenze.pdf", licence: "Vetëm fjalët", licenceUrl: "https://www.ledonline.it/Il-Segno-le-Lettere/allegati/Perta-Sopravvivenze.pdf",
@@ -1801,8 +1895,8 @@ ${list}
 <section class="card prose">
   <h2>${bi("Licenca", "Licence")}</h2>
   <p>${bi(
-    "Të dhënat e fjalorit publikohen me licencën CC BY-SA 4.0: mund t'i përdorni lirisht, edhe për qëllime tregtare, duke përmendur FjaloriShqip dhe burimet e mësipërme. Fjalët që vijnë vetëm nga lista e Luan Kelmendit mbeten me licencën GPL-2.0 ose më të re. Kodi i faqes është me licencën MIT.",
-    "The dictionary data is published under CC BY-SA 4.0: you may use it freely, even commercially, crediting FjaloriShqip and the sources above. Words that come only from Luan Kelmendi's list keep the GPL-2.0-or-later licence. The website's code is MIT-licensed.",
+    "Të dhënat e fjalorit publikohen me licencën CC BY-SA 4.0: mund t'i përdorni lirisht, edhe për qëllime tregtare, duke përmendur FjaloriShqip dhe burimet e mësipërme. Fjalët që vijnë vetëm nga lista e Luan Kelmendit mbeten me licencën GPL-2.0 ose më të re. Kodi i faqes është me licencën AGPL-3.0 ose më të re.",
+    "The dictionary data is published under CC BY-SA 4.0: you may use it freely, even commercially, crediting FjaloriShqip and the sources above. Words that come only from Luan Kelmendi's list keep the GPL-2.0-or-later licence. The website's code is licensed under AGPL-3.0-or-later.",
   )}</p>
   <p class="muted">${bi(
     "Nuk kopjohen përkufizime, shembuj apo struktura nga fjalorë me të drejta autori, si fjalorët e Akademisë së Shkencave. Fjalët vetë nuk janë pronë e askujt: çdo përshkrim dhe çdo lidhje ndërmjet fjalëve në këtë fjalor e kemi shkruar ne. Nëse mendoni se diçka këtu shkel të drejtat tuaja, na shkruani nga faqja «Rreth nesh».",
@@ -2056,8 +2150,8 @@ function arbereshPage(): string {
         <input name="name" type="text" maxlength="60" autocomplete="name"></label>
       <label class="fj-check"><input name="consent" type="checkbox">
         <span>${sqIt(
-          "Pranoj që këto fjalë të botohen lirisht në FjaloriShqip, që t'i shohin dhe t'i përdorin të gjithë.",
-          "Accetto che queste parole siano pubblicate liberamente su FjaloriShqip, perché tutti possano vederle e usarle.",
+          "Pranoj që këto fjalë të botohen lirisht në FjaloriShqip me licencën CC BY-SA 4.0, që t'i shohin dhe t'i përdorin të gjithë.",
+          "Accetto che queste parole siano pubblicate liberamente su FjaloriShqip con la licenza CC BY-SA 4.0, perché tutti possano vederle e usarle.",
         )}</span></label>
       <input name="website" type="text" class="fj-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
     </fieldset>
@@ -2142,8 +2236,8 @@ function suggestPage(): string {
         <input name="name" type="text" maxlength="60" autocomplete="name"></label>
       <label class="fj-check"><input name="consent" type="checkbox">
         <span>${bi(
-          "Pranoj që këto fjalë të botohen lirisht në FjaloriShqip, që t'i shohin dhe t'i përdorin të gjithë.",
-          "I agree that these words are published freely in FjaloriShqip, for everyone to see and use.",
+          "Pranoj që këto fjalë të botohen lirisht në FjaloriShqip me licencën CC BY-SA 4.0, që t'i shohin dhe t'i përdorin të gjithë.",
+          "I agree that these words are published freely in FjaloriShqip under the CC BY-SA 4.0 licence, for everyone to see and use.",
         )}</span></label>
       <input name="website" type="text" class="fj-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
     </fieldset>
@@ -2181,6 +2275,10 @@ ${pageHead(t("about"), bi("Çdo fjalë shqipe, e ruajtur për brezat që vijnë.
   <p>${biHtml(
     "Fjalori ndërtohet nga burime me licencë të hapur dhe libra në domen publik, të cilat i gjeni të gjitha te faqja <a href=\"/burimet/\">Burimet</a>.",
     "The dictionary is built from openly licensed sources and public-domain books, all listed on the <a href=\"/burimet/\">Sources</a> page.",
+  )}</p>
+  <p>${biHtml(
+    "Për ta cituar në punime shkencore përdorni DOI-n <a href=\"https://doi.org/10.5281/zenodo.24864308\" rel=\"noopener\">10.5281/zenodo.24864308</a>, që të çon gjithmonë te kopja më e re e fjalorit, e ruajtur në arkivin Zenodo.",
+    "To cite it in academic work, use the DOI <a href=\"https://doi.org/10.5281/zenodo.24864308\" rel=\"noopener\">10.5281/zenodo.24864308</a>, which always leads to the latest copy of the dictionary, kept in the Zenodo archive.",
   )}</p>
   <p class="notice">${bi(
     "Ky nuk është fjalori zyrtar i Akademisë së Shkencave. Për normën zyrtare, shihni botimet e Akademisë.",
@@ -2273,7 +2371,7 @@ ${SUPPORT_URL ? `<section class="card prose support-card" id="mbeshtet">
 </section>`;
   return layout({
     title: "Rreth nesh — FjaloriShqip | About this Albanian dictionary",
-    description: "FjaloriShqip, fjalori i hapur që ruan çdo fjalë shqipe në çdo dialekt, krijuar nga Endrit Rushiti. Kontaktoni autorin. The open Albanian dictionary by Endrit Rushiti.",
+    description: "FjaloriShqip, fjalori shqip që ruan çdo fjalë në çdo dialekt, krijuar nga Endrit Rushiti. Kontaktoni autorin. The Albanian dictionary of every dialect, by Endrit Rushiti.",
     body,
     active: "about",
     canonical: "/rreth/",
@@ -2544,6 +2642,7 @@ function apiWord(w: Word): object {
     write(`fjala/${slug(w.word)}/index.html`, wordPage(w));
     write(`api/v1/fjala/${slug(w.word)}.json`, JSON.stringify(apiWord(w)));
   }
+  writeLidhje();
 
   // search index: [word, folded key, pos (sq), short English gloss, Wikipedia count,
   //                English keys of the first meaning, English keys of the other meanings, borrowed (1/0),
@@ -2674,7 +2773,9 @@ function apiWord(w: Word): object {
     for (let p = 1; p <= n; p++) pages.push(`/shkronja/${encodeURIComponent(l)}/${p === 1 ? "" : `${p}/`}`);
   }
   // the most used words first: a young site gets a small crawl, and it should not go to rare words beginning with A
-  const byUse = [...words].sort((a, b) => (b.frequency ?? 0) - (a.frequency ?? 0) || (a.word < b.word ? -1 : 1));
+  // form-only pages (zemres for zemër) are left out: they say noindex
+  const byUse = words.filter((w) => !formOnly(w)).sort((a, b) => (b.frequency ?? 0) - (a.frequency ?? 0) || (b.dialects?.length ?? 0) - (a.dialects?.length ?? 0) || (a.word < b.word ? -1 : 1));
+  console.log(`sitemap: ${byUse.length} word pages, ${words.length - byUse.length} form-only pages left out (noindex)`);
   for (const w of byUse) pages.push(`/fjala/${encodeURIComponent(slug(w.word))}/`);
   const SITEMAP_SIZE = 10_000; // the limit is 50,000 URLs per file; smaller files are quicker to fetch
   const sitemapCount = Math.ceil(pages.length / SITEMAP_SIZE);
@@ -2721,7 +2822,7 @@ function apiWord(w: Word): object {
         "",
         "## Optional",
         "",
-        `- [Source code](${REPO_URL}): the build scripts and data pipeline (MIT licence)`,
+        `- [Source code](${REPO_URL}): the build scripts and data pipeline (AGPL-3.0-or-later licence)`,
         "- This is not the official dictionary of the Academy of Sciences of Albania; for the official standard, see the Academy's publications.",
         "",
       ].join("\n"),
@@ -2733,7 +2834,7 @@ function apiWord(w: Word): object {
     "site.webmanifest",
     JSON.stringify(
       {
-        name: "FjaloriShqip — Fjalori i hapur i gjuhës shqipe",
+        name: "FjaloriShqip — Fjalori shqip me të gjitha dialektet",
         short_name: "FjaloriShqip",
         lang: "sq",
         id: url("/"),
@@ -2743,7 +2844,7 @@ function apiWord(w: Word): object {
         display: "standalone",
         background_color: "#fbf8f4",
         theme_color: "#c8102e",
-        description: "Fjalori i hapur i gjuhës shqipe: çdo fjalë shqipe në çdo dialekt, me përshkrimin në shqip, dhe fjala e ditës.",
+        description: "Fjalori shqip me të gjitha dialektet: çdo fjalë shqipe në çdo dialekt, me përshkrimin në shqip, dhe fjala e ditës.",
         shortcuts: [
           { name: "Kërko", url: url("/kerko/") },
         ],

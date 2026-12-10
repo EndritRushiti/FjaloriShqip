@@ -8,6 +8,7 @@ authors:
   - name: "FjaloriShqip contributors"
 repository-code: "https://github.com/EndritRushiti/FjaloriShqip"
 url: "https://fjalorishqip.org"
+doi: "10.5281/zenodo.24864308"
 abstract: >-
   FjaloriShqip is a free, open dictionary of the Albanian language that aims to keep every
   Albanian word in every dialect: standard Albanian, Gheg, Tosk, Arbëresh and Arvanitika,
