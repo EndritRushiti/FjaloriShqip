@@ -196,7 +196,9 @@ function albanianAgrees(a: string, b: string, key: string): boolean {
   // both are described in Albanian and the descriptions share nothing: only the same FIRST English meaning
   // still links them. Two shared English words did before, and linked shoh with konsideroj and akordoj
   // (see, consider, regard) and ndjerë with afër (at, near).
-  return primaryKeys.get(a)?.[0] === key && primaryKeys.get(b)?.[0] === key;
+  // …and only when neither narrows it in brackets: vepër "piece (artistic)" is not copë "piece"
+  const plain = (x: string) => { const q = qualifiers.get(x)?.get(key); return !q?.size || q.has("*"); };
+  return primaryKeys.get(a)?.[0] === key && primaryKeys.get(b)?.[0] === key && plain(a) && plain(b);
 }
 function sameSense(a: string, b: string, key: string): boolean {
   if (!albanianAgrees(a, b, key) && lev(a, b) > Math.floor(Math.max(a.length, b.length) * 0.4)) return false;
@@ -220,11 +222,14 @@ const TOO_GENERAL = 25;
 const SQ_DEFS = new Map<string, Set<string>>();
 const SQ_OTHER = new Map<string, Set<string>>();
 const SQ_DEFINED_BY = new Map<string, Set<string>>();
+const SQ_LABELS = new Set("parafjalë lidhëz pjesëz ndajfolje përemër pasthirrmë folje emër mbiemër nyje numëror trajtë formë fjalë gegërisht toskërisht arbërisht".split(" "));
 const sqItems = (part: string, self: string) => {
   const out: string[] = [];
   for (const item of part.split(",")) {
     const x = item.trim().replace(/^(i|e|të|së)\s+/, "").replace(/^«|»$/g, "");
     if (!x || /\s/.test(x)) continue;
+    // "Parafjalë, në pjesën e brendshme": a grammar label, not a meaning (it linked brenda, midis, përveç and nëpër)
+    if (SQ_LABELS.has(x.toLowerCase())) continue;
     const hw = sqHead(x.toLowerCase());
     if (hw && hw.word !== self && !hw.unverified) out.push(hw.word);
   }

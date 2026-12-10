@@ -2,3 +2,9 @@
 # Words with the same meaning that the English does not link. One pair per line: word | word   (the reason after #)
 
 kompeticion | garë   # gara sportive (raportuar nga përdoruesi, 30 nëntor 2026)
+armtar | armëtar          # dy shkrime të së njëjtës fjalë
+derëçelur | derëhapur     # mikpritës
+nipash | nip
+kedra | cedër             # druri
+gëzim | gaz               # gaz = gëzim, hare
+lejoj | lë                # lë = lejoj (e lë të hyjë)
