@@ -1129,6 +1129,7 @@ const SOURCE_SHORT: Partial<Record<SourceId, string>> = {
   "korpus-dialektor": "korpus dialektor", "korpus-i-folur": "korpus i së folurës", "fjalor-arberesh": "fjalor arbëresh",
   "studime-arberesh": "studime arbëreshe", "studime-dialektore": "studime dialektore", "arvanitika-living": "Arvanitika Living", "shqipopedia-arberesh": "Shqipopedia", "wikivoyage-arberesh": "Wikivoyage",
   albanet: "Albanet", tatoeba: "Tatoeba", editor: "redaktori", "hunspell-sq": "Hunspell",
+  "massaro-2010": "Massaro 2010", "gallo-sanmarzano": "Gallo", "molise-arberesh": "fjalor i Molizes", dhora: "Dhora", "morina-juridik": "fjalor juridik",
 };
 function sourceShort(id: SourceId): string {
   const st = BOOK_OF.get(id);
