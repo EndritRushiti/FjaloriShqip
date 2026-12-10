@@ -161,10 +161,13 @@ for (const key of notSame) {
  * the first meaning of both. A word without a description is not judged.
  */
 const SQ_STOP = new Set("një ose edhe për që dhe nga tjetër diçka dikush dikujt diçkaje është janë kur ku me pa si më të së te tek nuk por kjo ky këtë atë ato ata bëj bën bëhet mund duhet shumë pak në ndonjë gjë gjëja gjëje vend vendi formë fjalës fjala fjalë arbëreshe gege toske arvanitase trajtë tjetër standarde pjesë pjesa lloj llojit zakonisht ndryshe njeri njeriu bëhem kthej mënyrë krahinore".split(" "));
+const SQ_STEM_STOP = new Set(["drejt", "mire", "mires", "dike", "shume", "tjere"]);
 const sqStem = (x: string) => x.toLowerCase().replace(/ë/g, "e").slice(0, 5);
 const sqBody = (x: Word | undefined) => (x?.description?.text ?? "").replace(/^(Formë|Trajtë|Fjalë)[^«.]*(«[^»]+»)?[^.]*?[.:]\s*/, "");
+// the first meaning only: "Kap me sy diçka. Edhe e kuptoj …" is "see", the "kuptoj" after "Edhe" is another meaning
+const sqFirst = (x: Word | undefined) => sqBody(x).split(/\.\s+|;\s*/)[0].split(/,?\s*\bedhe\b/i)[0];
 const sqWords = (x: Word | undefined) => [
-  ...sqBody(x).toLowerCase().split(/[^a-zçë]+/).filter((y) => y.length >= 4 && !SQ_STOP.has(y)),
+  ...sqFirst(x).toLowerCase().split(/[^a-zçë]+/).filter((y) => y.length >= 4 && !SQ_STOP.has(y)),
   ...[...(x?.description?.text ?? "").matchAll(/«([^»]+)»/g)].map((m) => m[1]),
   ...(x?.variantOf ?? []).map((v) => v.word),
 ];
@@ -180,6 +183,8 @@ function sqMeaning(word: string): Set<string> | null {
   if (first.length) {
     out = new Set([...first.map(sqStem), sqStem(word)]);
     for (const y of first) { const hw = sqHead(y); if (hw && hw.word !== word) for (const z of sqWords(hw)) out.add(sqStem(z)); }
+    // stems too common to show a shared meaning: "i drejtohem dikujt" (përshëndet) and "drejtoj" (qeveris)
+    for (const s of SQ_STEM_STOP) if (s !== sqStem(word)) out.delete(s);
   }
   sqCache.set(word, out);
   return out;
@@ -188,11 +193,10 @@ function albanianAgrees(a: string, b: string, key: string): boolean {
   const A = sqMeaning(a), B = sqMeaning(b);
   if (!A || !B) return true;
   for (const x of A) if (B.has(x)) return true;
-  if (primaryKeys.get(a)?.[0] === key && primaryKeys.get(b)?.[0] === key) return true;
-  const ka = allKeys.get(a), kb = allKeys.get(b);
-  let n = 0;
-  if (ka && kb) for (const k of ka) if (kb.has(k) && ++n >= 2) return true;
-  return false;
+  // both are described in Albanian and the descriptions share nothing: only the same FIRST English meaning
+  // still links them. Two shared English words did before, and linked shoh with konsideroj and akordoj
+  // (see, consider, regard) and ndjerë with afër (at, near).
+  return primaryKeys.get(a)?.[0] === key && primaryKeys.get(b)?.[0] === key;
 }
 function sameSense(a: string, b: string, key: string): boolean {
   if (!albanianAgrees(a, b, key) && lev(a, b) > Math.floor(Math.max(a.length, b.length) * 0.4)) return false;
@@ -226,6 +230,22 @@ const sqItems = (part: string, self: string) => {
   }
   return out;
 };
+const sqSplit = (text: string) => {
+  const body = text.replace(/^(Formë|Trajtë|Fjalë)[^«.]*(«[^»]+»)?[^.]*?[.:]\s*/, "");
+  const [first = "", ...rest] = body.split(/\.\s+|;\s*/);
+  const [main = "", ...more] = first.split(/,?\s*\bedhe\b,?\s*/);
+  return { main: main.replace(/\.$/, ""), rest: [...more, ...rest].join(",").replace(/\./g, ",") };
+};
+/** The words each description names first, before any meaning is split off. */
+const SQ_RAW = new Map<string, Set<string>>();
+for (const w of words) if (!w.unverified) SQ_RAW.set(w.word, new Set(sqItems(sqSplit(w.description?.text ?? "").main, w.word)));
+/** Two named words belong to one meaning if one names the other or both name the same word. */
+const sqNear = (x: string, y: string) => {
+  const a = SQ_RAW.get(x), b = SQ_RAW.get(y);
+  if (a?.has(y) || b?.has(x)) return true;
+  if (a && b) for (const t of a) if (b.has(t)) return true;
+  return false;
+};
 for (const w of words) {
   if (w.unverified) continue;
   const text = w.description?.text ?? "";
@@ -233,11 +253,22 @@ for (const w of words) {
   const other = new Set<string>();
   for (const v of w.variantOf ?? []) if (byWord.has(v.word)) defs.add(v.word);
   for (const m of text.matchAll(/«([^»]+)»/g)) if (byWord.has(m[1]) && m[1] !== w.word && /e fjalës «/.test(text.slice(0, m.index! + 1))) defs.add(m[1]);
-  const body = text.replace(/^(Formë|Trajtë|Fjalë)[^«.]*(«[^»]+»)?[^.]*?[.:]\s*/, "");
-  const [first = "", ...rest] = body.split(/\.\s+|;\s*/);
-  const [main = "", ...more] = first.split(/,?\s*\bedhe\b,?\s*/);
-  for (const x of sqItems(main.replace(/\.$/, ""), w.word)) defs.add(x);
-  for (const x of sqItems([...more, ...rest].join(",").replace(/\./g, ","), w.word)) if (!defs.has(x)) other.add(x);
+  const { main, rest } = sqSplit(text);
+  // "Qeveris, sundoj, përshëndes" holds two meanings. The first named word sets the meaning. A later word that has
+  // its own description and is linked to that group by nothing (it doesn't name them, they don't name it, they name
+  // no word in common) is another meaning and moves to "other".
+  const items = sqItems(main, w.word);
+  const group = new Set<string>(items.slice(0, 1));
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const x of items) if (!group.has(x) && [...group].some((g) => sqNear(g, x))) { group.add(x); grew = true; }
+  }
+  const known = (x: string) => (SQ_RAW.get(x)?.size ?? 0) > 0;
+  for (const x of items) {
+    if (group.has(x) || defs.has(x) || !known(x) || !known(items[0])) defs.add(x);
+    else other.add(x);
+  }
+  for (const x of sqItems(rest, w.word)) if (!defs.has(x)) other.add(x);
   SQ_DEFS.set(w.word, defs);
   SQ_OTHER.set(w.word, other);
   for (const d of defs) (SQ_DEFINED_BY.get(d) ?? SQ_DEFINED_BY.set(d, new Set()).get(d)!).add(w.word);
@@ -262,6 +293,15 @@ function sqNeighbours(word: string): string[] {
 /** How many of the given words name x as their meaning: the forms of a family point to its main word (bithë, bith → bythë). */
 const sqVotes = (x: string, among: string[]) => among.filter((m) => m !== x && SQ_DEFS.get(m)?.has(x)).length;
 
+const FUNCTION_POS = new Set(["conj", "prep", "pron", "particle", "article", "det", "postp"]);
+/** Conjunctions, prepositions, pronouns, particles: by the description ("Lidhëz …", "Fjalë me shumë përdorime …") or by word class. */
+function isFunctionWord(x: Word): boolean {
+  const fn = /^(Lidhëz|Parafjalë|Pjesëz|Nyje|Përemër|Fjalë me shumë përdorime)/;
+  if (fn.test(x.description?.text ?? "") || fn.test(sqBody(x))) return true;
+  const ps = x.entries.map((e) => e.pos).filter((p) => p !== "other");
+  return ps.length > 0 && ps.every((p) => FUNCTION_POS.has(p));
+}
+
 type SameMeaning = { word: string; how: "listed" | "same" | "also" | "other" };
 function sameMeaning(w: Word): SameMeaning[] {
   const skip = new Set([w.word, ...(w.dialects ?? []).map((d) => d.form), ...(w.variantOf ?? []).map((v) => v.word)]);
@@ -269,9 +309,16 @@ function sameMeaning(w: Word): SameMeaning[] {
   const pos = new Set<string>(w.entries.map((e) => e.pos).filter((p) => p !== "other"));
   // same word class only: punë (noun, work) is not punoj (verb, to work); "other" = unknown
   const samePos = (x: Word) => !pos.size || x.entries.some((e) => pos.has(e.pos)); // unknown word class never matches
+  // function words (në, të, dhe, se, afër) share English like "at", "that", "near" with many unrelated words:
+  // they never join a content word (tokë is not dhe, ndjerë is not afër), and join each other only when
+  // the Albanian description names the other word (pranë: «Afër»)
+  const fw = isFunctionWord(w);
   const add = (x: string, how: SameMeaning["how"]) => {
     const other = byWord.get(x);
-    if (other && !skip.has(x) && !out.has(x) && samePos(other) && !notSame.has(`${w.word}|${x}`)) out.set(x, how);
+    if (!other || skip.has(x) || out.has(x) || !samePos(other) || notSame.has(`${w.word}|${x}`)) return;
+    if (fw !== isFunctionWord(other)) return;
+    if (fw && !sqLinked(w.word, x)) return;
+    out.set(x, how);
   };
   const common = (a: string, b: string) => (byWord.get(b)?.frequency ?? 0) - (byWord.get(a)?.frequency ?? 0);
   const from = (keys: string[] | undefined, index: Map<string, string[]>, how: SameMeaning["how"], limit = TOO_GENERAL, take = 99) => {
@@ -939,7 +986,14 @@ const MAIN_WORDS = new Set(
 );
 const isStandard = (x: Word) => !dialectsOf(x).length && !x.unverified;
 /** Same main meaning or listed as a synonym (not words for a word's other meanings). */
-const closeWords = (x: Word) => sameMeaning(x).filter((m) => m.how === "listed" || m.how === "same").map((m) => m.word);
+const closeCache = new Map<string, string[]>();
+const closeWords = (x: Word) => {
+  let c = closeCache.get(x.word);
+  if (!c) closeCache.set(x.word, (c = sameMeaning(x).filter((m) => m.how === "listed" || m.how === "same").map((m) => m.word)));
+  return c;
+};
+/** b counts a as its own meaning too: konsideroj lists shoh ("e shoh si"), but shoh is not konsideroj, so shoh leads no konsideroj page. */
+const mutual = (a: Word, b: Word) => a === b || closeWords(b).includes(a.word) || sqLinked(a.word, b.word);
 
 interface Family { main: Word; others: string[]; dialects: Map<string, Dialect[]>; other: string[] }
 /**
@@ -958,7 +1012,7 @@ function family(w: Word): Family | null {
   const score = (x: Word) => (x.frequency ?? 0) / senseCount(x) / (E_TWIN.has(x.word) ? 10 : 1);
   // the dialect forms of a family name their standard word (bithë, bith → bythë): the word they point to leads
   const forms = [...new Set(near.flatMap((x) => [...(SQ_DEFINED_BY.get(x.word) ?? [])]))].filter((f) => !isStandard(byWord.get(f) ?? w));
-  const standard = near.filter(isStandard).sort((a, b) => Number(MAIN_WORDS.has(b.word)) - Number(MAIN_WORDS.has(a.word)) || score(b) - score(a) || sqVotes(b.word, forms) - sqVotes(a.word, forms) || Number(!!a.loan) - Number(!!b.loan));
+  const standard = near.filter((x) => isStandard(x) && mutual(base, x)).sort((a, b) => Number(MAIN_WORDS.has(b.word)) - Number(MAIN_WORDS.has(a.word)) || score(b) - score(a) || sqVotes(b.word, forms) - sqVotes(a.word, forms) || Number(!!a.loan) - Number(!!b.loan));
   // a native word is preferred to a loan only when it is at least a third as common: people say garë (10,379 uses),
   // and the less used konkurs (955) is no main word for it, even though garë came from Italian
   const top = standard[0];
@@ -1026,6 +1080,17 @@ for (const w of words) if (!w.unverified) {
   if (!p) continue;
   if (relatedMeaning(w, byWord.get(p)!)) parentOf.set(w.word, p);
   else if (process.env.ROOT_DEBUG) ROOT_DEBUG.push(`${w.word} ← ${p}`);
+}
+// FAMILY_DEBUG=file.json: write every word's family (main word and same-meaning words) and stop, for checking links quickly
+if (process.env.FAMILY_DEBUG) {
+  const out: Record<string, string[]> = {};
+  for (const w of words) if (!w.unverified) { const f = family(w); if (f) out[w.word] = [f.main.word, ...f.others]; }
+  for (const x of (process.env.SAME_DEBUG ?? "").split(",").filter(Boolean)) {
+    const w = byWord.get(x);
+    if (w) console.log(x, JSON.stringify({ same: sameMeaning(w), defs: [...(SQ_DEFS.get(x) ?? [])], sq: [...(sqMeaning(x) ?? [])], prim: primaryKeys.get(x), listed: listedSynonyms.get(x), rev: reverseSynonyms.get(x) }));
+  }
+  fs.writeFileSync(process.env.FAMILY_DEBUG, JSON.stringify(out));
+  process.exit(0);
 }
 if (process.env.ROOT_DEBUG) { fs.writeFileSync(process.env.ROOT_DEBUG, [String(parentOf.size), ...[...parentOf].map((x) => x.join(" ← ")), "---CUT", ...ROOT_DEBUG].join("\n")); process.exit(0); }
 const rootWord = (w: string) => { let r = w; for (let i = 0; i < 4 && parentOf.has(r); i++) r = parentOf.get(r)!; return r; };

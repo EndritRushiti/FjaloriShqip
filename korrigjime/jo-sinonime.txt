@@ -8,3 +8,5 @@ konkurrencë | konkurs       # konkurrencë = rivalitet, konkurs = garë për nj
 festë | parti             # parti = parti politike, festë = kremtim
 zemër | palc                # palc = palcë (marrow), not the heart
 poligon | prrallëz   # poligon = shumëkëndësh, fushë qitjeje. prrallëz = gazmend, objekt talljeje. "butt" në anglisht ka të dy kuptimet
+bulos | shuk          # bulos = vulos (i vë vulë), shuk = shtyp, shtrydh
+mjeshtërija | çakje   # mjeshtëri = aftësi, çakje = fuqi, guxim
