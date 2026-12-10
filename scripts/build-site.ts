@@ -133,8 +133,10 @@ for (const w of words) {
  * their English matches (kompeticion | konkurrencë: "competition" is both a sports contest and market rivalry).
  */
 const notSame = new Set<string>();
+/** Pairs an editor linked: always the same meaning, whatever the English says. */
+const editorSame = new Set<string>();
 for (const [file, apply] of [
-  ["sinonime.txt", (a: string, b: string) => (link2(a, b), link2(b, a))],
+  ["sinonime.txt", (a: string, b: string) => (link2(a, b), link2(b, a), editorSame.add(`${a}|${b}`), editorSame.add(`${b}|${a}`))],
   ["jo-sinonime.txt", (a: string, b: string) => (notSame.add(`${a}|${b}`), notSame.add(`${b}|${a}`))],
 ] as const) {
   const f = path.join(ROOT, "korrigjime", file);
@@ -340,7 +342,7 @@ function sameMeaning(w: Word): SameMeaning[] {
   for (const s of listedSynonyms.get(w.word) ?? []) {
     const theirs = allKeys.get(s);
     // the Albanian says they are one meaning (bythë: «Prapanicë») even when the English differs (ass, buttocks)
-    add(s, sqLinked(w.word, s) || ((!myKeys?.size || !theirs?.size || [...theirs].some((k) => myKeys.has(k))) && sqOk(s)) ? "listed" : "other");
+    add(s, editorSame.has(`${w.word}|${s}`) || sqLinked(w.word, s) || ((!myKeys?.size || !theirs?.size || [...theirs].some((k) => myKeys.has(k))) && sqOk(s)) ? "listed" : "other");
   }
   const mine = new Set(primaryKeys.get(w.word) ?? []);
   for (const s of reverseSynonyms.get(w.word) ?? [])
