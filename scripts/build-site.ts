@@ -833,7 +833,7 @@ ${breadcrumbs([[t("home"), url("/")], [`${t("letter")} ${h(letter.toUpperCase())
       <p class="word-sub">${pos.map((p) => `<span class="pos-pill">${bi(POS_SQ[p], POS_EN[p])}</span>`).join("")}${loanLabel(w)}${(w.dialectOnly ?? []).map((d) => `<span class="word-label dialect-label"><span class="dialect-dot ${d}"></span>${bi(`Fjalë ${({ arberesh: "arbëreshe", arvanitika: "arvanitase", gheg: "gege", tosk: "toske" } as Record<string, string>)[d]}`, `${({ arberesh: "Arbëresh", arvanitika: "Arvanitika", gheg: "Gheg", tosk: "Tosk" } as Record<string, string>)[d]} word`)}</span>`).join("")}${(w.labels ?? []).filter((l) => !(w.dialectOnly && /^(Arbëresh|Arvanitika)$/.test(l))).map((l) => `<span class="word-label">${bi(TAG_SQ[l] ?? l, l)}</span>`).join("")}${ipa.length ? `<span class="ipa">${h(ipa[0])}</span>` : ""}</p>
       ${albanianInstead(w)}
       <div class="word-meanings">
-      ${w.description ? `<p class="word-desc" lang="sq"><span class="lang-badge sq">SQ</span> ${h(w.description.text)}</p>` : ""}${sourcesLine(w)}${oldFormsLine(w)}
+      ${w.description ? descHtml(w.description.text) : ""}${sourcesLine(w)}
       ${firstGloss ? `<p class="word-summary" lang="en"><span class="lang-badge">EN</span>${approx ? `<span class="approx">≈ ${bi("i përafërt", "approximate")}</span>` : ""} ${enSummary(w, firstGloss)}</p>` : mainWord ? `<p class="word-summary" lang="en"><span class="lang-badge">EN</span> ${h(mainGloss.replace(/[“”]/g, ""))} <span class="muted small">(${bi("si", "as")} <a href="${wordUrl(mainWord.word)}" lang="sq">${h(mainWord.word)}</a>)</span></p>` : `<p class="word-summary no-english" data-ui="en" lang="en"><span class="lang-badge">EN</span> <i>No English meaning yet — the Albanian description is below.</i></p>`}
       </div>
       ${dialectLine(w)}
@@ -1297,18 +1297,6 @@ const STORY_OF = new Map<string, SourceStory>();
 for (const st of SOURCE_STORIES) for (const id of st.ids) if (!STORY_OF.has(id)) STORY_OF.set(id, st);
 /** Sources that are never named in the line: the descriptions (named on their own) and machine guesses. */
 const NOT_A_SOURCE = new Set<string>(["ai", "auto", "editor"]);
-/** What a dialect book says a form means (English, 6th column of dialekte/*.tsv): "hundurne|arvanitika" → "bran bread". */
-const formGloss = new Map<string, string>();
-{
-  const dir = path.join(ROOT, "dialekte");
-  for (const file of fs.readdirSync(dir).filter((x) => x.endsWith(".tsv")))
-    for (const line of fs.readFileSync(path.join(dir, file), "utf8").split(/\r?\n/)) {
-      if (!line || line.startsWith("#")) continue;
-      const c = line.split("\t");
-      const k = `${c[0]}|${c[1]}`;
-      if (c[5]?.trim() && !formGloss.has(k) && !/participle|form of|infinitive/i.test(c[5])) formGloss.set(k, c[5].trim());
-    }
-}
 const DIALECT_ADV: Record<string, [string, string]> = {
   gheg: ["gegërisht", "Gheg"], tosk: ["toskërisht", "Tosk"], arberesh: ["arbërisht", "Arbëresh"], arvanitika: ["arvanitisht", "Arvanitika"],
 };
@@ -1336,6 +1324,8 @@ function sourcesLine(w: Word): string {
   };
   for (const id of w.sources ?? []) add(id);
   for (const e of w.entries) for (const id of e.sources ?? []) add(id);
+  // the old books that give its dialect forms are credited here too (the forms themselves show under "Në dialekte")
+  for (const d of w.dialects ?? []) if (d.source && BOOK_OF.has(d.source)) add(d.source);
   const list = [...ids.values()].sort((a, b) => a.year - b.year);
   const MAX = 8;
   const parts = list.slice(0, MAX).map((x) => sourceLink(x.id, w));
@@ -1346,38 +1336,28 @@ function sourcesLine(w: Word): string {
   return `<p class="book-line source-line">${icon.source(14)} <b>${label}:</b> ${parts.join(" · ")}${desc}</p>`;
 }
 /**
- * A separate sentence for the old books that give the word in another form or dialect: "Në librat e vjetër, për
- * «bukë», Meyer 1891 jep arvanitisht hundurne dhe arbërisht kravelë." In English mode each form also carries the
- * meaning that book gives. This says how the word was written or said there, not where the word was taken from.
+ * The description, easy to read: the main meaning first, then each other meaning on its own short line
+ * ("Edhe mposht …", "Si emër, …", "Në arbërisht edhe nuse"), and the examples ("si te «mund të vij»") set off in grey.
+ * The text itself is not changed, only laid out.
  */
-function oldFormsLine(w: Word): string {
-  const books = new Map<string, { st: SourceStory; id: string; forms: { form: string; dialect: string }[] }>();
-  for (const d of w.dialects ?? []) {
-    const st = d.source ? BOOK_OF.get(d.source) : undefined;
-    if (!st || d.form === w.word) continue;
-    const b = books.get(st.slug) ?? books.set(st.slug, { st, id: d.source!, forms: [] }).get(st.slug)!;
-    if (!b.forms.some((f) => f.form === d.form)) b.forms.push({ form: d.form, dialect: d.dialect });
+function descHtml(text: string): string {
+  const ex = (s: string) => h(s).replace(/,?\s*si te ((?:«[^»]+»(?:,\s*)?)+)/g, (_m, e: string) => ` <span class="desc-ex">${e.replace(/,\s*$/, "")}</span>`);
+  // sentences: a full stop followed by a capital letter or «, not inside «…» or (…)
+  const parts: string[] = [];
+  let cur = "", depth = 0;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    cur += c;
+    if (c === "«" || c === "(") depth++;
+    else if ((c === "»" || c === ")") && depth > 0) depth--;
+    else if (c === "." && depth === 0 && /^\s+[A-ZÇË«]/.test(text.slice(i + 1))) { parts.push(cur.trim()); cur = ""; }
   }
-  if (!books.size) return "";
-  const list = [...books.values()].sort((a, b) => (a.st.year ?? 0) - (b.st.year ?? 0)).slice(0, 4);
-  const join = (xs: string[], and: string) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} ${and} ${xs[xs.length - 1]}`);
-  // forms of one dialect together: "toskërisht hump dhe humburë", "arbërisht dëhjer, bjer dhe arvanitisht rrbjer"
-  const phrase = (forms: { form: string; dialect: string }[], lang: 0 | 1, and: string) => {
-    const groups = new Map<string, string[]>();
-    for (const f of forms.slice(0, 4)) {
-      const g = lang === 1 ? formGloss.get(`${f.form}|${f.dialect}`) : undefined;
-      (groups.get(f.dialect) ?? groups.set(f.dialect, []).get(f.dialect)!).push(`<i lang="sq">${h(f.form)}</i>${g ? ` “${h(g.split(/;|,/)[0].trim())}”` : ""}`);
-    }
-    const words = [...groups].flatMap(([d, xs]) => xs.map((x, i) => (i === 0 ? `${DIALECT_ADV[d]?.[lang] ?? ""} ${x}`.trim() : x)));
-    return join(words, and);
-  };
-  const sq = list.map((b) => `${sourceLink(b.id, w)} jep ${phrase(b.forms, 0, "dhe")}`);
-  const en = list.map((b) => `${sourceLink(b.id, w)} gives ${phrase(b.forms, 1, "and")}`);
-  const more = books.size > 4 ? biHtml(` Edhe ${books.size - 4} libra të tjerë.`, ` And ${books.size - 4} more books.`) : "";
-  return `<p class="book-line old-forms-line">${icon.book(14)} ${biHtml(
-    `Në librat e vjetër, për «${h(w.word)}», ${sq.join(". ")}.`,
-    `In old books, for “${h(w.word)}”, ${en.join(". ")}.`,
-  )}${more}</p>`;
+  if (cur.trim()) parts.push(cur.trim());
+  // "Formë gege e fjalës «mund»." and "Fjalë gege." say what the word is, so they stay with the first meaning
+  while (parts.length > 1 && /^(Formë|Trajtë|Fjalë)\b[^.]*\.$/.test(parts[0]) && parts[0].length < 70) parts.splice(0, 2, `${parts[0]} ${parts[1]}`);
+  const [main, ...more] = parts;
+  const items = more.map((s) => s.replace(/^Edhe\s+/, "").replace(/^./, (c) => c.toUpperCase()));
+  return `<div class="word-desc" lang="sq"><p><span class="lang-badge sq">SQ</span> ${ex(main)}</p>${items.length ? `<ul class="desc-more">${items.map((s) => `<li>${ex(s)}</li>`).join("")}</ul>` : ""}</div>`;
 }
 
 // ── the map on word pages: where the forms of a word are said (src/site/harta.ts) ──
