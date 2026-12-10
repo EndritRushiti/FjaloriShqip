@@ -21131,3 +21131,72 @@ varguar | vargoj
 vrimuar | vrimoj
 xhelatinuar | xhelatinoj
 çmagnetizuar | çmagnetizoj
+
+# Forms the Massaro import had made words of their own (standard forms, not Arbëresh), 10 Dec 2026
+derdhur | derdh
+djegur | djeg
+fshehur | fsheh
+ftohur | ftoh
+gjetur | gjej
+gjëmon | gjëmoj
+hipur | hip
+ikur | iki
+imja | im
+katërqindtë | katërqind
+krehur | kreh
+këputur | këput
+këtë | ky
+lidhur | lidh
+majme | majmë
+mbajtur | mbaj
+mbrujtur | brumos
+mekur | mek
+mjelë | mjel
+më keq | keq
+më mirë | mirë
+më pak | pak
+më pëlqen | pëlqej
+mëparë | parë
+natën | natë
+nderuar | nderoj
+ndodhur | ndodh
+ndrequr | ndreq
+ngarë | ngas
+ngjitur | ngjit
+ngrohur | ngroh
+ngulur | ngul
+nisur | nis
+njomur | njom
+petka | petk
+pjekur | pjek
+plasem | plas
+plasur | plas
+pritem | pres
+puthem | puth
+puthur | puth
+qelbur | qelb
+qepur | qep
+rrahur | rrah
+rritur | rris
+rrjedhur | rrjedh
+rrojtur | rroj
+shitur | shes
+shkarë | shkas
+shkelur | shkel
+shkoqur | shkoq
+shkrehur | shkreh
+shkrifur | shkrif
+shkulur | shkul
+shkundur | shkund
+shqitur | shqit
+sosur | sos
+tharë | thaj
+tundur | tund
+veshur | vesh
+veta | vetë
+vjedhur | vjedh
+zbrazur | zbraz
+zgjidhur | zgjidh
+zverdhem | zverdh
+zverdhur | zverdh
+zënë | zë
