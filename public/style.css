@@ -716,6 +716,11 @@ a.syn-chip:hover { border-color: var(--accent); background: var(--accent-soft); 
 .src-year { display: inline-block; margin-right: 6px; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 700; letter-spacing: 0.02em; }
 .src-bio-card, .src-took, .src-link { margin-bottom: 24px; }
 .src-bio-card h2, .src-took h2, .src-link h2 { font-size: 1.05rem; margin: 0 0 6px; }
+.src-bio-card h2 + p { margin-top: 0; }
+.src-bio-card p + h2, .src-bio-card ul + h2 { margin-top: 18px; }
+.src-bio-links { margin: 0; padding-left: 1.2em; }
+.src-bio-links li { margin: 4px 0; }
+.src-thanks { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--border); font-style: italic; }
 .src-section { margin: 0 0 32px; }
 .src-section > h2 { font-family: var(--serif); font-size: 1.45rem; margin: 0 0 4px; }
 .src-letter { margin: 18px 0 2px; font-family: var(--serif); font-size: 1.2rem; color: var(--accent); }

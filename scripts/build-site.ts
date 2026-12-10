@@ -1977,7 +1977,12 @@ function sourceDetailPage(d: StoryData, prev?: StoryData, next?: StoryData): str
   <p class="src-author">${h(s.author)}${s.life ? ` <span>(${h(s.life)})</span>` : ""}</p>
   <p class="lead">${bi(s.about.sq, s.about.en)}</p>
 </header>
-${s.bio ? `<section class="card src-bio-card"><h2>${bi("Autori", "The author")}</h2><p>${bi(s.bio.sq, s.bio.en)}</p></section>` : ""}
+${s.bio || s.why ? `<section class="card prose src-bio-card">
+  ${s.bio ? `<h2>${bi("Rreth autorit", "About the author")}</h2><p>${bi(s.bio.sq, s.bio.en)}</p>` : ""}
+  ${s.why ? `<h2>${bi("Pse ka rëndësi kjo vepër", "Why this work matters")}</h2><p>${bi(s.why.sq, s.why.en)}</p>` : ""}
+  ${s.links?.length ? `<h2>${bi("Ku ta gjeni", "Where to find it")}</h2><ul class="src-bio-links">${s.links.map((x) => `<li><a href="${h(x.url)}" rel="noopener">${bi(x.label.sq, x.label.en)}</a></li>`).join("")}</ul>` : ""}
+  ${s.thanks ? `<p class="src-thanks">${bi(s.thanks.sq, s.thanks.en)}</p>` : ""}
+</section>` : ""}
 ${stats ? `<ul class="src-stats src-stats-detail">${stats}</ul>` : ""}
 ${s.quote ? `<section class="card src-quote-card"><blockquote class="src-quote" lang="sq">${h(s.quote.text)}</blockquote><p><b>${bi("Sot", "Today")}</b> — <span lang="sq">${h(s.quote.sq)}</span></p><p class="muted">${h(s.quote.en)}</p></section>` : ""}
 ${s.attested ? `<section class="src-section">

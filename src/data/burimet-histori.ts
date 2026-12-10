@@ -4,6 +4,7 @@
  * `ref` is the title of the source's entry in the licence list of scripts/build-site.ts.
  */
 import type { SourceId } from "./sources.js";
+import { AUTHOR_NOTES } from "./burimet-autoret.js";
 
 export type SourceKind = "book" | "study" | "digital" | "ours";
 
@@ -26,6 +27,12 @@ export interface SourceStory {
   about: { sq: string; en: string };
   /** a short biography of the author, only when certain */
   bio?: { sq: string; en: string };
+  /** why the work matters for the language (checked facts only) */
+  why?: { sq: string; en: string };
+  /** our thanks to the author, shown under the biography */
+  thanks?: { sq: string; en: string };
+  /** links where readers can find the author and the work */
+  links?: { label: { sq: string; en: string }; url: string }[];
   /** an old text quoted as written, with today's wording */
   quote?: { text: string; sq: string; en: string };
   /** words as they were written, with the meaning given there and today's word */
@@ -229,7 +236,24 @@ export const SOURCE_STORIES: SourceStory[] = [
   { slug: "molise-arberesh", ref: "Vocabolario polinomico e sociale italiano-arbëresh delle varietà molisane", ids: ["molise-arberesh"], kind: "study", title: "Vocabolario polinomico italiano-arbëresh", author: "Mnamon",
     about: { sq: "Fjalor i arbërishtes së fshatrave të Molizes.", en: "A dictionary of the Arbëresh of the villages of Molise." } },
   { slug: "massaro-2010", ref: "Mario Massaro, Fjalor krahasues i të folmeve arbëreshe të Kazallveqit dhe të Qeftit", ids: ["massaro-2010"], kind: "study", title: "Fjalor krahasues i të folmeve arbëreshe të Kazallveqit dhe të Qeftit", author: "Mario Massaro",
-    about: { sq: "Fjalët arbëreshe të Qeftit dhe të Kazallveqit në Pulja, të mbledhura nga Mario Massaro dhe të përdorura me lejen e tij.", en: "The Arbëresh words of Chieuti and Casalvecchio di Puglia in Apulia, collected by Mario Massaro and used with his permission." } },
+    about: { sq: "Fjalët arbëreshe të Qeftit dhe të Kazallveqit në Pulja, të mbledhura nga Mario Massaro dhe të përdorura me lejen e tij.", en: "The Arbëresh words of Chieuti and Casalvecchio di Puglia in Apulia, collected by Mario Massaro and used with his permission." },
+    bio: {
+      sq: "Mario Massaro është studiues i së folmes arbëreshe të Pulias. Ai mblodhi vetë, fjalë pas fjale, të folmet e Kazallveqit (Casalvecchio di Puglia) dhe të Qeftit (Chieuti), dy fshatra arbëreshe në provincën e Foxhas. Fjalori i tij doli së pari italisht, me titullin «Dizionario comparato delle parlate arbëreshe di Casalvecchio e Chieuti» (Apricena, Malatesta, 2010, 318 faqe), dhe më pas shqip nga QSPA në Tiranë. Është edhe një nga kuratorët e librit «Gli Arbëreshë di Casalvecchio» (2016), bashkë me Giovanna Fratta dhe Rosa Ferrucci.",
+      en: "Mario Massaro is a scholar of the Arbëresh speech of Apulia. He collected, word by word, the speech of Casalvecchio di Puglia (Kazallveqi) and Chieuti (Qefti), two Arbëresh villages in the province of Foggia. His dictionary first appeared in Italian as «Dizionario comparato delle parlate arbëreshe di Casalvecchio e Chieuti» (Apricena, Malatesta, 2010, 318 pages), and later in Albanian from QSPA in Tirana. He is also one of the editors of the book «Gli Arbëreshë di Casalvecchio» (2016), with Giovanna Fratta and Rosa Ferrucci.",
+    },
+    why: {
+      sq: "Arbërishtja e Italisë është gjuhë në rrezik dhe çdo brez e flet më pak. Fjalori i Massaros vë krah për krah dy të folme fqinje, kështu që shihet se si i njëjti send thuhet ndryshe në dy fshatra që ndodhen vetëm disa kilometra larg njëri-tjetrit. Pa këtë punë, shumë nga këto fjalë do të mbeteshin vetëm në kujtesën e të moshuarve. Sot fjalori përdoret si tekst në kurset e arbërishtes në Qefti.",
+      en: "The Arbëresh of Italy is an endangered language, and each generation speaks it less. Massaro's dictionary sets two neighbouring speeches side by side, so one can see how the same thing is said differently in two villages only a few kilometres apart. Without this work, many of these words would live only in the memory of the elderly. Today the dictionary is used as a textbook in the Arbëresh courses in Chieuti.",
+    },
+    thanks: {
+      sq: "Falënderojmë Mario Massaron për lejen që na dha t'i sjellim këtu fjalët e Qeftit dhe të Kazallveqit dhe për vitet e punës që i ruajtën ato.",
+      en: "We thank Mario Massaro for allowing us to bring the words of Chieuti and Casalvecchio here, and for the years of work that preserved them.",
+    },
+    links: [
+      { label: { sq: "Fjalori i plotë, për t'u shfletuar", en: "The full dictionary, to browse" }, url: "https://heyzine.com/flip-book/493fcc165b.html" },
+      { label: { sq: "Botimi italisht në katalogun e Bibliotekës Kombëtare të Firences", en: "The Italian edition in the catalogue of the National Library of Florence" }, url: "https://opac.bncf.firenze.sbn.it/Record/PAL0229098" },
+      { label: { sq: "Kursi i arbërishtes në Qefti", en: "The Arbëresh course in Chieuti" }, url: "https://minoranzelinguistiche.fg.it/corsi/chieuti-corso-di-lingua-arbereshe/" },
+    ] },
   { slug: "fjalor-arberesh", ref: "Dizionario Arbëreshë-Italiano", ids: ["fjalor-arberesh"], kind: "study", title: "Dizionario Arbëreshë-Italiano", author: "Roberto Basile",
     about: { sq: "Fjalor i hapur në internet me fjalët e Horës së Arbëreshëvet dhe të Ururit.", en: "An open online dictionary with the words of Piana degli Albanesi and Ururi." } },
   { slug: "arvanitika-living", ref: "Arvanitika Living Dictionary", ids: ["arvanitika-living"], kind: "study", title: "Arvanitika Living Dictionary", author: "Living Dictionaries",
@@ -271,3 +295,9 @@ export const SOURCE_STORIES: SourceStory[] = [
   { slug: "rregull-gege", ref: "Forma të rregullta gege", ids: ["rregull-gege"], kind: "ours", title: "Forma të rregullta gege", author: "FjaloriShqip",
     about: { sq: "Forma gege në -ue dhe -uem të ndërtuara me rregull nga foljet në -oj, secila e shënuar si e tillë.", en: "Gheg forms in -ue and -uem built by rule from verbs in -oj, each marked as such." } },
 ];
+
+// the "about the author" box: biography, why the work matters, links and thanks (src/data/burimet-autoret.ts)
+for (const s of SOURCE_STORIES) {
+  const n = AUTHOR_NOTES[s.slug];
+  if (n) Object.assign(s, Object.fromEntries(Object.entries(n).filter(([, v]) => v !== undefined)));
+}
