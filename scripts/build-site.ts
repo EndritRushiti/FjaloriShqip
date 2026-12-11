@@ -306,11 +306,14 @@ function isFunctionWord(x: Word): boolean {
   const fn = /^(Lidhëz|Parafjalë|Pjesëz|Nyje|Përemër|Fjalë me shumë përdorime)/;
   if (fn.test(x.description?.text ?? "") || fn.test(sqBody(x))) return true;
   const ps = x.entries.map((e) => e.pos).filter((p) => p !== "other");
+  // a form of a grammar word is one too: çer is "Trajtë tjetër e fjalës «çfarë»", -o of «o»
+  const formOf = (x.description?.text ?? "").match(/^(?:Formë|Trajtë)[^«.]*«([^»]+)»/)?.[1];
+  if (formOf && GRAMMAR_WORDS.has(formOf)) return true;
   return GRAMMAR_WORDS.has(x.word) || (ps.length > 0 && ps.every((p) => FUNCTION_POS.has(p)));
 }
 /** Grammar words whose descriptions now say what they do in plain words ("Bashkon dy fjalë…") instead of "Lidhëz…",
  *  so the label test above no longer sees them. para and mu are left out on purpose: para "të hollat" links with money words, mu with pikërisht. */
-const GRAMMAR_WORDS = new Set("në dhe nga për me që duke se te edhe do pas ose prej mbi deri pa apo kundër nën ja ndonëse a ngaqë përderisa përveçse u".split(" "));
+const GRAMMAR_WORDS = new Set("në dhe nga për me që duke se te edhe do pas ose prej mbi deri pa apo kundër nën ja ndonëse a ngaqë përderisa përveçse u të e së ky siç nuk por tij cila cili ajo tyre kjo saj kush pasi këto ndërsa ynë nëse mos sepse im as juaj megjithatë çfarë kurse le këta megjithëse yt dot jonë meqenëse meqë vallë i o".split(" "));
 
 type SameMeaning = { word: string; how: "listed" | "same" | "also" | "other" };
 function sameMeaning(w: Word): SameMeaning[] {

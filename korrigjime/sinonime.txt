@@ -8,3 +8,4 @@ nipash | nip
 kedra | cedër             # druri
 gëzim | gaz               # gaz = gëzim, hare
 lejoj | lë                # lë = lejoj (e lë të hyjë)
+çer | çfarë
