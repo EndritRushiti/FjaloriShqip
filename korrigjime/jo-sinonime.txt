@@ -230,3 +230,7 @@ asnjë | asfarëgjë
 asnjë | farësendi
 asnjë | kurrfarësend
 asnjë | kurrnjisend
+# 2026-12-11
+copë | stok
+pas | përtej
+pas | matanë

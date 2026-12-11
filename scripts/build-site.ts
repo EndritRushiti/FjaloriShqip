@@ -306,8 +306,11 @@ function isFunctionWord(x: Word): boolean {
   const fn = /^(Lidhëz|Parafjalë|Pjesëz|Nyje|Përemër|Fjalë me shumë përdorime)/;
   if (fn.test(x.description?.text ?? "") || fn.test(sqBody(x))) return true;
   const ps = x.entries.map((e) => e.pos).filter((p) => p !== "other");
-  return ps.length > 0 && ps.every((p) => FUNCTION_POS.has(p));
+  return GRAMMAR_WORDS.has(x.word) || (ps.length > 0 && ps.every((p) => FUNCTION_POS.has(p)));
 }
+/** Grammar words whose descriptions now say what they do in plain words ("Bashkon dy fjalë…") instead of "Lidhëz…",
+ *  so the label test above no longer sees them. para and mu are left out on purpose: para "të hollat" links with money words, mu with pikërisht. */
+const GRAMMAR_WORDS = new Set("në dhe nga për me që duke se te edhe do pas ose prej mbi deri pa apo kundër nën ja ndonëse a ngaqë përderisa përveçse u".split(" "));
 
 type SameMeaning = { word: string; how: "listed" | "same" | "also" | "other" };
 function sameMeaning(w: Word): SameMeaning[] {
