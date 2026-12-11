@@ -1,6 +1,6 @@
 # Ku përmendet FjaloriShqip
 
-Përditësuar më 2026-12-10, çdo ditë nga `scripts/permendje.ts`. 41 vende gjithsej. Më të rejat sipër.
+Përditësuar më 2026-12-11, çdo ditë nga `scripts/permendje.ts`. 42 vende gjithsej. Më të rejat sipër.
 
 Burimet: Google Alerts (përfshi postimet në rrjete sociale që gjen Google), Wikipedia, GitHub, Bluesky, Lemmy, Hacker News dhe Cloudflare (faqet që na sjellin vizitorë, kush thërret API-në). Për pjesën tjetër të internetit shihni raportin «Links» te Google Search Console.
 
@@ -8,11 +8,11 @@ Këtë javë nuk u arrit: GitHub, API (Cloudflare).
 
 ## Rrjete sociale (1)
 
-- [Endrit Rushiti: &quot;Fjalorishqip.org&quot;, si një hapsirë ku fjala standarde rri pranë formave gege ...](https://www.facebook.com/DielliNewspaper/posts/endrit-rushiti-fjalorishqiporg-si-nj%C3%AB-hapsir%C3%AB-ku-fjala-standarde-rri-pran%C3%AB-forma/1617194780449038/) · Google: facebook.com · parë më 2026-12-10
+- [Endrit Rushiti: &quot;Fjalorishqip.org&quot;, si një hapsirë ku fjala standarde rri pranë formave gege ...](https://www.facebook.com/DielliNewspaper/posts/endrit-rushiti-fjalorishqiporg-si-nj%C3%AB-hapsir%C3%AB-ku-fjala-standarde-rri-pran%C3%AB-forma/1617194780449038/) · Google: facebook.com · 2026-12-10 → 2026-12-11
 
 ## Faqe në internet (1)
 
-- [Endrit Rushiti: “Fjalorishqip.org”, si një hapsirë ku fjala standarde rri pranë formave gege ...](https://gazetadielli.com/endrit-rushiti-fjalorishqip-org-si-nje-hapsire-ku-fjala-standarde-rri-prane-formave-gege-toske-arbereshe-dhe-arvanitase/) · Google: gazetadielli.com · parë më 2026-12-10
+- [Endrit Rushiti: “Fjalorishqip.org”, si një hapsirë ku fjala standarde rri pranë formave gege ...](https://gazetadielli.com/endrit-rushiti-fjalorishqip-org-si-nje-hapsire-ku-fjala-standarde-rri-prane-formave-gege-toske-arbereshe-dhe-arvanitase/) · Google: gazetadielli.com · 2026-12-10 → 2026-12-11
 
 ## GitHub (23)
 
@@ -42,24 +42,25 @@ Këtë javë nuk u arrit: GitHub, API (Cloudflare).
 
 ## Faqe që na sjellin vizitorë (15)
 
-- [www.tiktok.com](https://www.tiktok.com/) · www.tiktok.com · 1 · parë më 2026-12-10
-- [chatgpt.com](https://chatgpt.com/) · chatgpt.com · 5 · 2026-12-08 → 2026-12-10
-- [instagram.com](https://instagram.com/) · instagram.com · 1 · 2026-12-03 → 2026-12-10
-- [l.facebook.com](https://l.facebook.com/) · l.facebook.com · 13 · 2026-11-30 → 2026-12-10
+- [www.tiktok.com](https://www.tiktok.com/) · www.tiktok.com · 1 · 2026-12-10 → 2026-12-11
+- [chatgpt.com](https://chatgpt.com/) · chatgpt.com · 6 · 2026-12-08 → 2026-12-11
+- [instagram.com](https://instagram.com/) · instagram.com · 1 · 2026-12-03 → 2026-12-11
+- [l.facebook.com](https://l.facebook.com/) · l.facebook.com · 14 · 2026-11-30 → 2026-12-11
 - [com.linkedin.android](https://com.linkedin.android/) · com.linkedin.android · 2 · 2026-11-29 → 2026-12-09
-- [en.wiktionary.org](https://en.wiktionary.org/) · en.wiktionary.org · 5 · 2026-11-29 → 2026-12-10
-- [facebook.com](https://facebook.com/) · facebook.com · 38 · 2026-11-29 → 2026-12-10
+- [en.wiktionary.org](https://en.wiktionary.org/) · en.wiktionary.org · 5 · 2026-11-29 → 2026-12-11
+- [facebook.com](https://facebook.com/) · facebook.com · 34 · 2026-11-29 → 2026-12-11
 - [github.com](https://github.com/) · github.com · 1 · 2026-11-29 → 2026-12-05
-- [l.instagram.com](https://l.instagram.com/) · l.instagram.com · 229 · 2026-11-29 → 2026-12-10
-- [lm.facebook.com](https://lm.facebook.com/) · lm.facebook.com · 41 · 2026-11-29 → 2026-12-10
+- [l.instagram.com](https://l.instagram.com/) · l.instagram.com · 295 · 2026-11-29 → 2026-12-11
+- [lm.facebook.com](https://lm.facebook.com/) · lm.facebook.com · 42 · 2026-11-29 → 2026-12-11
 - [lnkd.in](https://lnkd.in/) · lnkd.in · 1 · 2026-11-29 → 2026-12-05
-- [m.facebook.com](https://m.facebook.com/) · m.facebook.com · 45 · 2026-11-29 → 2026-12-10
-- [www.facebook.com](https://www.facebook.com/) · www.facebook.com · 13 · 2026-11-29 → 2026-12-10
+- [m.facebook.com](https://m.facebook.com/) · m.facebook.com · 47 · 2026-11-29 → 2026-12-11
+- [www.facebook.com](https://www.facebook.com/) · www.facebook.com · 15 · 2026-11-29 → 2026-12-11
 - [www.linkedin.com](https://www.linkedin.com/) · www.linkedin.com · 1 · 2026-11-29 → 2026-12-09
-- [yep.com](https://yep.com/) · yep.com · 1 · 2026-11-29 → 2026-12-10
+- [yep.com](https://yep.com/) · yep.com · 1 · 2026-11-29 → 2026-12-11
 
-## Për t'u kontrolluar (1)
+## Për t'u kontrolluar (2)
 
 Përmendin emrin «fjalorishqip» (p.sh. si hashtag), por jo adresën fjalorishqip.org. Nuk dërgohen me email. Ato që s'kanë lidhje shtohen te permendje/injoro.txt.
 
+- [Cdo dialekt #fjalorishqip - YouTube](https://www.youtube.com/shorts/ZoZq3Wb-iGc) · Google: youtube.com · parë më 2026-12-11
 - [FjaloriShqip — fjalori gjithëdialektor i shqipes (pa pagesë) | TikTok](https://www.tiktok.com/@endro0o/video/7715100364864900358) · Google: tiktok.com · parë më 2026-12-07
