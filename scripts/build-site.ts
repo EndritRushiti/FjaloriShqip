@@ -1265,13 +1265,30 @@ function dialectSentence(forms: { form: string; dialect: Dialect }[]): string {
 }
 
 /** One plain line under the meaning: the dialect forms as links, in the page itself (the full card and map load later). */
+/**
+ * A dialect form spelled like a different standard word: arbërisht «mënd» means mund, while standard «mënd» is
+ * another word. Returns that standard word and the start of its meaning, or undefined when the two are one word
+ * (a variant, or one description names the other).
+ */
+function homographOf(w: Word, form: string): { word: string; meaning: string } | undefined {
+  const o = byWord.get(form);
+  if (!o || o === w || o.unverified || o.dialectOnly?.length || o.variantOf?.length || !o.description) return undefined;
+  const first = (t: string) => t.replace(/^(Formë|Trajtë|Fjalë)[^«.]*(«[^»]+»)?[^.]*?\.\s*/, "").split(/\.\s+/)[0];
+  const names = (t: string, x: string) => new RegExp(`(^|[^a-zçë])${x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-zçë]|$)`, "i").test(t);
+  if (names(first(o.description.text), w.word) || names(first(w.description?.text ?? ""), o.word)) return undefined;
+  const m = first(o.description.text).replace(/\.$/, "").split(/,|\(/)[0].trim();
+  return { word: o.word, meaning: m.split(/\s+/).length > 5 ? m.split(/\s+/).slice(0, 5).join(" ") + "…" : m.charAt(0).toLowerCase() + m.slice(1) };
+}
 function dialectLine(w: Word): string {
   const forms = dialectForms(w).slice(0, 8);
   if (!forms.length) return "";
   const chip = (x: { form: string; dialect: Dialect; place?: string }) => {
-    const name = byWord.has(x.form) ? `<a href="${wordUrl(x.form)}" lang="sq">${h(x.form)}</a>` : `<span lang="sq">${h(x.form)}</span>`;
+    const other = homographOf(w, x.form);
+    // a form spelled like another standard word does not link there: arbërisht «mënd» is mund, not the standard «mënd»
+    const name = byWord.has(x.form) && !other ? `<a href="${wordUrl(x.form)}" lang="sq">${h(x.form)}</a>` : `<span lang="sq">${h(x.form)}</span>`;
     const where = [bi(DIALECT_ADV[x.dialect][0], DIALECT_ADV[x.dialect][1]), x.place ? h(PLACES[x.place]?.name ?? x.place) : ""].filter(Boolean).join(", ");
-    return `<span class="dl-form"><span class="dialect-dot ${x.dialect}" aria-hidden="true"></span>${name} <small>${where}</small></span>`;
+    const note = other ? ` <small class="homo-note">${biHtml(`(ndryshe nga <a href="${wordUrl(other.word)}" lang="sq">${h(other.word)}</a> i standardit, ${h(other.meaning)})`, `(not standard <a href="${wordUrl(other.word)}" lang="sq">${h(other.word)}</a>, ${h(other.meaning)})`)}</small>` : "";
+    return `<span class="dl-form"><span class="dialect-dot ${x.dialect}" aria-hidden="true"></span>${name} <small>${where}</small>${note}</span>`;
   };
   return `<p class="dialect-line"><b>${bi("Në dialekte", "In the dialects")}</b> ${forms.map(chip).join(" ")}</p>`;
 }

@@ -1195,6 +1195,20 @@ function addHunspell(d: Deduper, dic: Set<string>): number {
   }
   console.log(`spelling: ${marked} forms without stress marks, ${droppedForms} forms in another script or with notes dropped, ${droppedNotes} synonym notes taken out of the examples`);
 
+  // korrigjime/jo-forma.txt: "word | form | dialect" (dialect optional): a source listed the form under the wrong word
+  // (prej under pres, vithe under pas). The form leaves that word only, and stays a word of its own.
+  let wrongForms = 0;
+  for (const raw of readWordList("jo-forma.txt")) {
+    const [word, form, dialect] = raw.split("|").map((x) => x.trim());
+    const w = words.get(word);
+    if (!w?.dialects || !form) continue;
+    const before = w.dialects.length;
+    w.dialects = w.dialects.filter((d) => !(d.form === form && (!dialect || d.dialect === dialect)));
+    wrongForms += before - w.dialects.length;
+    if (!w.dialects.length) delete w.dialects;
+  }
+  console.log(`corrections: ${wrongForms} dialect forms taken off the wrong word (korrigjime/jo-forma.txt)`);
+
   const list = [...words.values()].sort((a, b) => compareSq(a.word, b.word));
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, "fjalori.json"), JSON.stringify(list));

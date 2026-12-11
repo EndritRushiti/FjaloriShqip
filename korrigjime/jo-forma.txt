@@ -1,0 +1,115 @@
+# Forma dialektore që një burim i vuri te fjala e gabuar: forma hiqet vetëm nga ajo fjalë dhe mbetet fjalë më vete.
+# Dialect forms a source put under the wrong word: the form leaves that word only and stays a word of its own.
+# Formati / format:   fjala | forma | dialekti (gheg, tosk, arberesh, arvanitika; bosh = të gjithë)   (pas # arsyeja)
+
+# 2026-12-11: forma që janë fjalë tjetër standarde me kuptim tjetër, të rishikuara nga redaktori
+ap | jap | tosk   # en-wiktionary: Ia kaloj diçka dikujt
+ka | nga | tosk   # en-wiktionary: Parafjalë që tregon prejardhjen a drejtimin, si 
+ka | na | gheg   # en-wiktionary: Trajta e shkurtër e përemrit ne, si te «na thua
+ka | na | tosk   # en-wiktionary: Trajta e shkurtër e përemrit ne, si te «na thua
+ka | kah | gheg   # en-wiktionary: Nga, drejt (në gegërisht e në gjuhën e folur)
+pas | vithe | arberesh   # meyer-1891: Pjesa e pasme e kalit ose e trupit
+mbi | pi | gheg   # gazulli-1942: Fus lëng në gojë dhe e gëlltis
+burim | jaz | gheg   # gazulli-1942: Kanal mulliri, ku rrjedh uji që vë në lëvizje 
+krye | kokë | tosk   # en-wiktionary: Pjesa e sipërme e trupit ku ndodhen truri, sytë 
+vlerë | prej | arberesh   # meyer-1891: Parafjalë që tregon prejardhjen a lëndën, si t
+ja | njolla | arberesh   # meyer-1891: Njollat (shumësi i njollë), shenja ndotjeje a ng
+grek | shqa | arvanitika   # meyer-1891: Bullgar, sllav i jugut
+ndihmoj | dimoj | tosk   # studime-dialektore: Tymos
+çfarë | xhit | gheg   # studime-dialektore: Lloj shpendi
+mendim | kufi | arberesh   # meyer-1891: Vija që ndan dy shtete, dy toka ose dy vende
+baba | ta | arberesh   # meyer-1891: Trajta e bashkuar e të me e, si te «ta jap», «
+radhë | rrunë | gheg   # gazulli-1942: Qengj femër njëvjeçar
+ngjyrë | gjir | tosk   # studime-dialektore: Vorbull, gjer (kafshë)
+këmbë | lekë | arberesh   # meyer-1891: Maja e kokës
+këmbë | lekë | arvanitika   # meyer-1891: Maja e kokës
+pyes | ves | gheg   # en-wiktionary: Zakon i keq që njeriu e ka të vështirë ta lër
+lëndë | loçkë | arberesh   # studime-arberesh: Bebja e syrit, i dashur
+pasuri | patël | tosk   # studime-dialektore: Guaskë e vogël shkëmbinjsh
+majë | moj | gheg   # en-wiktionary: Fjalë thirrjeje për një grua (moj motër!)
+lende | lëndë | tosk   # en-wiktionary: Materia nga e cila bëhet diçka
+gojë | gjoj | gheg   # studime-dialektore: Trajtë krahinore e foljes «dëgjoj»
+mên | mend | tosk   # en-wiktionary: Mendje, edhe, mbaj mend
+copë | stok | arberesh   # meyer-1891: Rezervë mallrash
+copë | tokë | arberesh   # meyer-1891: Planeti ynë ose sipërfaqja mbi të cilën ecim
+sipër | cipër | gheg   # en-wiktionary: Veshvogël
+çaj | shaj | gheg   # en-wiktionary: Fyej me fjalë
+pasqyrë | hokë | gheg   # studime-dialektore: Shaka
+bujqësi | bulçi | gheg   # jungg-1895: Faqe
+fshatar | dardhan | arberesh   # meyer-1891: Pjesëtar i fisit ilir të dardanëve
+kryq | krik | arvanitika   # meyer-1891: Pajisje për të ngritur makinën
+sup | mushk | arberesh   # meyer-1891: Mashkulli i mushkës
+ndez | fundos | arvanitika   # meyer-1891: Çoj në fund të ujit
+uri | ur | arberesh   # meyer-1891: Copë druri që digjet pa flakë
+pushkë | duf | arberesh   # meyer-1891: Zemërim, inat
+shpinë | cik | arvanitika   # meyer-1891: Buzë, majë, kufi
+stuhi | trupë | arberesh   # meyer-1891: Grup aktorësh, këngëtarësh a valltarësh që p
+umb | hum | gheg   # en-wiktionary: Det i trazuar
+umb | humb | gheg   # en-wiktionary: Nuk e kam më diçka, ose nuk e gjej
+lang | lëng | tosk   # en-wiktionary: Lëndë e rrjedhshme
+errësirë | shtypkë | gheg   # studime-dialektore: Qoshe, kënd druri
+binjak | binar | arvanitika   # meyer-1891: Që përbëhet nga dy pjesë a dy shifra (sistemi 
+vegël | dërti | arvanitika   # meyer-1891: Admirim, respekt
+jehonë | ah | arvanitika   # meyer-1891: Pemë pylli me lëvore gri të lëmuar
+jehonë | jonë | arberesh   # meyer-1891: Përemër pronor i vetës së parë shumës (shtë
+bredh | bre | gheg   # en-wiktionary: Fjalë thirrjeje ose habie
+sëmur | gatem | arvanitika   # studime-arberesh: Bëhem gati
+avull | ahtë | arberesh   # meyer-1891: Prej ahu
+qep | qepë | tosk   # en-wiktionary: Bimë me kokë që përdoret në gatim dhe të bë
+gërmadhë | shollë | arberesh   # meyer-1891: Pjesa poshtë e këpucës
+hallë | babë | arvanitika   # meyer-1891: Burri në raport me fëmijët e tij
+mjegull | kath | arvanitika   # meyer-1891: Kokërr në sy
+bishë | frushkull | arberesh   # meyer-1891: Fishkëllimë
+budalla | quk | arberesh   # meyer-1891: Qukas, sqepos, shpoj
+akrep | curk | tosk   # studime-dialektore: Pikon, bie pika-pika
+fuçi | lëmë | arberesh   # meyer-1891: Vend i rrafshët ku shiret drithi
+zëvendësim | edhe | arberesh   # meyer-1891: Lidhëz që shton diçka, si te «edhe unë»
+grumbull | curmë | arvanitika   # meyer-1891: Me veshë të vegjël
+fole | leqe | arberesh   # meyer-1891: Kërci
+arnë | arrë | arberesh   # meyer-1891: Pemë me fruta me lëvozhgë të fortë
+mjerë | mjel | arberesh   # meyer-1891: Nxjerr qumësht nga lopa a delja
+supë | gjer | arberesh   # meyer-1891: Deri (gjer në mbrëmje)
+kukudh | kukull | tosk   # en-wiktionary: Lodër me pamje njeriu
+zagar | zar | gheg   # en-wiktionary: Kubi i lojës me pika
+gjarpër | tokës | gheg   # gazulli-1942: Ai që grin mishin
+rrudhë | rremb | tosk   # dozon-1879: Rrëmbej
+shuplakë | bacë | arvanitika   # meyer-1891: Fjalë nderimi për një burrë të moshuar
+plep | vrikë | arberesh   # meyer-1891: Shkurre bregdetare
+gungë | cungë | arvanitika   # meyer-1891: Dele a dhi bishtprerë
+kosh | gozhdar | gheg   # studime-dialektore: Ai që bën gozhdë
+llum | trop | gheg   # gazulli-1942: Figurë stilistike me kuptim të figurshëm
+karotë | rozë | arvanitika   # meyer-1891: Me ngjyrë të kuqe të çelët, si e trëndafilit
+tjetërsoj | tjetrazi | gheg   # ndreca-1972: Ndryshe
+shtypëse | tinë | arberesh   # meyer-1891: Fuçi e madhe vere
+thi | thaj | gheg   # en-wiktionary: Bëj të thatë diçka që është e lagur
+kësulë | qezë | arberesh   # meyer-1891: Lopatë e furrës, dërrasë për brumë
+ngathët | gogë | arvanitika   # meyer-1891: Vlleh, arumun
+puçërr | kukull | arvanitika   # meyer-1891: Lodër me pamje njeriu
+breshër | breshk | gheg   # en-wiktionary: Breshkë mashkull
+qyp | qipi | tosk   # studime-dialektore: Grumbull
+urth | karabush | arvanitika   # meyer-1891: Kërcell lulesh, kocan
+krehër | shkrif | arvanitika   # meyer-1891: Thërrmoj dheun
+krasit | harr | tosk   # dozon-1879: Pastroj nga barërat
+bagëm | balë | gheg   # en-wiktionary: Njollë e bardhë në ballë
+zdrukthëtar | landar | gheg   # ndreca-1972: Lloj rrushi i zi
+korp | korb | tosk   # en-wiktionary: Zog i madh i zi
+murrlan | murrë | tosk   # en-wiktionary: Lopë e murrme
+dënes | lak | arberesh   # meyer-1891: Nyjë rrëshqitëse
+melhem | alem | arberesh   # meyer-1891: Botë, njerëzia
+pisllëk | bigorr | gheg   # studime-dialektore: Gur i lehtë me vrima, tuf
+mburravec | punëmadh | gheg   # gazulli-1942: Me shumë punë
+ilqe | prrar | arvanitika   # meyer-1891: Bimë me gjemba, prrall
+ngrohem | grohem | tosk   # leake-1814: Zukat
+ngjirje | brengë | arvanitika   # meyer-1891: Hidhërim i thellë, mërzi e shqetësim në shpir
+bërshen | bërshê | gheg   # en-wiktionary: Dëllinjë
+skamës | skamnor | gheg   # ndreca-1972: Shoku i bankës në shkollë
+e martë | mare | arberesh   # meyer-1891: Shkurre me fruta të kuqe të rrumbullakëta
+e martë | mare | arvanitika   # meyer-1891: Shkurre me fruta të kuqe të rrumbullakëta
+mblatoj | blatoj | gheg   # ndreca-1972: Kushtoj, jap si dhuratë a si fli
+parëlindje | paralindje | gheg   # bashkimi-1908: Para lindjes
+duke | te | gheg   # en-wiktionary: Parafjalë që tregon vendin a drejtimin, si te «
+kë | ka | gheg   # en-wiktionary: Edhe ndodhet, gjendet (ka njerëz)
+pres | prej | gheg   # en-wiktionary: Parafjalë që tregon prejardhjen a lëndën, si t
+quar | kur | gheg   # en-wiktionary: Ndajfolje pyetëse për kohën, si te «kur vjen?�
+deri | dej | gheg   # en-wiktionary: Pasnesër, dita pas së nesërmes
+unë | uth | arberesh   # en-wiktionary: Urth stomaku
