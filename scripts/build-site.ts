@@ -731,12 +731,15 @@ function expressionsCard(w: Word): string {
  */
 const lidhje = new Map<string, Record<string, string>>();
 /** The place in a word page where app.js puts the word family card and the map, kept for the shared file. */
-/** Words whose family card has its own dialect rows: their page leaves out the "Në dialekte" line at the top. */
+/** The words each family card shows: the "Në dialekte" line at the top of the page leaves those out, so no form shows twice. */
+const cardWords = new Map<string, Set<string>>();
+/** Words whose family card has its own dialect rows: the line at the top is left out altogether, the card shows the dialects. */
 const cardHasDialects = new Set<string>();
 function relatedSlot(w: Word): string {
   const id = lidhjeShard(w.word);
   const family = sameMeaningCard(w);
   if (family.includes("dialect-dot")) cardHasDialects.add(w.word);
+  cardWords.set(w.word, new Set([...family.matchAll(/<span class="w"[^>]*>([^<]+)<\/span>/g)].map((m) => m[1].replace(/&#39;/g, "'").replace(/&amp;/g, "&"))));
   const cards = `${family}${mapCard(w)}`.trim();
   if (cards) (lidhje.get(id) ?? lidhje.set(id, {}).get(id)!)[w.word] = tidyPage(cards);
   return `<div class="te-lidhura" data-lidhje="${url(`/lidhje/${id}.json`)}" data-fjala="${h(w.word)}"></div>`;
@@ -847,7 +850,7 @@ ${breadcrumbs([[t("home"), url("/")], [`${t("letter")} ${h(letter.toUpperCase())
       ${w.description ? descHtml(w.description.text) : ""}${sourcesLine(w)}
       ${firstGloss ? `<p class="word-summary" lang="en"><span class="lang-badge">EN</span>${approx ? `<span class="approx">≈ ${bi("i përafërt", "approximate")}</span>` : ""} ${enSummary(w, firstGloss)}</p>` : mainWord ? `<p class="word-summary" lang="en"><span class="lang-badge">EN</span> ${h(mainGloss.replace(/[“”]/g, ""))} <span class="muted small">(${bi("si", "as")} <a href="${wordUrl(mainWord.word)}" lang="sq">${h(mainWord.word)}</a>)</span></p>` : `<p class="word-summary no-english" data-ui="en" lang="en"><span class="lang-badge">EN</span> <i>No English meaning yet — the Albanian description is below.</i></p>`}
       </div>
-      ${cardHasDialects.has(w.word) ? "" : dialectLine(w)}
+      ${dialectLine(w)}
       ${variant}${alsoNote}${partsNote(w)}
       ${reportBox(w)}
     </header>
@@ -1311,7 +1314,9 @@ if (process.env.HOMO_DEBUG) {
   process.exit(0);
 }
 function dialectLine(w: Word): string {
-  const forms = dialectForms(w).slice(0, 8);
+  if (cardHasDialects.has(w.word)) return "";
+  const inCard = cardWords.get(w.word);
+  const forms = dialectForms(w).filter((x) => !inCard?.has(x.form)).slice(0, 8);
   if (!forms.length) return "";
   const chip = (x: { form: string; dialect: Dialect; place?: string }) => {
     const other = homographOf(w, x.form);
