@@ -1298,6 +1298,7 @@ function homographOf(w: Word, form: string): { word: string; meaning: string } |
   const a = stems(first(o.description.text)), b = stems(first(w.description?.text ?? ""));
   if ([...a].some((x) => b.has(x))) return undefined;
   if (closeWords(w).includes(o.word) || closeWords(o).includes(w.word)) return undefined; // robëroj / robnoj "Zë rob"
+  if (editorSame.has(`${w.word}|${o.word}`)) return undefined; // korrigjime/sinonime.txt says they mean the same
   // its meaning in a few words: "Trajtë e foljes kam (…)" says what ka is, so that part is the meaning; "Në disa të
   // folme, miell" leads with where it is said, so that part is dropped
   const pre = o.description.text.match(/^((?:Formë|Trajtë)[^.(«]*(?:«[^»]+»)?[^.(]*)/)?.[1];

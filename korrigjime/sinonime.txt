@@ -22,3 +22,5 @@ shtegtoj | shtegoj
 kullojcë | kullore
 gurmaz | gërlak
 tëpjetë | rëpjetë
+vej | venj
+besimtar | besëtar
