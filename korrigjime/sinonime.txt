@@ -9,3 +9,16 @@ kedra | cedër             # druri
 gëzim | gaz               # gaz = gëzim, hare
 lejoj | lë                # lë = lejoj (e lë të hyjë)
 çer | çfarë
+# 2026-12-11: forma dialektore me të njëjtin kuptim (pa shënimin "ndryshe nga")
+robëroj | robnoj
+arnesar | arnatar
+lavdi | lavdim
+mençur | mendar
+mëzat | muzat
+shpërblestar | shpërblimtar
+zanatçi | zanatli
+kujtohem | kujtonem
+shtegtoj | shtegoj
+kullojcë | kullore
+gurmaz | gërlak
+tëpjetë | rëpjetë

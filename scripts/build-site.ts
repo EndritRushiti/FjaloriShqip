@@ -731,9 +731,13 @@ function expressionsCard(w: Word): string {
  */
 const lidhje = new Map<string, Record<string, string>>();
 /** The place in a word page where app.js puts the word family card and the map, kept for the shared file. */
+/** Words whose family card has its own dialect rows: their page leaves out the "Në dialekte" line at the top. */
+const cardHasDialects = new Set<string>();
 function relatedSlot(w: Word): string {
   const id = lidhjeShard(w.word);
-  const cards = `${sameMeaningCard(w)}${mapCard(w)}`.trim();
+  const family = sameMeaningCard(w);
+  if (family.includes("dialect-dot")) cardHasDialects.add(w.word);
+  const cards = `${family}${mapCard(w)}`.trim();
   if (cards) (lidhje.get(id) ?? lidhje.set(id, {}).get(id)!)[w.word] = tidyPage(cards);
   return `<div class="te-lidhura" data-lidhje="${url(`/lidhje/${id}.json`)}" data-fjala="${h(w.word)}"></div>`;
 }
@@ -827,6 +831,7 @@ function wordPage(w: Word): string {
     </section>`
     : "";
 
+  const related = relatedSlot(w); // first: it tells whether the family card shows the dialects
   const body = `
 ${breadcrumbs([[t("home"), url("/")], [`${t("letter")} ${h(letter.toUpperCase())}`, letterUrl(letter)], [h(w.word), null]])}
 <div class="word-layout">
@@ -842,12 +847,12 @@ ${breadcrumbs([[t("home"), url("/")], [`${t("letter")} ${h(letter.toUpperCase())
       ${w.description ? descHtml(w.description.text) : ""}${sourcesLine(w)}
       ${firstGloss ? `<p class="word-summary" lang="en"><span class="lang-badge">EN</span>${approx ? `<span class="approx">≈ ${bi("i përafërt", "approximate")}</span>` : ""} ${enSummary(w, firstGloss)}</p>` : mainWord ? `<p class="word-summary" lang="en"><span class="lang-badge">EN</span> ${h(mainGloss.replace(/[“”]/g, ""))} <span class="muted small">(${bi("si", "as")} <a href="${wordUrl(mainWord.word)}" lang="sq">${h(mainWord.word)}</a>)</span></p>` : `<p class="word-summary no-english" data-ui="en" lang="en"><span class="lang-badge">EN</span> <i>No English meaning yet — the Albanian description is below.</i></p>`}
       </div>
-      ${dialectLine(w)}
+      ${cardHasDialects.has(w.word) ? "" : dialectLine(w)}
       ${variant}${alsoNote}${partsNote(w)}
       ${reportBox(w)}
     </header>
     ${unverified}
-    ${relatedSlot(w)}
+    ${related}
     ${w.unverified && !approx ? "" : w.entries.filter((e) => !w.unverified || e.senses.length).map(entryHtml).join("")}
     ${borrowed}
     ${examplesCard(w)}
@@ -1276,14 +1281,34 @@ function dialectSentence(forms: { form: string; dialect: Dialect }[]): string {
  * another word. Returns that standard word and the start of its meaning, or undefined when the two are one word
  * (a variant, or one description names the other).
  */
+const HOMO_STOP = new Set("që për një nga dhe ose edhe por mbi nën prej deri jo nuk janë është ishte formë fjalë fjalës trajtë dikujt diçka diçkaje dikush dikë mund bën bëj bëhet zakonisht shumë pak gjë send njeri vend kohë mënyrë tjetër tjetrin përdoret thuhet sidomos cila cili ndaj kur ku si te tek ana pjesa".split(" "));
 function homographOf(w: Word, form: string): { word: string; meaning: string } | undefined {
   const o = byWord.get(form);
   if (!o || o === w || o.unverified || o.dialectOnly?.length || o.variantOf?.length || !o.description) return undefined;
   const first = (t: string) => t.replace(/^(Formë|Trajtë|Fjalë)[^«.]*(«[^»]+»)?[^.]*?\.\s*/, "").split(/\.\s+/)[0];
   const names = (t: string, x: string) => new RegExp(`(^|[^a-zçë])${x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-zçë]|$)`, "i").test(t);
   if (names(first(o.description.text), w.word) || names(first(w.description?.text ?? ""), o.word)) return undefined;
-  const m = first(o.description.text).replace(/\.$/, "").split(/,|\(/)[0].trim();
-  return { word: o.word, meaning: m.split(/\s+/).length > 5 ? m.split(/\s+/).slice(0, 5).join(" ") + "…" : m.charAt(0).toLowerCase() + m.slice(1) };
+  // the other word is itself a form of this one ("Trajtë jo standarde e fjalës «zjarr»"), or the two first meanings share a
+  // content word (hapëse "vegël për të hapur…", hapës "Mjet për të hapur…"; mllef / mlleh "Mëri, zemërim"): same meaning
+  if (new RegExp(`^(Formë|Trajtë)[^«.]*«${w.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}»`).test(o.description.text)) return undefined;
+  const stems = (t: string) => new Set(t.toLowerCase().split(/[^a-zçë]+/).filter((x) => x.length >= 4 && !HOMO_STOP.has(x)).map((x) => x.slice(0, 5)));
+  const a = stems(first(o.description.text)), b = stems(first(w.description?.text ?? ""));
+  if ([...a].some((x) => b.has(x))) return undefined;
+  if (closeWords(w).includes(o.word) || closeWords(o).includes(w.word)) return undefined; // robëroj / robnoj "Zë rob"
+  // its meaning in a few words: "Trajtë e foljes kam (…)" says what ka is, so that part is the meaning; "Në disa të
+  // folme, miell" leads with where it is said, so that part is dropped
+  const pre = o.description.text.match(/^((?:Formë|Trajtë)[^.(«]*(?:«[^»]+»)?[^.(]*)/)?.[1];
+  const m = (pre && /«|e fjalës|e foljes/.test(pre) ? pre.replace(/[«»]/g, "") : first(o.description.text)).replace(/^Në [^,]+, /, "").replace(/\.$/, "").split(/,|\(/)[0].trim();
+  const short = m.split(/\s+/).length > 5 ? m.split(/\s+/).slice(0, 5).join(" ") + "…" : m;
+  return { word: o.word, meaning: short.charAt(0).toLowerCase() + short.slice(1) };
+}
+// HOMO_DEBUG=file.tsv: list every dialect form that gets the "ndryshe nga … i standardit" note, and stop
+if (process.env.HOMO_DEBUG) {
+  const rows: string[] = [];
+  for (const w of words) for (const f of dialectForms(w)) { const o = homographOf(w, f.form); if (o) rows.push([w.word, f.form, f.dialect, o.meaning].join("\t")); }
+  fs.writeFileSync(process.env.HOMO_DEBUG, rows.join("\n"));
+  console.log("homograph notes:", rows.length);
+  process.exit(0);
 }
 function dialectLine(w: Word): string {
   const forms = dialectForms(w).slice(0, 8);
@@ -1543,7 +1568,14 @@ function sameMeaningCard(w: Word): string {
     const srcs = (x: string, d: Dialect) => [...(formSources.get(`${x}|${d}`) ?? [])].filter((s) => s !== "ai").map(sourceShort);
     const where = (x: string, d: Dialect) => [placeOf.get(`${x}|${d}`), ...new Set(srcs(x, d))].filter(Boolean).slice(0, 3).join(" · ");
     const place = (x: string, d: Dialect) => (where(x, d) ? `<small>${h(where(x, d))}</small>` : "");
-    const placed = (d: Dialect) => (x: string) => chip(x, "", false).replace(/<\/(a|span)>$/, `${place(x, d)}</$1>`);
+    // a form spelled like a different standard word (arbërisht «mënd» for mund, standard «mënd» = to suckle) does not link
+    // there and says so, the way the line at the top of the page used to
+    const placed = (d: Dialect) => (x: string) => {
+      const other = homographOf(w, x) ?? (fam.main !== w ? homographOf(fam.main, x) : undefined);
+      if (!other) return chip(x, "", false).replace(/<\/(a|span)>$/, `${place(x, d)}</$1>`);
+      const note = biHtml(`ndryshe nga <a href="${wordUrl(other.word)}" lang="sq">${h(other.word)}</a> i standardit, ${h(other.meaning)}`, `not standard <a href="${wordUrl(other.word)}" lang="sq">${h(other.word)}</a>, ${h(other.meaning)}`);
+      return `<span class="syn-chip"><span class="w" lang="sq">${h(x)}</span>${place(x, d)}<small class="homo-note">${note}</small></span>`;
+    };
     // each dialect's row holds the ways it says the word (des for vdes), then its inflected forms (vdekuna, vdig),
     // each saying which standard form it is (biret: humbet): all in one row per dialect, not repeated in a row of their own
     // a dialect meaning that only repeats the family's meaning (falem = përshëndes on the page of falem) is left out
