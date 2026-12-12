@@ -23,7 +23,7 @@
   "where": "www.tiktok.com",
   "count": 1,
   "firstSeen": "2026-12-10",
-  "lastSeen": "2026-12-11"
+  "lastSeen": "2026-12-12"
  },
  {
   "url": "https://gazetadielli.com/endrit-rushiti-fjalorishqip-org-si-nje-hapsire-ku-fjala-standarde-rri-prane-formave-gege-toske-arbereshe-dhe-arvanitase/",
@@ -38,9 +38,9 @@
   "title": "chatgpt.com",
   "kind": "vizita",
   "where": "chatgpt.com",
-  "count": 6,
+  "count": 7,
   "firstSeen": "2026-12-08",
-  "lastSeen": "2026-12-11"
+  "lastSeen": "2026-12-12"
  },
  {
   "url": "https://www.tiktok.com/@endro0o/video/7715100364864900358",
@@ -144,18 +144,18 @@
   "title": "instagram.com",
   "kind": "vizita",
   "where": "instagram.com",
-  "count": 1,
+  "count": 2,
   "firstSeen": "2026-12-03",
-  "lastSeen": "2026-12-11"
+  "lastSeen": "2026-12-12"
  },
  {
   "url": "https://l.facebook.com/",
   "title": "l.facebook.com",
   "kind": "vizita",
   "where": "l.facebook.com",
-  "count": 14,
+  "count": 13,
   "firstSeen": "2026-11-30",
-  "lastSeen": "2026-12-11"
+  "lastSeen": "2026-12-12"
  },
  {
   "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts",
@@ -267,18 +267,18 @@
   "title": "en.wiktionary.org",
   "kind": "vizita",
   "where": "en.wiktionary.org",
-  "count": 5,
+  "count": 1,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-11"
+  "lastSeen": "2026-12-12"
  },
  {
   "url": "https://facebook.com/",
   "title": "facebook.com",
   "kind": "vizita",
   "where": "facebook.com",
-  "count": 34,
+  "count": 32,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-11"
+  "lastSeen": "2026-12-12"
  },
  {
   "url": "https://github.com/",
@@ -294,18 +294,18 @@
   "title": "l.instagram.com",
   "kind": "vizita",
   "where": "l.instagram.com",
-  "count": 295,
+  "count": 305,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-11"
+  "lastSeen": "2026-12-12"
  },
  {
   "url": "https://lm.facebook.com/",
   "title": "lm.facebook.com",
   "kind": "vizita",
   "where": "lm.facebook.com",
-  "count": 42,
+  "count": 40,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-11"
+  "lastSeen": "2026-12-12"
  },
  {
   "url": "https://lnkd.in/",
@@ -321,18 +321,18 @@
   "title": "m.facebook.com",
   "kind": "vizita",
   "where": "m.facebook.com",
-  "count": 47,
+  "count": 40,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-11"
+  "lastSeen": "2026-12-12"
  },
  {
   "url": "https://www.facebook.com/",
   "title": "www.facebook.com",
   "kind": "vizita",
   "where": "www.facebook.com",
-  "count": 15,
+  "count": 13,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-11"
+  "lastSeen": "2026-12-12"
  },
  {
   "url": "https://www.linkedin.com/",
@@ -350,6 +350,6 @@
   "where": "yep.com",
   "count": 1,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-11"
+  "lastSeen": "2026-12-12"
  }
 ]
