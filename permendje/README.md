@@ -1,10 +1,10 @@
 # Ku përmendet FjaloriShqip
 
-Përditësuar më 2026-12-13, çdo ditë nga `scripts/permendje.ts`. 42 vende gjithsej. Më të rejat sipër.
+Përditësuar më 2026-12-14, çdo ditë nga `scripts/permendje.ts`. 54 vende gjithsej. Më të rejat sipër.
 
 Burimet: Google Alerts (përfshi postimet në rrjete sociale që gjen Google), Wikipedia, GitHub, Bluesky, Lemmy, Hacker News dhe Cloudflare (faqet që na sjellin vizitorë, kush thërret API-në). Për pjesën tjetër të internetit shihni raportin «Links» te Google Search Console.
 
-Këtë javë nuk u arrit: GitHub, API (Cloudflare).
+Këtë javë nuk u arrit: API (Cloudflare).
 
 ## Rrjete sociale (1)
 
@@ -14,8 +14,19 @@ Këtë javë nuk u arrit: GitHub, API (Cloudflare).
 
 - [Endrit Rushiti: “Fjalorishqip.org”, si një hapsirë ku fjala standarde rri pranë formave gege ...](https://gazetadielli.com/endrit-rushiti-fjalorishqip-org-si-nje-hapsire-ku-fjala-standarde-rri-prane-formave-gege-toske-arbereshe-dhe-arvanitase/) · Google: gazetadielli.com · 2026-12-10 → 2026-12-11
 
-## GitHub (23)
+## GitHub (34)
 
+- [sokolgora-sketch/linguistic-decoder: scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts](https://github.com/sokolgora-sketch/linguistic-decoder/blob/d706be5a8d91b82b6548009fad7e70d2da0c8b5c/scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts) · github: kod · parë më 2026-12-14
+- [sokolgora-sketch/linguistic-decoder: src/ui/instrument/sections/currentWordSourceFunctionalSuggestionAdapter.v0_1.ts](https://github.com/sokolgora-sketch/linguistic-decoder/blob/d706be5a8d91b82b6548009fad7e70d2da0c8b5c/src/ui/instrument/sections/currentWordSourceFunctionalSuggestionAdapter.v0_1.ts) · github: kod · parë më 2026-12-14
+- [sokolgora-sketch/linguistic-decoder: src/ui/instrument/sections/FjaloriCrossSourceEvidence.v0_1.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/d706be5a8d91b82b6548009fad7e70d2da0c8b5c/src/ui/instrument/sections/FjaloriCrossSourceEvidence.v0_1.tsx) · github: kod · parë më 2026-12-14
+- [sokolgora-sketch/linguistic-decoder: tests/jest.setup.ts](https://github.com/sokolgora-sketch/linguistic-decoder/blob/d706be5a8d91b82b6548009fad7e70d2da0c8b5c/tests/jest.setup.ts) · github: kod · parë më 2026-12-14
+- [sokolgora-sketch/linguistic-decoder: tests/openInstrument.albanianKaikkiExactLexicalSource.v0_1.spec.ts](https://github.com/sokolgora-sketch/linguistic-decoder/blob/d706be5a8d91b82b6548009fad7e70d2da0c8b5c/tests/openInstrument.albanianKaikkiExactLexicalSource.v0_1.spec.ts) · github: kod · parë më 2026-12-14
+- [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.currentWordSourceFunctionalSuggestion.v0_1.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/d706be5a8d91b82b6548009fad7e70d2da0c8b5c/tests/ui.instrument.currentWordSourceFunctionalSuggestion.v0_1.spec.tsx) · github: kod · parë më 2026-12-14
+- [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.currentWordSymbolicDraft.v0_1.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/d706be5a8d91b82b6548009fad7e70d2da0c8b5c/tests/ui.instrument.currentWordSymbolicDraft.v0_1.spec.tsx) · github: kod · parë më 2026-12-14
+- [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.fjaloriCrossSourceEvidence.v0_1.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/d706be5a8d91b82b6548009fad7e70d2da0c8b5c/tests/ui.instrument.fjaloriCrossSourceEvidence.v0_1.spec.tsx) · github: kod · parë më 2026-12-14
+- [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.instrumentPanel.fjaloriSourceResponse.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/d706be5a8d91b82b6548009fad7e70d2da0c8b5c/tests/ui.instrument.instrumentPanel.fjaloriSourceResponse.spec.tsx) · github: kod · parë më 2026-12-14
+- [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.motivationDiscoveryCard.v0_1.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/d706be5a8d91b82b6548009fad7e70d2da0c8b5c/tests/ui.instrument.motivationDiscoveryCard.v0_1.spec.tsx) · github: kod · parë më 2026-12-14
+- [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.singleWordMotivationWorkbench.v0_1.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/d706be5a8d91b82b6548009fad7e70d2da0c8b5c/tests/ui.instrument.singleWordMotivationWorkbench.v0_1.spec.tsx) · github: kod · parë më 2026-12-14
 - [sokolgora-sketch/linguistic-decoder: scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts](https://github.com/sokolgora-sketch/linguistic-decoder/blob/0906b5b8553692c2e7042b3e200fabea67d667cb/scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts) · github: kod · parë më 2026-12-03
 - [sokolgora-sketch/linguistic-decoder: src/ui/instrument/sections/currentWordSourceFunctionalSuggestionAdapter.v0_1.ts](https://github.com/sokolgora-sketch/linguistic-decoder/blob/0906b5b8553692c2e7042b3e200fabea67d667cb/src/ui/instrument/sections/currentWordSourceFunctionalSuggestionAdapter.v0_1.ts) · github: kod · parë më 2026-12-03
 - [sokolgora-sketch/linguistic-decoder: src/ui/instrument/sections/FjaloriCrossSourceEvidence.v0_1.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/0906b5b8553692c2e7042b3e200fabea67d667cb/src/ui/instrument/sections/FjaloriCrossSourceEvidence.v0_1.tsx) · github: kod · parë më 2026-12-03
@@ -38,29 +49,30 @@ Këtë javë nuk u arrit: GitHub, API (Cloudflare).
 - [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.instrumentPanel.fjaloriSourceResponse.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/tests/ui.instrument.instrumentPanel.fjaloriSourceResponse.spec.tsx) · github: kod · parë më 2026-11-29
 - [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.motivationDiscoveryCard.v0_1.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/tests/ui.instrument.motivationDiscoveryCard.v0_1.spec.tsx) · github: kod · parë më 2026-11-29
 - [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.singleWordMotivationWorkbench.v0_1.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/tests/ui.instrument.singleWordMotivationWorkbench.v0_1.spec.tsx) · github: kod · parë më 2026-11-29
-- [test: isolate synthetic Fjalori lookup from network access](https://github.com/sokolgora-sketch/linguistic-decoder/pull/2268) · github: diskutim · 2026-11-29 → 2026-12-03
+- [test: isolate synthetic Fjalori lookup from network access](https://github.com/sokolgora-sketch/linguistic-decoder/pull/2268) · github: diskutim · 2026-11-29 → 2026-12-14
 
 ## Faqe që na sjellin vizitorë (15)
 
-- [www.tiktok.com](https://www.tiktok.com/) · www.tiktok.com · 1 · 2026-12-10 → 2026-12-13
-- [chatgpt.com](https://chatgpt.com/) · chatgpt.com · 7 · 2026-12-08 → 2026-12-13
-- [instagram.com](https://instagram.com/) · instagram.com · 2 · 2026-12-03 → 2026-12-13
-- [l.facebook.com](https://l.facebook.com/) · l.facebook.com · 11 · 2026-11-30 → 2026-12-13
+- [www.tiktok.com](https://www.tiktok.com/) · www.tiktok.com · 1 · 2026-12-10 → 2026-12-14
+- [chatgpt.com](https://chatgpt.com/) · chatgpt.com · 7 · 2026-12-08 → 2026-12-14
+- [instagram.com](https://instagram.com/) · instagram.com · 2 · 2026-12-03 → 2026-12-14
+- [l.facebook.com](https://l.facebook.com/) · l.facebook.com · 12 · 2026-11-30 → 2026-12-14
 - [com.linkedin.android](https://com.linkedin.android/) · com.linkedin.android · 2 · 2026-11-29 → 2026-12-09
 - [en.wiktionary.org](https://en.wiktionary.org/) · en.wiktionary.org · 1 · 2026-11-29 → 2026-12-13
-- [facebook.com](https://facebook.com/) · facebook.com · 26 · 2026-11-29 → 2026-12-13
+- [facebook.com](https://facebook.com/) · facebook.com · 27 · 2026-11-29 → 2026-12-14
 - [github.com](https://github.com/) · github.com · 1 · 2026-11-29 → 2026-12-05
-- [l.instagram.com](https://l.instagram.com/) · l.instagram.com · 275 · 2026-11-29 → 2026-12-13
-- [lm.facebook.com](https://lm.facebook.com/) · lm.facebook.com · 38 · 2026-11-29 → 2026-12-13
+- [l.instagram.com](https://l.instagram.com/) · l.instagram.com · 289 · 2026-11-29 → 2026-12-14
+- [lm.facebook.com](https://lm.facebook.com/) · lm.facebook.com · 38 · 2026-11-29 → 2026-12-14
 - [lnkd.in](https://lnkd.in/) · lnkd.in · 1 · 2026-11-29 → 2026-12-05
-- [m.facebook.com](https://m.facebook.com/) · m.facebook.com · 32 · 2026-11-29 → 2026-12-13
-- [www.facebook.com](https://www.facebook.com/) · www.facebook.com · 8 · 2026-11-29 → 2026-12-13
+- [m.facebook.com](https://m.facebook.com/) · m.facebook.com · 33 · 2026-11-29 → 2026-12-14
+- [www.facebook.com](https://www.facebook.com/) · www.facebook.com · 20 · 2026-11-29 → 2026-12-14
 - [www.linkedin.com](https://www.linkedin.com/) · www.linkedin.com · 1 · 2026-11-29 → 2026-12-09
-- [yep.com](https://yep.com/) · yep.com · 1 · 2026-11-29 → 2026-12-13
+- [yep.com](https://yep.com/) · yep.com · 1 · 2026-11-29 → 2026-12-14
 
-## Për t'u kontrolluar (2)
+## Për t'u kontrolluar (3)
 
 Përmendin emrin «fjalorishqip» (p.sh. si hashtag), por jo adresën fjalorishqip.org. Nuk dërgohen me email. Ato që s'kanë lidhje shtohen te permendje/injoro.txt.
 
+- [Si i thoni fjales “qumësht” ? #fjalorishqip - YouTube](https://www.youtube.com/shorts/vuPqKA7WcsY) · Google: youtube.com · parë më 2026-12-14
 - [Cdo dialekt #fjalorishqip - YouTube](https://www.youtube.com/shorts/ZoZq3Wb-iGc) · Google: youtube.com · parë më 2026-12-11
 - [FjaloriShqip — fjalori gjithëdialektor i shqipes (pa pagesë) | TikTok](https://www.tiktok.com/@endro0o/video/7715100364864900358) · Google: tiktok.com · parë më 2026-12-07
