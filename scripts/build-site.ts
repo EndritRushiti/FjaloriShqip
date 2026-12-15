@@ -1487,8 +1487,16 @@ function mapCard(w: Word): string {
   }
   // a dialect word's own page (lângcinë, or nênvizoj for nënvizoj): the word itself, in its dialect, where the books place it
   // the family card's dialect forms that are this same word (nênvizoj on the page of nënvizoj)
+  // on the family's main word, also the other dialect words its card lists (Arbëresh jëmë on the map of nënë), so the
+  // map and the card agree; not a form spelled like another word (Tosk nenë, a plant) and not an inflected form (nanën)
+  // only the plain form of another word (jëmë of ëmë), never an inflected one (Gheg bajna of bëj)
+  const cardWord = (form: string) => {
+    if (fam?.main !== main || homographOf(main, form)) return false;
+    const own = byWord.get(byWord.get(form)?.variantOf?.[0]?.word ?? "");
+    return !!own && own !== main && onMapHere(form, own) && !inflectedHere(form, own);
+  };
   for (const [form, ds] of fam?.dialects ?? [])
-    if (onMapHere(form, main)) for (const d of ds) if (!forms.some((y) => y.form === form && y.dialect === d)) forms.push({ form, dialect: d, places: pinsOf(form, d) });
+    if (onMapHere(form, main) || cardWord(form)) for (const d of ds) if (!forms.some((y) => y.form === form && y.dialect === d)) forms.push({ form, dialect: d, places: pinsOf(form, d) });
   for (const x of main === w ? [w] : [main, w])
     for (const d of x.dialectOnly ?? [])
       if ((x === main || onMapHere(x.word, main)) && !forms.some((y) => y.form === x.word && y.dialect === d))
@@ -1840,9 +1848,9 @@ function sourceRefs(): SourceRef[] {
       sq: "Fjalë të rralla e të pasura që mungonin, me klasën e fjalës dhe kuptimin anglisht, përshkrimet shqip janë tonat.", en: "Rare and rich words that were missing, with their word class and English meaning; the Albanian descriptions are our own." },
     { title: "Antonio Busetti, Vocabolario italiano-albanese (1911)", author: "Antonio Busetti", link: "http://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb00133737-8", licence: "Domain publik", licenceUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
       sq: "Forma gege, secila e lidhur me fjalën standarde.", en: "Gheg forms, each linked to its standard word." },
-    { title: "Gustav Weigand, Albanesisch-deutsches Wörterbuch (1914)", author: "Gustav Weigand", link: "http://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb00118331-1", licence: "Domain publik", licenceUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+    { title: "Gustav Weigand, Albanesisch-deutsches Wörterbuch (1914)", author: "Prof. Gustav Weigand", link: "http://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb00118331-1", licence: "Domain publik", licenceUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
       sq: "Forma të lidhura me fjalën standarde.", en: "Forms linked to the standard word." },
-    { title: "Gustav Meyer, Albanesische Studien V (1896)", author: "Gustav Meyer", link: "https://www.digitale-sammlungen.de/view/bsb11837072", licence: "Domain publik", licenceUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+    { title: "Gustav Meyer, Albanesische Studien V (1896)", author: "Prof. Gustav Meyer", link: "https://www.digitale-sammlungen.de/view/bsb11837072", licence: "Domain publik", licenceUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
       sq: "Forma arvanitase, secila e lidhur me fjalën standarde.", en: "Arvanitika forms, each linked to its standard word." },
     { title: "Mikel Ndreca, Fjalor shqip-serbokroatisht (Prishtinë 1972)", author: "Mikel Ndreca", link: "https://archive.org/details/fjalor-shqip-serbokroatisht-albansko-srpskohrvatski-recnik-mikel-ndreca-1972", licence: "Vetëm fjalët", licenceUrl: "https://fjalorishqip.org/rreth/",
       sq: "Vetëm fjalët. Përshkrimet janë tonat.", en: "Headwords only. The descriptions are our own." },
@@ -1858,9 +1866,9 @@ function sourceRefs(): SourceRef[] {
       sq: "Vetëm format arbëreshe të San Marzanos. Përshkrimet janë tonat.", en: "Only the Arbëresh forms of San Marzano. The descriptions are our own." },
     { title: "Vocabolario polinomico e sociale italiano-arbëresh delle varietà molisane", author: "Mnamon", link: "https://www.mnamon.it/vocabolario-polinomico-e-sociale-italiano-arberesh/", licence: "Vetëm fjalët", licenceUrl: "https://fjalorishqip.org/rreth/",
       sq: "Vetëm format arbëreshe të Molizes. Përshkrimet janë tonat.", en: "Only the Arbëresh forms of Molise. The descriptions are our own." },
-    { title: "Mario Massaro, Fjalor krahasues i të folmeve arbëreshe të Kazallveqit dhe të Qeftit (QSPA, Tiranë; botimi i parë italisht 2010)", author: "Mario Massaro", link: "https://heyzine.com/flip-book/493fcc165b.html", licence: "Vetëm fjalët, me lejen e autorit", licenceUrl: "https://fjalorishqip.org/rreth/",
+    { title: "Mario Massaro, Fjalor krahasues i të folmeve arbëreshe të Kazallveqit dhe të Qeftit (QSPA, Tiranë; botimi i parë italisht 2010)", author: "Prof. Mario Massaro", link: "https://heyzine.com/flip-book/493fcc165b.html", licence: "Vetëm fjalët, me lejen e autorit", licenceUrl: "https://fjalorishqip.org/rreth/",
       sq: "Vetëm format arbëreshe të Qeftit dhe të Kazallveqit, me lejen e autorit. Përshkrimet janë tonat.", en: "Only the Arbëresh forms of Chieuti and Casalvecchio di Puglia, with the author's permission. The descriptions are our own." },
-    { title: "Gjorgji Bufli dhe Luciano Rocchi, A Historical-Etymological Dictionary of Turkisms in Albanian, 1555-1954 (Trieste 2021)", author: "Gjorgji Bufli, Luciano Rocchi", link: "https://archive.org/details/tuchisms", licence: "Vetëm fjalët", licenceUrl: "https://archive.org/details/tuchisms", sq: "Fjalë të vjetra me prejardhje turke, të shënuara si huazime. Përshkrimet janë tonat.", en: "Old words of Turkish origin, marked as loans. The descriptions are our own." },
+    { title: "Gjorgji Bufli dhe Luciano Rocchi, A Historical-Etymological Dictionary of Turkisms in Albanian, 1555-1954 (Trieste 2021)", author: "Gjorgji Bufli, Prof. Luciano Rocchi", link: "https://archive.org/details/tuchisms", licence: "Vetëm fjalët", licenceUrl: "https://archive.org/details/tuchisms", sq: "Fjalë të vjetra me prejardhje turke, të shënuara si huazime. Përshkrimet janë tonat.", en: "Old words of Turkish origin, marked as loans. The descriptions are our own." },
     { title: "Iset Morina (red.), Fjalor juridik, e drejta private, publike dhe penale", author: "Iset Morina, Ardrit Gashi, Avni Puka, Nebojša Boričić, Visar Morina", link: "https://archive.org/details/fjalor-juridik-e-drejta-private-e-drejta-publike-e-drejta-penale", licence: "Vetëm fjalët", licenceUrl: "https://archive.org/details/fjalor-juridik-e-drejta-private-e-drejta-publike-e-drejta-penale", sq: "Terma juridikë shqip. Përshkrimet janë tonat.", en: "Albanian legal terms. The descriptions are our own." },
     { title: "Studime për arbëreshët dhe arvanitasit", author: "Perta, Ciccolone e Canù; Studia Linguistica Italo-Albanica; Gjurmime Albanologjike; Giuseppina Turano; Vito Matranga; Aferdita Picari; Vikipedia arbëreshe në Wikimedia Incubator", link: "https://www.ledonline.it/Il-Segno-le-Lettere/allegati/Perta-Sopravvivenze.pdf", licence: "Vetëm fjalët", licenceUrl: "https://www.ledonline.it/Il-Segno-le-Lettere/allegati/Perta-Sopravvivenze.pdf",
       sq: "Fjalë të rralla arbëreshe dhe arvanitase, secila e lidhur me fjalën standarde.", en: "Rare Arbëresh and Arvanitika words, each linked to its standard word." },
@@ -1907,7 +1915,7 @@ function sourceRefs(): SourceRef[] {
       sq: "Fjalë që njerëzit i thonë në shtëpi e në fshat dhe rrallë i shkruajnë (p.sh. çik, cauc, rrabe në Tetovë, Gostivar e Kërçovë), me vendin ku thuhen. Emrat e folësve nuk botohen, përshkrimet janë tonat.", en: "Words people say at home and in the village but rarely write (e.g. çik, cauc, rrabe in Tetovë, Gostivar and Kërçovë), with the place where they are said. The speakers' names are not published; the descriptions are our own." },
     { title: "Albanesische Studien, vëll. 3: shtojca e fjalorit shqip-gjermanisht (1853–1854)", author: "Johann Georg von Hahn (1811–1869)", link: "https://archive.org/details/10589474bsb", licence: "Domain publik", licenceUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
       sq: "Fjalë të vjetra e krahinore gege e toske, të kthyera nga alfabeti i Hahnit në drejtshkrimin e sotëm, kuptimet të përkthyera nga gjermanishtja, përshkrimet janë tonat.", en: "Old and regional Gheg and Tosk words, converted from Hahn's alphabet to today's spelling; meanings translated from German, the descriptions are our own." },
-    { title: "Etymologisches Wörterbuch der albanesischen Sprache (1891)", author: "Gustav Meyer (1850–1900)", link: "https://archive.org/details/etymologischesw00meyegoog", licence: "Domain publik", licenceUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+    { title: "Etymologisches Wörterbuch der albanesischen Sprache (1891)", author: "Prof. Gustav Meyer (1850–1900)", link: "https://archive.org/details/etymologischesw00meyegoog", licence: "Domain publik", licenceUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
       sq: "Fjalët arbëreshe (Itali) dhe arvanitase (Greqi), të kthyera në drejtshkrimin e sotëm, kuptimet të përkthyera nga gjermanishtja.", en: "Arbëresh (Italy) and Arvanitika (Greece) words, converted to today's spelling; meanings translated from German." },
     { title: "Fialuur i voghel scc'ip e ltinisct (1895)", author: "Jak Jungg (1840–1927)", link: "https://archive.org/details/fialuurivoghels00junkgoog", licence: "Domain publik", licenceUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
       sq: "Format gege të Shkodrës, të kthyera në drejtshkrimin e sotëm dhe të lidhura me fjalën standarde, kuptimet të përkthyera nga italishtja.", en: "Gheg forms of Shkodër, converted to today's spelling and linked to the standard word; meanings translated from Italian." },
@@ -2224,7 +2232,7 @@ ${heads}
 ${d.ref ? `<section class="card src-link"><h2>${bi("Burimi", "The source")}</h2><p><cite>${h(d.ref.title)}</cite> — ${h(d.ref.author)}</p><p class="ref-meta"><a href="${d.ref.link}" rel="noopener">${h(d.ref.link.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a> · <a href="${d.ref.licenceUrl}" rel="license noopener">${h(d.ref.licence)}</a></p></section>` : ""}
 <nav class="src-nav" aria-label="${h("Burimet e tjera")}">${nav(prev, "prev")}${nav(next, "next")}</nav>`;
   const structured =
-    s.kind === "book" && !s.attested ? [{ "@type": "Book", name: s.title, author: s.author.split(/, | e /).map((name) => ({ "@type": "Person", name })), datePublished: s.year ? String(s.year) : undefined, inLanguage: "sq" }] : [];
+    s.kind === "book" && !s.attested ? [{ "@type": "Book", name: s.title, author: s.author.split(/, | e /).map((name) => ({ "@type": "Person", name: name.replace(/^(?:Prof\.|Dr\.)\s+/, "") })), datePublished: s.year ? String(s.year) : undefined, inLanguage: "sq" }] : [];
   return layout({
     title: `${s.title} — Burimet — FjaloriShqip`,
     description: metaText(`${s.title}${year ? ` (${year})` : ""}, ${s.author}. ${s.about.sq}`),

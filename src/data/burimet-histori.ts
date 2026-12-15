@@ -158,7 +158,7 @@ export const SOURCE_STORIES: SourceStory[] = [
   },
   {
     slug: "meyer-1891", ref: "Etymologisches Wörterbuch der albanesischen Sprache (1891)", ids: ["meyer-1891"], kind: "book", year: 1891,
-    title: "Etymologisches Wörterbuch der albanesischen Sprache", author: "Gustav Meyer", life: "1850–1900",
+    title: "Etymologisches Wörterbuch der albanesischen Sprache", author: "Prof. Gustav Meyer", life: "1850–1900",
     about: { sq: "Fjalori i parë etimologjik i shqipes. Për çdo fjalë jep format në dialekte, edhe tek arbëreshët e arvanitasit.", en: "The first etymological dictionary of Albanian. For each word it gives the forms in the dialects, Arbëresh and Arvanitika included." },
     bio: { sq: "Gjuhëtar austriak, profesor në Grac, një nga themeluesit e albanologjisë shkencore.", en: "An Austrian linguist, professor in Graz, one of the founders of scholarly Albanian studies." },
   },
@@ -170,7 +170,7 @@ export const SOURCE_STORIES: SourceStory[] = [
   },
   {
     slug: "meyer-1896", ref: "Gustav Meyer, Albanesische Studien V (1896)", ids: ["meyer-1896"], kind: "book", year: 1896,
-    title: "Albanesische Studien V", author: "Gustav Meyer", life: "1850–1900",
+    title: "Albanesische Studien V", author: "Prof. Gustav Meyer", life: "1850–1900",
     about: { sq: "Studim për të folmet shqipe të Greqisë, me fjalorth të arvanitishtes.", en: "A study of the Albanian speech of Greece, with a vocabulary of Arvanitika." },
   },
   {
@@ -192,7 +192,7 @@ export const SOURCE_STORIES: SourceStory[] = [
   },
   {
     slug: "weigand-1914", ref: "Gustav Weigand, Albanesisch-deutsches Wörterbuch (1914)", ids: ["weigand-1914"], kind: "book", year: 1914,
-    title: "Albanesisch-deutsches Wörterbuch", author: "Gustav Weigand", life: "1860–1930",
+    title: "Albanesisch-deutsches Wörterbuch", author: "Prof. Gustav Weigand", life: "1860–1930",
     about: { sq: "Fjalor shqip-gjermanisht dhe gjermanisht-shqip, i botuar në Lajpcig.", en: "An Albanian–German and German–Albanian dictionary, printed in Leipzig." },
     bio: { sq: "Gjuhëtar gjerman, profesor në Lajpcig, studiues i gjuhëve të Ballkanit.", en: "A German linguist, professor in Leipzig, who studied the languages of the Balkans." },
   },
@@ -220,7 +220,7 @@ export const SOURCE_STORIES: SourceStory[] = [
   },
   {
     slug: "bufli-rocchi-2021", ref: "Gjorgji Bufli dhe Luciano Rocchi, A Historical-Etymological Dictionary of Turkisms in Albanian, 1555-1954 (Trieste 2021)", ids: ["bufli-rocchi-2021"], kind: "book", year: 2021,
-    title: "A Historical-Etymological Dictionary of Turkisms in Albanian", author: "Gjorgji Bufli, Luciano Rocchi",
+    title: "A Historical-Etymological Dictionary of Turkisms in Albanian", author: "Gjorgji Bufli, Prof. Luciano Rocchi",
     about: { sq: "Fjalor i fjalëve me prejardhje turke në shqip, siç dalin në tekstet nga viti 1555 deri më 1954.", en: "A dictionary of the words of Turkish origin in Albanian, as they appear in texts from 1555 to 1954." },
   },
 
@@ -235,19 +235,19 @@ export const SOURCE_STORIES: SourceStory[] = [
     about: { sq: "Fjalët arbëreshe të San Marzanos në Pulja.", en: "The Arbëresh words of San Marzano in Apulia." } },
   { slug: "molise-arberesh", ref: "Vocabolario polinomico e sociale italiano-arbëresh delle varietà molisane", ids: ["molise-arberesh"], kind: "study", title: "Vocabolario polinomico italiano-arbëresh", author: "Mnamon",
     about: { sq: "Fjalor i arbërishtes së fshatrave të Molizes.", en: "A dictionary of the Arbëresh of the villages of Molise." } },
-  { slug: "massaro-2010", ref: "Mario Massaro, Fjalor krahasues i të folmeve arbëreshe të Kazallveqit dhe të Qeftit", ids: ["massaro-2010"], kind: "study", title: "Fjalor krahasues i të folmeve arbëreshe të Kazallveqit dhe të Qeftit", author: "Mario Massaro",
+  { slug: "massaro-2010", ref: "Prof. Mario Massaro, Fjalor krahasues i të folmeve arbëreshe të Kazallveqit dhe të Qeftit", ids: ["massaro-2010"], kind: "study", title: "Fjalor krahasues i të folmeve arbëreshe të Kazallveqit dhe të Qeftit", author: "Prof. Mario Massaro",
     about: { sq: "Fjalët arbëreshe të Qeftit dhe të Kazallveqit në Pulja, të mbledhura nga Mario Massaro dhe të përdorura me lejen e tij.", en: "The Arbëresh words of Chieuti and Casalvecchio di Puglia in Apulia, collected by Mario Massaro and used with his permission." },
     bio: {
-      sq: "Mario Massaro është studiues i së folmes arbëreshe të Pulias. Ai mblodhi vetë, fjalë pas fjale, të folmet e Kazallveqit (Casalvecchio di Puglia) dhe të Qeftit (Chieuti), dy fshatra arbëreshe në provincën e Foxhas. Fjalori i tij doli së pari italisht, me titullin «Dizionario comparato delle parlate arbëreshe di Casalvecchio e Chieuti» (Apricena, Malatesta, 2010, 318 faqe), dhe më pas shqip nga QSPA në Tiranë. Është edhe një nga kuratorët e librit «Gli Arbëreshë di Casalvecchio» (2016), bashkë me Giovanna Fratta dhe Rosa Ferrucci.",
-      en: "Mario Massaro is a scholar of the Arbëresh speech of Apulia. He collected, word by word, the speech of Casalvecchio di Puglia (Kazallveqi) and Chieuti (Qefti), two Arbëresh villages in the province of Foggia. His dictionary first appeared in Italian as «Dizionario comparato delle parlate arbëreshe di Casalvecchio e Chieuti» (Apricena, Malatesta, 2010, 318 pages), and later in Albanian from QSPA in Tirana. He is also one of the editors of the book «Gli Arbëreshë di Casalvecchio» (2016), with Giovanna Fratta and Rosa Ferrucci.",
+      sq: "Prof. Mario Massaro është studiues i së folmes arbëreshe të Pulias. Ai mblodhi vetë, fjalë pas fjale, të folmet e Kazallveqit (Casalvecchio di Puglia) dhe të Qeftit (Chieuti), dy fshatra arbëreshe në provincën e Foxhas. Fjalori i tij doli së pari italisht, me titullin «Dizionario comparato delle parlate arbëreshe di Casalvecchio e Chieuti» (Apricena, Malatesta, 2010, 318 faqe), dhe më pas shqip nga QSPA në Tiranë. Është edhe një nga kuratorët e librit «Gli Arbëreshë di Casalvecchio» (2016), bashkë me Giovanna Fratta dhe Rosa Ferrucci.",
+      en: "Prof. Mario Massaro is a scholar of the Arbëresh speech of Apulia. He collected, word by word, the speech of Casalvecchio di Puglia (Kazallveqi) and Chieuti (Qefti), two Arbëresh villages in the province of Foggia. His dictionary first appeared in Italian as «Dizionario comparato delle parlate arbëreshe di Casalvecchio e Chieuti» (Apricena, Malatesta, 2010, 318 pages), and later in Albanian from QSPA in Tirana. He is also one of the editors of the book «Gli Arbëreshë di Casalvecchio» (2016), with Giovanna Fratta and Rosa Ferrucci.",
     },
     why: {
       sq: "Arbërishtja e Italisë është gjuhë në rrezik dhe çdo brez e flet më pak. Fjalori i Massaros vë krah për krah dy të folme fqinje, kështu që shihet se si i njëjti send thuhet ndryshe në dy fshatra që ndodhen vetëm disa kilometra larg njëri-tjetrit. Pa këtë punë, shumë nga këto fjalë do të mbeteshin vetëm në kujtesën e të moshuarve. Sot fjalori përdoret si tekst në kurset e arbërishtes në Qefti.",
       en: "The Arbëresh of Italy is an endangered language, and each generation speaks it less. Massaro's dictionary sets two neighbouring speeches side by side, so one can see how the same thing is said differently in two villages only a few kilometres apart. Without this work, many of these words would live only in the memory of the elderly. Today the dictionary is used as a textbook in the Arbëresh courses in Chieuti.",
     },
     thanks: {
-      sq: "Falënderojmë Mario Massaron për lejen që na dha t'i sjellim këtu fjalët e Qeftit dhe të Kazallveqit dhe për vitet e punës që i ruajtën ato.",
-      en: "We thank Mario Massaro for allowing us to bring the words of Chieuti and Casalvecchio here, and for the years of work that preserved them.",
+      sq: "Falënderojmë prof. Mario Massaron për lejen që na dha t'i sjellim këtu fjalët e Qeftit dhe të Kazallveqit dhe për vitet e punës që i ruajtën ato.",
+      en: "We thank Prof. Mario Massaro for allowing us to bring the words of Chieuti and Casalvecchio here, and for the years of work that preserved them.",
     },
     links: [
       { label: { sq: "Fjalori i plotë, për t'u shfletuar", en: "The full dictionary, to browse" }, url: "https://heyzine.com/flip-book/493fcc165b.html" },
