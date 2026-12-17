@@ -135,7 +135,7 @@
   "title": "chatgpt.com",
   "kind": "vizita",
   "where": "chatgpt.com",
-  "count": 5,
+  "count": 10,
   "firstSeen": "2026-12-08",
   "lastSeen": "2026-12-17"
  },
@@ -382,7 +382,7 @@
   "title": "github.com",
   "kind": "vizita",
   "where": "github.com",
-  "count": 1,
+  "count": 10,
   "firstSeen": "2026-11-29",
   "lastSeen": "2026-12-17"
  },
@@ -391,7 +391,7 @@
   "title": "l.instagram.com",
   "kind": "vizita",
   "where": "l.instagram.com",
-  "count": 193,
+  "count": 290,
   "firstSeen": "2026-11-29",
   "lastSeen": "2026-12-17"
  },
@@ -400,7 +400,7 @@
   "title": "lm.facebook.com",
   "kind": "vizita",
   "where": "lm.facebook.com",
-  "count": 13,
+  "count": 10,
   "firstSeen": "2026-11-29",
   "lastSeen": "2026-12-17"
  },
@@ -418,7 +418,7 @@
   "title": "m.facebook.com",
   "kind": "vizita",
   "where": "m.facebook.com",
-  "count": 8,
+  "count": 10,
   "firstSeen": "2026-11-29",
   "lastSeen": "2026-12-17"
  },
@@ -427,7 +427,7 @@
   "title": "www.facebook.com",
   "kind": "vizita",
   "where": "www.facebook.com",
-  "count": 14,
+  "count": 30,
   "firstSeen": "2026-11-29",
   "lastSeen": "2026-12-17"
  },

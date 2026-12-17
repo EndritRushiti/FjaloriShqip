@@ -54,18 +54,18 @@ Këtë javë nuk u arrit: GitHub, API (Cloudflare).
 ## Faqe që na sjellin vizitorë (15)
 
 - [www.tiktok.com](https://www.tiktok.com/) · www.tiktok.com · 1 · 2026-12-10 → 2026-12-17
-- [chatgpt.com](https://chatgpt.com/) · chatgpt.com · 5 · 2026-12-08 → 2026-12-17
+- [chatgpt.com](https://chatgpt.com/) · chatgpt.com · 10 · 2026-12-08 → 2026-12-17
 - [instagram.com](https://instagram.com/) · instagram.com · 2 · 2026-12-03 → 2026-12-17
 - [l.facebook.com](https://l.facebook.com/) · l.facebook.com · 8 · 2026-11-30 → 2026-12-17
 - [com.linkedin.android](https://com.linkedin.android/) · com.linkedin.android · 2 · 2026-11-29 → 2026-12-09
 - [en.wiktionary.org](https://en.wiktionary.org/) · en.wiktionary.org · 1 · 2026-11-29 → 2026-12-13
 - [facebook.com](https://facebook.com/) · facebook.com · 9 · 2026-11-29 → 2026-12-17
-- [github.com](https://github.com/) · github.com · 1 · 2026-11-29 → 2026-12-17
-- [l.instagram.com](https://l.instagram.com/) · l.instagram.com · 193 · 2026-11-29 → 2026-12-17
-- [lm.facebook.com](https://lm.facebook.com/) · lm.facebook.com · 13 · 2026-11-29 → 2026-12-17
+- [github.com](https://github.com/) · github.com · 10 · 2026-11-29 → 2026-12-17
+- [l.instagram.com](https://l.instagram.com/) · l.instagram.com · 290 · 2026-11-29 → 2026-12-17
+- [lm.facebook.com](https://lm.facebook.com/) · lm.facebook.com · 10 · 2026-11-29 → 2026-12-17
 - [lnkd.in](https://lnkd.in/) · lnkd.in · 1 · 2026-11-29 → 2026-12-05
-- [m.facebook.com](https://m.facebook.com/) · m.facebook.com · 8 · 2026-11-29 → 2026-12-17
-- [www.facebook.com](https://www.facebook.com/) · www.facebook.com · 14 · 2026-11-29 → 2026-12-17
+- [m.facebook.com](https://m.facebook.com/) · m.facebook.com · 10 · 2026-11-29 → 2026-12-17
+- [www.facebook.com](https://www.facebook.com/) · www.facebook.com · 30 · 2026-11-29 → 2026-12-17
 - [www.linkedin.com](https://www.linkedin.com/) · www.linkedin.com · 1 · 2026-11-29 → 2026-12-09
 - [yep.com](https://yep.com/) · yep.com · 1 · 2026-11-29 → 2026-12-14
 
