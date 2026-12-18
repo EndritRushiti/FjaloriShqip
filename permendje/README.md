@@ -1,6 +1,6 @@
 # Ku përmendet FjaloriShqip
 
-Përditësuar më 2026-12-17, çdo ditë nga `scripts/permendje.ts`. 54 vende gjithsej. Më të rejat sipër.
+Përditësuar më 2026-12-18, çdo ditë nga `scripts/permendje.ts`. 56 vende gjithsej. Më të rejat sipër.
 
 Burimet: Google Alerts (përfshi postimet në rrjete sociale që gjen Google), Wikipedia, GitHub, Bluesky, Lemmy, Hacker News dhe Cloudflare (faqet që na sjellin vizitorë, kush thërret API-në). Për pjesën tjetër të internetit shihni raportin «Links» te Google Search Console.
 
@@ -54,25 +54,27 @@ Këtë javë nuk u arrit: GitHub, API (Cloudflare).
 ## Faqe që na sjellin vizitorë (15)
 
 - [www.tiktok.com](https://www.tiktok.com/) · www.tiktok.com · 1 · 2026-12-10 → 2026-12-17
-- [chatgpt.com](https://chatgpt.com/) · chatgpt.com · 10 · 2026-12-08 → 2026-12-17
-- [instagram.com](https://instagram.com/) · instagram.com · 2 · 2026-12-03 → 2026-12-17
-- [l.facebook.com](https://l.facebook.com/) · l.facebook.com · 8 · 2026-11-30 → 2026-12-17
+- [chatgpt.com](https://chatgpt.com/) · chatgpt.com · 5 · 2026-12-08 → 2026-12-18
+- [instagram.com](https://instagram.com/) · instagram.com · 1 · 2026-12-03 → 2026-12-18
+- [l.facebook.com](https://l.facebook.com/) · l.facebook.com · 6 · 2026-11-30 → 2026-12-18
 - [com.linkedin.android](https://com.linkedin.android/) · com.linkedin.android · 2 · 2026-11-29 → 2026-12-09
 - [en.wiktionary.org](https://en.wiktionary.org/) · en.wiktionary.org · 1 · 2026-11-29 → 2026-12-13
-- [facebook.com](https://facebook.com/) · facebook.com · 9 · 2026-11-29 → 2026-12-17
-- [github.com](https://github.com/) · github.com · 10 · 2026-11-29 → 2026-12-17
-- [l.instagram.com](https://l.instagram.com/) · l.instagram.com · 290 · 2026-11-29 → 2026-12-17
-- [lm.facebook.com](https://lm.facebook.com/) · lm.facebook.com · 10 · 2026-11-29 → 2026-12-17
+- [facebook.com](https://facebook.com/) · facebook.com · 6 · 2026-11-29 → 2026-12-18
+- [github.com](https://github.com/) · github.com · 1 · 2026-11-29 → 2026-12-18
+- [l.instagram.com](https://l.instagram.com/) · l.instagram.com · 234 · 2026-11-29 → 2026-12-18
+- [lm.facebook.com](https://lm.facebook.com/) · lm.facebook.com · 8 · 2026-11-29 → 2026-12-18
 - [lnkd.in](https://lnkd.in/) · lnkd.in · 1 · 2026-11-29 → 2026-12-05
-- [m.facebook.com](https://m.facebook.com/) · m.facebook.com · 10 · 2026-11-29 → 2026-12-17
-- [www.facebook.com](https://www.facebook.com/) · www.facebook.com · 30 · 2026-11-29 → 2026-12-17
+- [m.facebook.com](https://m.facebook.com/) · m.facebook.com · 8 · 2026-11-29 → 2026-12-18
+- [www.facebook.com](https://www.facebook.com/) · www.facebook.com · 17 · 2026-11-29 → 2026-12-18
 - [www.linkedin.com](https://www.linkedin.com/) · www.linkedin.com · 1 · 2026-11-29 → 2026-12-09
 - [yep.com](https://yep.com/) · yep.com · 1 · 2026-11-29 → 2026-12-14
 
-## Për t'u kontrolluar (3)
+## Për t'u kontrolluar (5)
 
 Përmendin emrin «fjalorishqip» (p.sh. si hashtag), por jo adresën fjalorishqip.org. Nuk dërgohen me email. Ato që s'kanë lidhje shtohen te permendje/injoro.txt.
 
+- [E keni ditur ? #fjalorishqip - YouTube](https://www.youtube.com/shorts/oa1anqpqpM8) · Google: youtube.com · parë më 2026-12-18
+- [Si i thoni ju ? #fjalorishqip - YouTube](https://www.youtube.com/shorts/AfHOmOnplBs) · Google: youtube.com · parë më 2026-12-18
 - [Si i thoni fjales “qumësht” ? #fjalorishqip - YouTube](https://www.youtube.com/shorts/vuPqKA7WcsY) · Google: youtube.com · parë më 2026-12-14
 - [Cdo dialekt #fjalorishqip - YouTube](https://www.youtube.com/shorts/ZoZq3Wb-iGc) · Google: youtube.com · parë më 2026-12-11
 - [FjaloriShqip — fjalori gjithëdialektor i shqipes (pa pagesë) | TikTok](https://www.tiktok.com/@endro0o/video/7715100364864900358) · Google: tiktok.com · parë më 2026-12-07

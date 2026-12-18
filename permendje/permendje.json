@@ -1,5 +1,23 @@
 [
  {
+  "url": "https://www.youtube.com/shorts/oa1anqpqpM8",
+  "title": "E keni ditur ? #fjalorishqip - YouTube",
+  "kind": "social",
+  "where": "Google: youtube.com",
+  "nameOnly": true,
+  "firstSeen": "2026-12-18",
+  "lastSeen": "2026-12-18"
+ },
+ {
+  "url": "https://www.youtube.com/shorts/AfHOmOnplBs",
+  "title": "Si i thoni ju ? #fjalorishqip - YouTube",
+  "kind": "social",
+  "where": "Google: youtube.com",
+  "nameOnly": true,
+  "firstSeen": "2026-12-18",
+  "lastSeen": "2026-12-18"
+ },
+ {
   "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/d706be5a8d91b82b6548009fad7e70d2da0c8b5c/scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts",
   "title": "sokolgora-sketch/linguistic-decoder: scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts",
   "kind": "github",
@@ -135,9 +153,9 @@
   "title": "chatgpt.com",
   "kind": "vizita",
   "where": "chatgpt.com",
-  "count": 10,
+  "count": 5,
   "firstSeen": "2026-12-08",
-  "lastSeen": "2026-12-17"
+  "lastSeen": "2026-12-18"
  },
  {
   "url": "https://www.tiktok.com/@endro0o/video/7715100364864900358",
@@ -241,18 +259,18 @@
   "title": "instagram.com",
   "kind": "vizita",
   "where": "instagram.com",
-  "count": 2,
+  "count": 1,
   "firstSeen": "2026-12-03",
-  "lastSeen": "2026-12-17"
+  "lastSeen": "2026-12-18"
  },
  {
   "url": "https://l.facebook.com/",
   "title": "l.facebook.com",
   "kind": "vizita",
   "where": "l.facebook.com",
-  "count": 8,
+  "count": 6,
   "firstSeen": "2026-11-30",
-  "lastSeen": "2026-12-17"
+  "lastSeen": "2026-12-18"
  },
  {
   "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts",
@@ -373,36 +391,36 @@
   "title": "facebook.com",
   "kind": "vizita",
   "where": "facebook.com",
-  "count": 9,
+  "count": 6,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-17"
+  "lastSeen": "2026-12-18"
  },
  {
   "url": "https://github.com/",
   "title": "github.com",
   "kind": "vizita",
   "where": "github.com",
-  "count": 10,
+  "count": 1,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-17"
+  "lastSeen": "2026-12-18"
  },
  {
   "url": "https://l.instagram.com/",
   "title": "l.instagram.com",
   "kind": "vizita",
   "where": "l.instagram.com",
-  "count": 290,
+  "count": 234,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-17"
+  "lastSeen": "2026-12-18"
  },
  {
   "url": "https://lm.facebook.com/",
   "title": "lm.facebook.com",
   "kind": "vizita",
   "where": "lm.facebook.com",
-  "count": 10,
+  "count": 8,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-17"
+  "lastSeen": "2026-12-18"
  },
  {
   "url": "https://lnkd.in/",
@@ -418,18 +436,18 @@
   "title": "m.facebook.com",
   "kind": "vizita",
   "where": "m.facebook.com",
-  "count": 10,
+  "count": 8,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-17"
+  "lastSeen": "2026-12-18"
  },
  {
   "url": "https://www.facebook.com/",
   "title": "www.facebook.com",
   "kind": "vizita",
   "where": "www.facebook.com",
-  "count": 30,
+  "count": 17,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-17"
+  "lastSeen": "2026-12-18"
  },
  {
   "url": "https://www.linkedin.com/",
