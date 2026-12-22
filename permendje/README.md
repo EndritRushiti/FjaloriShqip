@@ -58,7 +58,7 @@ Këtë javë nuk u arrit: GitHub, API (Cloudflare).
 - [instagram.com](https://instagram.com/) · instagram.com · 1 · 2026-12-03 → 2026-12-22
 - [l.facebook.com](https://l.facebook.com/) · l.facebook.com · 2 · 2026-11-30 → 2026-12-22
 - [com.linkedin.android](https://com.linkedin.android/) · com.linkedin.android · 2 · 2026-11-29 → 2026-12-09
-- [en.wiktionary.org](https://en.wiktionary.org/) · en.wiktionary.org · 3 · 2026-11-29 → 2026-12-22
+- [en.wiktionary.org](https://en.wiktionary.org/) · en.wiktionary.org · 4 · 2026-11-29 → 2026-12-22
 - [facebook.com](https://facebook.com/) · facebook.com · 3 · 2026-11-29 → 2026-12-22
 - [github.com](https://github.com/) · github.com · 1 · 2026-11-29 → 2026-12-22
 - [l.instagram.com](https://l.instagram.com/) · l.instagram.com · 228 · 2026-11-29 → 2026-12-22
