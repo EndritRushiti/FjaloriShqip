@@ -324,7 +324,6 @@ katua   # pa kuptim të qartë
 ligie   # pa kuptim të qartë
 ojnë   # formë e paqartë
 pef   # pa kuptim të qartë
-polik   # pa kuptim të qartë
 prevede   # pa kuptim të qartë
 # ── n16.tsv ──
 vilna   # pa kuptim të qartë

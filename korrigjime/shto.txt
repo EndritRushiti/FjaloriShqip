@@ -76265,3 +76265,6 @@ ua | other
 iu | other
 këta | pron
 këto | pron
+
+# ── Sugjeruar në "Sugjero një fjalë" (Ferizaj, 23 Dec 2026) / Sent through "Sugjero një fjalë" ──
+deartizim | noun | taking art out of its own field, stripping something of its artistic character
