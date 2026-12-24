@@ -2139,9 +2139,33 @@ ${list}
   return layout({ title: "Burimet — FjaloriShqip", description: "Historia e burimeve të Fjalorit të hapur të gjuhës shqipe, nga fjalori i Frang Bardhit më 1635 deri sot, me licencat e tyre.", body, active: "sources", canonical: "/burimet/" });
 }
 
-const FORMS_SHOWN = 3000;
 const HEADS_SHOWN = 150;
-function sourceDetailPage(d: StoryData, prev?: StoryData, next?: StoryData): string {
+/** A source with more words than this gets one page per letter; a smaller one lists all of them on its own page. */
+const SOURCE_PAGE_MAX = 1500;
+type SourceItem = { form: string; word: string; dialect?: Dialect };
+/** Every word that came from the source: its dialect forms (with the standard word) and its headwords, each once, in Albanian order. */
+function sourceItems(d: StoryData): SourceItem[] {
+  const out: SourceItem[] = [...d.forms];
+  const have = new Set(d.forms.map((f) => f.form));
+  for (const w of d.heads) if (!have.has(w.word)) { have.add(w.word); out.push({ form: w.word, word: w.word }); }
+  return out.sort((a, b) => compareSq(a.form, b.form) || compareSq(a.word, b.word));
+}
+const sourceLetterPath = (d: StoryData, l: string, first: string) => (l === first ? storyUrl(d.story) : url(`/burimet/${d.story.slug}/${encodeURIComponent(l)}/`));
+const letterLabel = (l: string) => (l === "#" ? "#" : l.charAt(0).toUpperCase() + l.slice(1));
+/** The list of words, grouped by letter: each opens its own page (a form also shows its standard word). */
+function sourceList(items: SourceItem[], withHeads: boolean): string {
+  let letter = "";
+  const li = items
+    .map((f) => {
+      const l = firstLetter(f.form);
+      const head = withHeads && l !== letter ? `</ul><h3 class="src-letter">${h(letterLabel(l))}</h3><ul class="src-forms">` : "";
+      letter = l;
+      return `${head}<li><a href="${wordUrl(byWord.has(f.form) ? f.form : f.word)}" lang="sq">${f.dialect ? `<span class="dialect-dot ${f.dialect}" aria-hidden="true"></span>` : ""}<b>${h(f.form)}</b>${f.form !== f.word ? `<span class="src-std">${h(f.word)}</span>` : ""}</a></li>`;
+    })
+    .join("");
+  return `<div class="src-forms-wrap"><ul class="src-forms">${li}</ul></div>`.replace(/<ul class="src-forms"><\/ul>/g, "");
+}
+function sourceDetailPage(d: StoryData, prev?: StoryData, next?: StoryData, letter?: string, letters: string[] = []): string {
   const s = d.story;
   const year = s.yearLabel ?? (s.year ? String(s.year) : "");
   const counts = dialectCounts(d);
@@ -2170,26 +2194,24 @@ function sourceDetailPage(d: StoryData, prev?: StoryData, next?: StoryData): str
     .join("")}</ul>
 </section>`
     : "";
-  let letter = "";
-  const formsShown = d.forms.slice(0, FORMS_SHOWN);
-  const formsHtmlList = formsShown
-    .map((f) => {
-      const l = firstLetter(f.form);
-      const head = l !== letter ? `</ul><h3 class="src-letter">${h(l.toUpperCase())}</h3><ul class="src-forms">` : "";
-      letter = l;
-      // the form opens its own page, which leads on to the standard word and the other dialects
-      return `${head}<li><a href="${wordUrl(byWord.has(f.form) ? f.form : f.word)}" lang="sq"><span class="dialect-dot ${f.dialect}" aria-hidden="true"></span><b>${h(f.form)}</b>${f.form !== f.word ? `<span class="src-std">${h(f.word)}</span>` : ""}</a></li>`;
-    })
-    .join("");
-  const forms = d.forms.length
-    ? `<section class="src-section">
-  <h2>${bi("Format dialektore nga ky burim", "Dialect forms from this source")}</h2>
-  <p class="muted">${bi("Çdo formë hapet në faqen e vet, me lidhje te fjala standarde dhe te format e dialekteve të tjera.", "Each form opens its own page, with links to the standard word and the forms of the other dialects.")}${d.forms.length > FORMS_SHOWN ? " " + bi(`Shfaqen ${num(FORMS_SHOWN)} nga ${num(d.forms.length)}.`, `Showing ${numEn(FORMS_SHOWN)} of ${numEn(d.forms.length)}.`) : ""}</p>
-  <div class="src-forms-wrap"><ul class="src-forms">${formsHtmlList}</ul></div>
-</section>`.replace(/<ul class="src-forms"><\/ul>/g, "")
+  const items = sourceItems(d);
+  const onlyForms = items.length === d.forms.length;
+  const first = letters[0] ?? "";
+  const shown = letter ? items.filter((f) => firstLetter(f.form) === letter) : items;
+  const letterNav = letter
+    ? `<nav class="letters src-letters" aria-label="${h("Alfabeti")}">${letters.map((l) => `<a href="${sourceLetterPath(d, l, first)}"${l === letter ? ' aria-current="page"' : ""}><span class="l">${h(letterLabel(l))}</span></a>`).join("")}</nav>`
+    : "";
+  const forms = items.length
+    ? `<section class="src-section" id="fjalet">
+  <h2>${onlyForms ? bi("Format dialektore nga ky burim", "Dialect forms from this source") : bi("Të gjitha fjalët nga ky burim", "All the words from this source")} <span class="muted">${num(items.length)}</span></h2>
+  <p class="muted">${bi("Çdo fjalë hapet në faqen e vet. Pranë një forme dialektore del fjala standarde.", "Each word opens its own page. Next to a dialect form stands the standard word.")}${letter ? " " + bi(`Këtu ${letter === "#" ? "ato që nisin me shenja të tjera" : `ato që nisin me ${letterLabel(letter)}`}, ${num(shown.length)}. Shkronjat e tjera janë më poshtë.`, `Here ${letter === "#" ? "those starting with other signs" : `those starting with ${letterLabel(letter)}`}, ${numEn(shown.length)}. The other letters are below.`) : ""}</p>
+  ${letterNav}
+  ${sourceList(shown, !letter)}
+  ${letterNav}
+</section>`
     : "";
   const headsShown = d.heads.filter((w) => w.description).slice(0, HEADS_SHOWN);
-  const heads = headsShown.length && d.heads.length > d.forms.length
+  const heads = headsShown.length && d.heads.length > d.forms.length && (!letter || letter === first)
     ? `<section class="src-section">
   <h2>${d.heads.length > HEADS_SHOWN ? bi("Disa nga fjalët", "Some of the words") : bi("Fjalët", "The words")}</h2>
   <ul class="src-heads">${headsShown
@@ -2234,12 +2256,12 @@ ${d.ref ? `<section class="card src-link"><h2>${bi("Burimi", "The source")}</h2>
   const structured =
     s.kind === "book" && !s.attested ? [{ "@type": "Book", name: s.title, author: s.author.split(/, | e /).map((name) => ({ "@type": "Person", name: name.replace(/^(?:Prof\.|Dr\.)\s+/, "") })), datePublished: s.year ? String(s.year) : undefined, inLanguage: "sq" }] : [];
   return layout({
-    title: `${s.title} — Burimet — FjaloriShqip`,
+    title: `${s.title}${letter && letter !== first ? ` — ${letterLabel(letter)}` : ""} — Burimet — FjaloriShqip`,
     description: metaText(`${s.title}${year ? ` (${year})` : ""}, ${s.author}. ${s.about.sq}`),
     body,
     active: "sources",
-    canonical: `/burimet/${s.slug}/`,
-    structured,
+    canonical: letter && letter !== first ? `/burimet/${s.slug}/${encodeURIComponent(letter)}/` : `/burimet/${s.slug}/`,
+    structured: letter && letter !== first ? [] : structured,
   });
 }
 function sourceDetailPages(): string[] {
@@ -2248,9 +2270,18 @@ function sourceDetailPages(): string[] {
     ...all.filter((d) => d.story.kind === "book").sort((a, b) => (a.story.year ?? 0) - (b.story.year ?? 0)),
     ...all.filter((d) => d.story.kind !== "book"),
   ];
-  return order.map((d, i) => {
-    write(`burimet/${d.story.slug}/index.html`, sourceDetailPage(d, order[i - 1], order[i + 1]));
-    return `/burimet/${d.story.slug}/`;
+  return order.flatMap((d, i) => {
+    const items = sourceItems(d);
+    if (items.length <= SOURCE_PAGE_MAX) {
+      write(`burimet/${d.story.slug}/index.html`, sourceDetailPage(d, order[i - 1], order[i + 1]));
+      return [`/burimet/${d.story.slug}/`];
+    }
+    // too many for one page: the source page shows the first letter, every other letter has its own page
+    const letters = [...new Set(items.map((f) => firstLetter(f.form)))];
+    return letters.map((l, k) => {
+      write(k ? `burimet/${d.story.slug}/${l}/index.html` : `burimet/${d.story.slug}/index.html`, sourceDetailPage(d, order[i - 1], order[i + 1], l, letters));
+      return k ? `/burimet/${d.story.slug}/${encodeURIComponent(l)}/` : `/burimet/${d.story.slug}/`;
+    });
   });
 }
 
