@@ -1,5 +1,117 @@
 [
  {
+  "url": "https://github.com/EduinaA/Germezhime/blob/6f55bf8d93a8b0ffa67ad2c997dfd6a7e764b728/README.md",
+  "title": "EduinaA/Germezhime: README.md",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-12-25",
+  "lastSeen": "2026-12-25"
+ },
+ {
+  "url": "https://github.com/EduinaA/Germezhime/blob/6f55bf8d93a8b0ffa67ad2c997dfd6a7e764b728/scripts/dictionary.mjs",
+  "title": "EduinaA/Germezhime: scripts/dictionary.mjs",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-12-25",
+  "lastSeen": "2026-12-25"
+ },
+ {
+  "url": "https://github.com/EduinaA/Germezhime/blob/6f55bf8d93a8b0ffa67ad2c997dfd6a7e764b728/src/app/modal/modal.component.html",
+  "title": "EduinaA/Germezhime: src/app/modal/modal.component.html",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-12-25",
+  "lastSeen": "2026-12-25"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/01c73e6e2c3a213e3340d5e83f132f884dc44b5c/scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts",
+  "title": "sokolgora-sketch/linguistic-decoder: scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-12-25",
+  "lastSeen": "2026-12-25"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/01c73e6e2c3a213e3340d5e83f132f884dc44b5c/src/ui/instrument/sections/currentWordSourceFunctionalSuggestionAdapter.v0_1.ts",
+  "title": "sokolgora-sketch/linguistic-decoder: src/ui/instrument/sections/currentWordSourceFunctionalSuggestionAdapter.v0_1.ts",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-12-25",
+  "lastSeen": "2026-12-25"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/01c73e6e2c3a213e3340d5e83f132f884dc44b5c/src/ui/instrument/sections/FjaloriCrossSourceEvidence.v0_1.tsx",
+  "title": "sokolgora-sketch/linguistic-decoder: src/ui/instrument/sections/FjaloriCrossSourceEvidence.v0_1.tsx",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-12-25",
+  "lastSeen": "2026-12-25"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/01c73e6e2c3a213e3340d5e83f132f884dc44b5c/tests/jest.setup.ts",
+  "title": "sokolgora-sketch/linguistic-decoder: tests/jest.setup.ts",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-12-25",
+  "lastSeen": "2026-12-25"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/01c73e6e2c3a213e3340d5e83f132f884dc44b5c/tests/openInstrument.albanianKaikkiExactLexicalSource.v0_1.spec.ts",
+  "title": "sokolgora-sketch/linguistic-decoder: tests/openInstrument.albanianKaikkiExactLexicalSource.v0_1.spec.ts",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-12-25",
+  "lastSeen": "2026-12-25"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/01c73e6e2c3a213e3340d5e83f132f884dc44b5c/tests/ui.instrument.currentWordSourceFunctionalSuggestion.v0_1.spec.tsx",
+  "title": "sokolgora-sketch/linguistic-decoder: tests/ui.instrument.currentWordSourceFunctionalSuggestion.v0_1.spec.tsx",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-12-25",
+  "lastSeen": "2026-12-25"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/01c73e6e2c3a213e3340d5e83f132f884dc44b5c/tests/ui.instrument.currentWordSymbolicDraft.v0_1.spec.tsx",
+  "title": "sokolgora-sketch/linguistic-decoder: tests/ui.instrument.currentWordSymbolicDraft.v0_1.spec.tsx",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-12-25",
+  "lastSeen": "2026-12-25"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/01c73e6e2c3a213e3340d5e83f132f884dc44b5c/tests/ui.instrument.fjaloriCrossSourceEvidence.v0_1.spec.tsx",
+  "title": "sokolgora-sketch/linguistic-decoder: tests/ui.instrument.fjaloriCrossSourceEvidence.v0_1.spec.tsx",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-12-25",
+  "lastSeen": "2026-12-25"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/01c73e6e2c3a213e3340d5e83f132f884dc44b5c/tests/ui.instrument.instrumentPanel.fjaloriSourceResponse.spec.tsx",
+  "title": "sokolgora-sketch/linguistic-decoder: tests/ui.instrument.instrumentPanel.fjaloriSourceResponse.spec.tsx",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-12-25",
+  "lastSeen": "2026-12-25"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/01c73e6e2c3a213e3340d5e83f132f884dc44b5c/tests/ui.instrument.motivationDiscoveryCard.v0_1.spec.tsx",
+  "title": "sokolgora-sketch/linguistic-decoder: tests/ui.instrument.motivationDiscoveryCard.v0_1.spec.tsx",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-12-25",
+  "lastSeen": "2026-12-25"
+ },
+ {
+  "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/01c73e6e2c3a213e3340d5e83f132f884dc44b5c/tests/ui.instrument.singleWordMotivationWorkbench.v0_1.spec.tsx",
+  "title": "sokolgora-sketch/linguistic-decoder: tests/ui.instrument.singleWordMotivationWorkbench.v0_1.spec.tsx",
+  "kind": "github",
+  "where": "github: kod",
+  "firstSeen": "2026-12-25",
+  "lastSeen": "2026-12-25"
+ },
+ {
   "url": "https://www.youtube.com/shorts/X83M0rwLjvo",
   "title": "A dini ndonje fjale qe e thoni vetem ne vendin tuaj ? #fjalorishqip - YouTube",
   "kind": "social",
@@ -147,7 +259,7 @@
   "where": "www.tiktok.com",
   "count": 1,
   "firstSeen": "2026-12-10",
-  "lastSeen": "2026-12-24"
+  "lastSeen": "2026-12-25"
  },
  {
   "url": "https://gazetadielli.com/endrit-rushiti-fjalorishqip-org-si-nje-hapsire-ku-fjala-standarde-rri-prane-formave-gege-toske-arbereshe-dhe-arvanitase/",
@@ -164,7 +276,7 @@
   "where": "chatgpt.com",
   "count": 3,
   "firstSeen": "2026-12-08",
-  "lastSeen": "2026-12-24"
+  "lastSeen": "2026-12-25"
  },
  {
   "url": "https://www.tiktok.com/@endro0o/video/7715100364864900358",
@@ -270,7 +382,7 @@
   "where": "instagram.com",
   "count": 1,
   "firstSeen": "2026-12-03",
-  "lastSeen": "2026-12-24"
+  "lastSeen": "2026-12-25"
  },
  {
   "url": "https://l.facebook.com/",
@@ -279,7 +391,7 @@
   "where": "l.facebook.com",
   "count": 2,
   "firstSeen": "2026-11-30",
-  "lastSeen": "2026-12-24"
+  "lastSeen": "2026-12-25"
  },
  {
   "url": "https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts",
@@ -375,7 +487,7 @@
   "kind": "github",
   "where": "github: diskutim",
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-14"
+  "lastSeen": "2026-12-25"
  },
  {
   "url": "https://com.linkedin.android/",
@@ -391,9 +503,9 @@
   "title": "en.wiktionary.org",
   "kind": "vizita",
   "where": "en.wiktionary.org",
-  "count": 4,
+  "count": 5,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-24"
+  "lastSeen": "2026-12-25"
  },
  {
   "url": "https://facebook.com/",
@@ -402,7 +514,7 @@
   "where": "facebook.com",
   "count": 3,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-24"
+  "lastSeen": "2026-12-25"
  },
  {
   "url": "https://github.com/",
@@ -418,9 +530,9 @@
   "title": "l.instagram.com",
   "kind": "vizita",
   "where": "l.instagram.com",
-  "count": 189,
+  "count": 155,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-24"
+  "lastSeen": "2026-12-25"
  },
  {
   "url": "https://lm.facebook.com/",
@@ -447,16 +559,16 @@
   "where": "m.facebook.com",
   "count": 3,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-24"
+  "lastSeen": "2026-12-25"
  },
  {
   "url": "https://www.facebook.com/",
   "title": "www.facebook.com",
   "kind": "vizita",
   "where": "www.facebook.com",
-  "count": 7,
+  "count": 5,
   "firstSeen": "2026-11-29",
-  "lastSeen": "2026-12-24"
+  "lastSeen": "2026-12-25"
  },
  {
   "url": "https://www.linkedin.com/",
