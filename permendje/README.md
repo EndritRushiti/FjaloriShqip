@@ -1,10 +1,10 @@
 # Ku përmendet FjaloriShqip
 
-Përditësuar më 2026-12-31, çdo ditë nga `scripts/permendje.ts`. 71 vende gjithsej. Më të rejat sipër.
+Përditësuar më 2026-12-31, çdo ditë nga `scripts/permendje.ts`. 82 vende gjithsej. Më të rejat sipër.
 
 Burimet: Google Alerts (përfshi postimet në rrjete sociale që gjen Google), Wikipedia, GitHub, Bluesky, Lemmy, Hacker News dhe Cloudflare (faqet që na sjellin vizitorë, kush thërret API-në). Për pjesën tjetër të internetit shihni raportin «Links» te Google Search Console.
 
-Këtë javë nuk u arrit: GitHub, API (Cloudflare).
+Këtë javë nuk u arrit: API (Cloudflare).
 
 ## Rrjete sociale (1)
 
@@ -14,11 +14,22 @@ Këtë javë nuk u arrit: GitHub, API (Cloudflare).
 
 - [Endrit Rushiti: “Fjalorishqip.org”, si një hapsirë ku fjala standarde rri pranë formave gege ...](https://gazetadielli.com/endrit-rushiti-fjalorishqip-org-si-nje-hapsire-ku-fjala-standarde-rri-prane-formave-gege-toske-arbereshe-dhe-arvanitase/) · Google: gazetadielli.com · 2026-12-10 → 2026-12-11
 
-## GitHub (48)
+## GitHub (59)
 
-- [EduinaA/Germezhime: README.md](https://github.com/EduinaA/Germezhime/blob/6f55bf8d93a8b0ffa67ad2c997dfd6a7e764b728/README.md) · github: kod · parë më 2026-12-25
-- [EduinaA/Germezhime: scripts/dictionary.mjs](https://github.com/EduinaA/Germezhime/blob/6f55bf8d93a8b0ffa67ad2c997dfd6a7e764b728/scripts/dictionary.mjs) · github: kod · parë më 2026-12-25
-- [EduinaA/Germezhime: src/app/modal/modal.component.html](https://github.com/EduinaA/Germezhime/blob/6f55bf8d93a8b0ffa67ad2c997dfd6a7e764b728/src/app/modal/modal.component.html) · github: kod · parë më 2026-12-25
+- [sokolgora-sketch/linguistic-decoder: scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts](https://github.com/sokolgora-sketch/linguistic-decoder/blob/5803a43f99e48925f1a2a18ffc0a7d3f2d84403b/scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts) · github: kod · parë më 2026-12-31
+- [sokolgora-sketch/linguistic-decoder: src/ui/instrument/sections/currentWordSourceFunctionalSuggestionAdapter.v0_1.ts](https://github.com/sokolgora-sketch/linguistic-decoder/blob/5803a43f99e48925f1a2a18ffc0a7d3f2d84403b/src/ui/instrument/sections/currentWordSourceFunctionalSuggestionAdapter.v0_1.ts) · github: kod · parë më 2026-12-31
+- [sokolgora-sketch/linguistic-decoder: src/ui/instrument/sections/FjaloriCrossSourceEvidence.v0_1.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/5803a43f99e48925f1a2a18ffc0a7d3f2d84403b/src/ui/instrument/sections/FjaloriCrossSourceEvidence.v0_1.tsx) · github: kod · parë më 2026-12-31
+- [sokolgora-sketch/linguistic-decoder: tests/jest.setup.ts](https://github.com/sokolgora-sketch/linguistic-decoder/blob/5803a43f99e48925f1a2a18ffc0a7d3f2d84403b/tests/jest.setup.ts) · github: kod · parë më 2026-12-31
+- [sokolgora-sketch/linguistic-decoder: tests/openInstrument.albanianKaikkiExactLexicalSource.v0_1.spec.ts](https://github.com/sokolgora-sketch/linguistic-decoder/blob/5803a43f99e48925f1a2a18ffc0a7d3f2d84403b/tests/openInstrument.albanianKaikkiExactLexicalSource.v0_1.spec.ts) · github: kod · parë më 2026-12-31
+- [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.currentWordSourceFunctionalSuggestion.v0_1.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/5803a43f99e48925f1a2a18ffc0a7d3f2d84403b/tests/ui.instrument.currentWordSourceFunctionalSuggestion.v0_1.spec.tsx) · github: kod · parë më 2026-12-31
+- [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.currentWordSymbolicDraft.v0_1.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/5803a43f99e48925f1a2a18ffc0a7d3f2d84403b/tests/ui.instrument.currentWordSymbolicDraft.v0_1.spec.tsx) · github: kod · parë më 2026-12-31
+- [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.fjaloriCrossSourceEvidence.v0_1.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/5803a43f99e48925f1a2a18ffc0a7d3f2d84403b/tests/ui.instrument.fjaloriCrossSourceEvidence.v0_1.spec.tsx) · github: kod · parë më 2026-12-31
+- [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.instrumentPanel.fjaloriSourceResponse.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/5803a43f99e48925f1a2a18ffc0a7d3f2d84403b/tests/ui.instrument.instrumentPanel.fjaloriSourceResponse.spec.tsx) · github: kod · parë më 2026-12-31
+- [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.motivationDiscoveryCard.v0_1.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/5803a43f99e48925f1a2a18ffc0a7d3f2d84403b/tests/ui.instrument.motivationDiscoveryCard.v0_1.spec.tsx) · github: kod · parë më 2026-12-31
+- [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.singleWordMotivationWorkbench.v0_1.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/5803a43f99e48925f1a2a18ffc0a7d3f2d84403b/tests/ui.instrument.singleWordMotivationWorkbench.v0_1.spec.tsx) · github: kod · parë më 2026-12-31
+- [EduinaA/Germezhime: README.md](https://github.com/EduinaA/Germezhime/blob/6f55bf8d93a8b0ffa67ad2c997dfd6a7e764b728/README.md) · github: kod · 2026-12-25 → 2026-12-31
+- [EduinaA/Germezhime: scripts/dictionary.mjs](https://github.com/EduinaA/Germezhime/blob/6f55bf8d93a8b0ffa67ad2c997dfd6a7e764b728/scripts/dictionary.mjs) · github: kod · 2026-12-25 → 2026-12-31
+- [EduinaA/Germezhime: src/app/modal/modal.component.html](https://github.com/EduinaA/Germezhime/blob/6f55bf8d93a8b0ffa67ad2c997dfd6a7e764b728/src/app/modal/modal.component.html) · github: kod · 2026-12-25 → 2026-12-31
 - [sokolgora-sketch/linguistic-decoder: scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts](https://github.com/sokolgora-sketch/linguistic-decoder/blob/01c73e6e2c3a213e3340d5e83f132f884dc44b5c/scripts/open-instrument/structural-readout-browser-smoke.v0.1.ts) · github: kod · parë më 2026-12-25
 - [sokolgora-sketch/linguistic-decoder: src/ui/instrument/sections/currentWordSourceFunctionalSuggestionAdapter.v0_1.ts](https://github.com/sokolgora-sketch/linguistic-decoder/blob/01c73e6e2c3a213e3340d5e83f132f884dc44b5c/src/ui/instrument/sections/currentWordSourceFunctionalSuggestionAdapter.v0_1.ts) · github: kod · parë më 2026-12-25
 - [sokolgora-sketch/linguistic-decoder: src/ui/instrument/sections/FjaloriCrossSourceEvidence.v0_1.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/01c73e6e2c3a213e3340d5e83f132f884dc44b5c/src/ui/instrument/sections/FjaloriCrossSourceEvidence.v0_1.tsx) · github: kod · parë më 2026-12-25
@@ -63,7 +74,7 @@ Këtë javë nuk u arrit: GitHub, API (Cloudflare).
 - [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.instrumentPanel.fjaloriSourceResponse.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/tests/ui.instrument.instrumentPanel.fjaloriSourceResponse.spec.tsx) · github: kod · parë më 2026-11-29
 - [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.motivationDiscoveryCard.v0_1.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/tests/ui.instrument.motivationDiscoveryCard.v0_1.spec.tsx) · github: kod · parë më 2026-11-29
 - [sokolgora-sketch/linguistic-decoder: tests/ui.instrument.singleWordMotivationWorkbench.v0_1.spec.tsx](https://github.com/sokolgora-sketch/linguistic-decoder/blob/02f4722a24cdb297ef37020471e2a52db8539dd7/tests/ui.instrument.singleWordMotivationWorkbench.v0_1.spec.tsx) · github: kod · parë më 2026-11-29
-- [test: isolate synthetic Fjalori lookup from network access](https://github.com/sokolgora-sketch/linguistic-decoder/pull/2268) · github: diskutim · 2026-11-29 → 2026-12-25
+- [test: isolate synthetic Fjalori lookup from network access](https://github.com/sokolgora-sketch/linguistic-decoder/pull/2268) · github: diskutim · 2026-11-29 → 2026-12-31
 
 ## Faqe që na sjellin vizitorë (15)
 
@@ -75,7 +86,7 @@ Këtë javë nuk u arrit: GitHub, API (Cloudflare).
 - [en.wiktionary.org](https://en.wiktionary.org/) · en.wiktionary.org · 2 · 2026-11-29 → 2026-12-31
 - [facebook.com](https://facebook.com/) · facebook.com · 6 · 2026-11-29 → 2026-12-31
 - [github.com](https://github.com/) · github.com · 1 · 2026-11-29 → 2026-12-22
-- [l.instagram.com](https://l.instagram.com/) · l.instagram.com · 31 · 2026-11-29 → 2026-12-31
+- [l.instagram.com](https://l.instagram.com/) · l.instagram.com · 33 · 2026-11-29 → 2026-12-31
 - [lm.facebook.com](https://lm.facebook.com/) · lm.facebook.com · 2 · 2026-11-29 → 2026-12-22
 - [lnkd.in](https://lnkd.in/) · lnkd.in · 1 · 2026-11-29 → 2026-12-05
 - [m.facebook.com](https://m.facebook.com/) · m.facebook.com · 2 · 2026-11-29 → 2026-12-31
